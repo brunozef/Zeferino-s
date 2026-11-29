@@ -18,8 +18,9 @@ function todayFortMyers() {
 }
 
 // Função privada: só o agendador da Vercel chama (vercel.json → schedules.eva-day-check)
+// Roda para os dois apps: Eva's CRM (limpezas) e Zeferino's CRM (serviços de obra)
 export const POST = handleSchedule(async (meta) => {
-  const out = await runDayCheck();
+  const out = { eva: await runDayCheck({ app: 'eva' }), zcrm: await runDayCheck({ app: 'zcrm' }) };
   console.log('day-check', meta && meta.executionId, JSON.stringify(out));
 });
 
@@ -32,8 +33,10 @@ export async function runDayCheck(opt = {}) {
   const h = { apikey: key };
   if (key.startsWith('eyJ')) h.Authorization = 'Bearer ' + key;
 
+  const app = opt.app === 'zcrm' ? 'zcrm' : 'eva';
+  const TABLE = app === 'zcrm' ? 'crm_records' : 'eva_records';
   const day = todayFortMyers();
-  const r = await fetch(`${SB}/rest/v1/eva_records?select=id,data&coll=eq.jobs&data->>date=eq.${day}`, { headers: h });
+  const r = await fetch(`${SB}/rest/v1/${TABLE}?select=id,data&coll=eq.jobs&data->>date=eq.${day}`, { headers: h });
   const jobs = (r.ok ? await r.json() : []).map(x => x.data || {}).filter(j => j.type === 'service' && j.status !== 'cancelled');
   const pending = jobs.filter(j => j.status !== 'done');
   if (!pending.length && !opt.test) return ({ ok: true, day, jobs: jobs.length, pending: 0, sent: 0 });
@@ -43,19 +46,26 @@ export async function runDayCheck(opt = {}) {
   try {
     const ids = [...new Set(pending.map(j => j.clientId).filter(Boolean))];
     if (ids.length) {
-      const c = await fetch(`${SB}/rest/v1/eva_records?select=id,data&coll=eq.clients&id=in.(${ids.map(encodeURIComponent).join(',')})`, { headers: h });
+      const c = await fetch(`${SB}/rest/v1/${TABLE}?select=id,data&coll=eq.clients&id=in.(${ids.map(encodeURIComponent).join(',')})`, { headers: h });
       const map = Object.fromEntries((c.ok ? await c.json() : []).map(x => [x.id, (x.data || {}).name]));
       names = pending.map(j => map[j.clientId]).filter(Boolean);
     }
   } catch (e) { /* sem nomes, tudo bem */ }
 
   webpush.setVapidDetails('mailto:zeferinosprecisionfinish@gmail.com', VAPID_PUBLIC, vp);
-  const s = await fetch(`${SB}/rest/v1/push_subs?select=endpoint,sub&app=eq.eva${opt.owner ? '&owner=eq.' + encodeURIComponent(opt.owner) : ''}`, { headers: h });
+  const s = await fetch(`${SB}/rest/v1/push_subs?select=endpoint,sub&app=eq.${app}${opt.owner ? '&owner=eq.' + encodeURIComponent(opt.owner) : ''}`, { headers: h });
   const subs = s.ok ? await s.json() : [];
   const n = pending.length;
-  const payload = JSON.stringify({
-    title: (opt.test ? '[TESTE] ' : '') + (hourNY() >= 20 ? '⏰ Último lembrete: ' : hourNY() >= 19 ? '🔔 Lembrete: ' : '🧹 ') + `as limpezas de hoje foram feitas?`,
-    body: !n ? 'Hoje não tem limpeza pendente — este é só um teste do aviso do fim do dia.' : (names.length ? 'Foi feita a casa de ' + names.slice(0, 5).join(', de ').replace(/, de ([^,]*)$/, ' e de $1') + (names.length > 5 ? '…' : '') + '?' : `${n} casa${n > 1 ? 's' : ''} para confirmar.`) + ' Toque para responder: Feito ou Reagendar.',
+  const h20 = hourNY() >= 20 ? '⏰ Último lembrete: ' : hourNY() >= 19 ? '🔔 Lembrete: ' : '';
+  const list = names.slice(0, 5).join(', de ').replace(/, de ([^,]*)$/, ' e de $1') + (names.length > 5 ? '…' : '');
+  const payload = JSON.stringify(app === 'zcrm' ? {
+    title: (opt.test ? '[TESTE] ' : '') + (h20 || '🔨 ') + 'os serviços de hoje foram feitos?',
+    body: !n ? 'Hoje não tem serviço pendente — este é só um teste do aviso do fim do dia.' : (names.length ? 'Foi feita a obra de ' + list + '?' : `${n} serviço${n > 1 ? 's' : ''} para confirmar.`) + ' Toque para responder: Feito ou Reagendar.',
+    url: `/crm/#checkday-${day}`,
+    tag: 'zcheckday-' + day
+  } : {
+    title: (opt.test ? '[TESTE] ' : '') + (h20 || '🧹 ') + `as limpezas de hoje foram feitas?`,
+    body: !n ? 'Hoje não tem limpeza pendente — este é só um teste do aviso do fim do dia.' : (names.length ? 'Foi feita a casa de ' + list + '?' : `${n} casa${n > 1 ? 's' : ''} para confirmar.`) + ' Toque para responder: Feito ou Reagendar.',
     url: `/eva-crm/#checkday-${day}`,
     tag: 'checkday-' + day
   });
@@ -66,5 +76,5 @@ export async function runDayCheck(opt = {}) {
       if (e.statusCode === 404 || e.statusCode === 410) await fetch(`${SB}/rest/v1/push_subs?endpoint=eq.${encodeURIComponent(x.endpoint)}`, { method: 'DELETE', headers: h });
     }
   }));
-  return ({ ok: true, day, jobs: jobs.length, pending: n, sent });
+  return ({ ok: true, app, day, jobs: jobs.length, pending: n, sent });
 }

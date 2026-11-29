@@ -36,7 +36,7 @@ export async function saveAndNotify(lead) {
       const payload = JSON.stringify({
         title: lead.source === 'cleaning' ? '🧼 New cleaning lead: ' + (lead.name || 'website') : '🔔 Novo lead: ' + (lead.name || 'cliente do site'),
         body: [lead.service, lead.city].filter(Boolean).join(' – ') + (lead.phone ? '\n' + lead.phone : ''),
-        url: lead.source === 'cleaning' ? (leadId && lead.phone ? `/eva-crm/#sms-${leadId}` : '/eva-crm/#leads') : '/crm/#leads'
+        url: lead.source === 'cleaning' ? (leadId && lead.phone ? `/eva-crm/#sms-${leadId}` : '/eva-crm/#leads') : (leadId && lead.phone ? `/crm/#sms-${leadId}` : '/crm/#leads')
       });
       await Promise.all(subs.map(async x => {
         try { await webpush.sendNotification(x.sub, payload, { TTL: 86400, urgency: 'high' }); sent++; }

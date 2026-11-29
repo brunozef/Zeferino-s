@@ -9,6 +9,8 @@ export default async function handler(req, res) {
   const r = tok ? await fetch(`${SB}/auth/v1/user`, { headers: { apikey: PUB, Authorization: 'Bearer ' + tok } }) : null;
   const u = r && r.ok ? await r.json() : null;
   if (!u || !u.id) return res.status(401).json({ error: 'login' });
-  const out = await runDayCheck({ test: true, owner: u.id });
+  let b = req.body || {};
+  if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
+  const out = await runDayCheck({ test: true, owner: u.id, app: b.app === 'zcrm' ? 'zcrm' : 'eva' });
   return res.status(200).json(out);
 }
