@@ -167,8 +167,8 @@ tr.click:hover td{background:#fafbfc}
   .nav a{font-size:12px;font-weight:600;padding:9px 1px;gap:4px;min-height:60px;min-width:0;letter-spacing:-.2px}
   .nav svg{width:26px;height:26px}
   .nav .badge{position:absolute;top:4px;right:calc(50% - 26px);margin:0;font-size:11px}
-  .main{padding-bottom:170px}
-  .install{bottom:155px}
+  .main{padding-bottom:calc(var(--navh,250px) + 24px)}
+  .install{bottom:calc(var(--navh,250px) + 10px)}
 }
 </style>
 </head>
@@ -1720,5 +1720,11 @@ initDb();
 <script src="/js/addr-autocomplete.js?v=2"></script>
 <script src="/js/client-search.js?v=2"></script>
 <script src="/js/contacts-import.js?v=3"></script>
+<script>
+/* espaço embaixo = altura real da barra de botões, para nada ficar escondido atrás dela */
+(function(){function fit(){var n=document.querySelector('.side');if(!n)return;var h=window.matchMedia('(max-width:760px)').matches?n.offsetHeight:0;document.documentElement.style.setProperty('--navh',h+'px')}
+window.addEventListener('resize',fit);window.addEventListener('load',fit);document.addEventListener('DOMContentLoaded',fit);
+try{new ResizeObserver(fit).observe(document.querySelector('.side'))}catch(e){}setTimeout(fit,500);})();
+</script>
 </body>
 </html>
