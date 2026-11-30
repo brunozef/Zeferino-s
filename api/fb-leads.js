@@ -86,14 +86,14 @@ function isZeferinoLead(pageId, j) {
   const zefPages = env('FB_ZEFERINO_PAGE_IDS').split(',').map(x => x.trim()).filter(Boolean);
   if (zefPages.includes(String(pageId))) return true;
   const isZef = t => /zeferino/i.test(t || '') && !/clean|limpeza|eva/i.test(t || '');
-  return isZef(j.campaign_name) || isZef(j.form_name);
+  return isZef(j.campaign_name);
 }
 
 async function handleMetaLead(v) {
   const tokens = (() => { try { return JSON.parse(env('FB_PAGE_TOKENS') || '{}'); } catch { return {}; } })();
   const token = tokens[v.page_id] || (await storedToken(v.page_id)) || env('FB_PAGE_TOKEN');
   if (!token) return { ok: false, error: 'no_page_token' };
-  const url = `https://graph.facebook.com/v21.0/${encodeURIComponent(v.leadgen_id)}?fields=created_time,field_data,ad_name,campaign_name,form_id,form_name&access_token=${encodeURIComponent(token)}`;
+  const url = `https://graph.facebook.com/v21.0/${encodeURIComponent(v.leadgen_id)}?fields=created_time,field_data,ad_name,campaign_name,form_id&access_token=${encodeURIComponent(token)}`;
   const r = await fetch(url);
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.field_data) return { ok: false, error: 'graph_' + r.status, detail: j.error && j.error.message };
