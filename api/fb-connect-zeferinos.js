@@ -75,6 +75,7 @@ export default async function handler(req, res) {
     const acc = await gj(`${G}/me/accounts?fields=id,name,access_token&limit=50&access_token=${encodeURIComponent(longTok)}`);
     if (acc.ok) pages = (acc.j.data || []).filter(p => p.access_token);
   }
+  pages = pages.filter(p => /zeferino/i.test(p.name || '')); // só a(s) Página(s) da Zeferino's
   if (!pages.length) return res.status(400).json({ ok: false, message: 'Nenhuma Página liberada nesse token. Gere de novo e marque a Página Zeferino INC.' });
 
   // 4) inscreve cada Página no app (campo leadgen) e guarda os tokens
