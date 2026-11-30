@@ -89,7 +89,69 @@ function isZeferinoLead(pageId, j) {
   return isZef(j.campaign_name);
 }
 
-async function handleMetaLead(v) {
+function sbHeaders() {
+  const key = env('SUPABASE_SECRET_KEY').replace(/^Bearer\s+/i, '');
+  if (!key) return null;
+  const h = { apikey: key };
+  if (key.startsWith('eyJ')) h.Authorization = 'Bearer ' + key;
+  return h;
+}
+
+// Já existe um lead salvo com esse ID da Meta? (evita duplicar no resync)
+async function alreadySaved(leadgenId) {
+  const h = sbHeaders(); if (!h) return false;
+  try {
+    const r = await fetch(`https://oxjcnimuhjgcthvodmcn.supabase.co/rest/v1/leads?select=id&details=like.*${encodeURIComponent('Meta lead ID: ' + leadgenId)}*&limit=1`, { headers: h });
+    const rows = r.ok ? await r.json() : [];
+    return rows.length > 0;
+  } catch { return false; }
+}
+
+// Todos os tokens de Página conhecidos: {page_id: token}
+async function allPageTokens() {
+  const out = {};
+  const h = sbHeaders();
+  if (h) {
+    try {
+      const r = await fetch('https://oxjcnimuhjgcthvodmcn.supabase.co/rest/v1/eva_records?select=data&coll=eq._fb&id=eq.page_tokens', { headers: h });
+      const rows = r.ok ? await r.json() : [];
+      Object.assign(out, (rows[0] && rows[0].data) || {});
+    } catch {}
+  }
+  try { Object.assign(out, JSON.parse(env('FB_PAGE_TOKENS') || '{}')); } catch {}
+  const single = env('FB_PAGE_TOKEN');
+  if (single) {
+    try {
+      const me = await fetch(`https://graph.facebook.com/v21.0/me?fields=id&access_token=${encodeURIComponent(single)}`).then(r => r.json());
+      if (me && me.id && !out[me.id]) out[me.id] = single;
+    } catch {}
+  }
+  return out;
+}
+
+// Busca de novo na Meta os leads das últimas horas e salva os que faltarem no app
+async function resync(hours) {
+  const since = Math.floor(Date.now() / 1000) - hours * 3600;
+  const tokens = await allPageTokens();
+  const report = [];
+  for (const [pageId, token] of Object.entries(tokens)) {
+    const forms = await fetch(`https://graph.facebook.com/v21.0/${pageId}/leadgen_forms?fields=id,name&limit=50&access_token=${encodeURIComponent(token)}`).then(r => r.json()).catch(() => ({}));
+    for (const f of forms.data || []) {
+      const filt = encodeURIComponent(JSON.stringify([{ field: 'time_created', operator: 'GREATER_THAN', value: since }]));
+      const leads = await fetch(`https://graph.facebook.com/v21.0/${f.id}/leads?fields=id,created_time&limit=100&filtering=${filt}&access_token=${encodeURIComponent(token)}`).then(r => r.json()).catch(() => ({}));
+      for (const l of leads.data || []) {
+        if (await alreadySaved(l.id)) { report.push({ id: l.id, form: f.name, status: 'already_saved' }); continue; }
+        const r = await handleMetaLead({ leadgen_id: l.id, page_id: pageId }, true);
+        report.push({ id: l.id, form: f.name, status: r.ok ? 'saved' : (r.error || 'error') });
+      }
+      if (forms.error || leads.error) report.push({ form: f.name, error: (leads.error || forms.error).message });
+    }
+    if (forms.error) report.push({ page: pageId, error: forms.error.message });
+  }
+  return report;
+}
+
+async function handleMetaLead(v, skipCheck) {
   const tokens = (() => { try { return JSON.parse(env('FB_PAGE_TOKENS') || '{}'); } catch { return {}; } })();
   const token = tokens[v.page_id] || (await storedToken(v.page_id)) || env('FB_PAGE_TOKEN');
   if (!token) return { ok: false, error: 'no_page_token' };
@@ -99,18 +161,27 @@ async function handleMetaLead(v) {
   if (!r.ok || !j.field_data) return { ok: false, error: 'graph_' + r.status, detail: j.error && j.error.message };
   const f = fromFieldData(j.field_data);
   const source = isZeferinoLead(v.page_id, j) ? 'site' : 'cleaning';
+  if (!skipCheck && await alreadySaved(v.leadgen_id)) return { ok: true, duplicate: true };
   const lead = cleanLead({
     name: f.name, phone: f.phone, email: f.email, city: f.city, source,
     service: 'Facebook Lead Ad' + (j.campaign_name ? ' – ' + j.campaign_name : ''),
-    details: ['📣 Lead from Facebook/Instagram ad' + (j.ad_name ? ` (${j.ad_name})` : ''), ...f.extra].join('\n')
+    details: ['📣 Lead from Facebook/Instagram ad' + (j.ad_name ? ` (${j.ad_name})` : ''), ...f.extra, 'Meta lead ID: ' + v.leadgen_id].join('\n')
   });
-  return saveAndNotify(lead);
+  const saved = await saveAndNotify(lead);
+  console.log('fb-leads lead', v.leadgen_id, source, saved.ok ? 'saved' : saved.error);
+  return saved;
 }
 
 export default async function handler(req, res) {
   // Verificação do webhook pela Meta
   if (req.method === 'GET') {
     const q = req.query || {};
+    if (q.resync) {
+      const hours = Math.min(Math.max(parseInt(q.hours, 10) || 6, 1), 72);
+      const report = await resync(hours);
+      console.log('fb-leads resync', JSON.stringify(report));
+      return res.status(200).json({ ok: true, hours, report });
+    }
     if (q['hub.mode'] === 'subscribe' && env('FB_VERIFY_TOKEN') && q['hub.verify_token'] === env('FB_VERIFY_TOKEN')) {
       return res.status(200).send(String(q['hub.challenge'] || ''));
     }
@@ -140,6 +211,7 @@ export default async function handler(req, res) {
   // nosso token (um aviso falso não traz dados). Só registra no log.
   if (!sig || !safeEqual(sig, expected)) console.warn('fb-leads: signature mismatch');
 
+  console.log('fb-leads webhook', (body.entry || []).map(e => (e.changes || []).map(c => c.value && c.value.leadgen_id).join(',')).join(','));
   const results = [];
   for (const entry of body.entry || []) {
     for (const ch of entry.changes || []) {
