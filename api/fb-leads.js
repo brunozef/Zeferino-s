@@ -66,25 +66,30 @@ function fromFieldData(fd) {
   return { name, phone, email, city, extra };
 }
 
-// Token salvo pela página /api/fb-connect (Supabase eva_records, coll "_fb")
-async function storedToken(pageId) {
+// Tokens salvos pelas páginas /api/fb-connect (Eva, id "page_tokens") e
+// /api/fb-connect-zeferinos (Zeferino's, id "page_tokens_zef") — Supabase eva_records, coll "_fb"
+async function fbRow(id) {
   const key = env('SUPABASE_SECRET_KEY').replace(/^Bearer\s+/i, '');
-  if (!key) return '';
+  if (!key) return {};
   const h = { apikey: key };
   if (key.startsWith('eyJ')) h.Authorization = 'Bearer ' + key;
   try {
-    const r = await fetch('https://oxjcnimuhjgcthvodmcn.supabase.co/rest/v1/eva_records?select=data&coll=eq._fb&id=eq.page_tokens', { headers: h });
+    const r = await fetch(`https://oxjcnimuhjgcthvodmcn.supabase.co/rest/v1/eva_records?select=data&coll=eq._fb&id=eq.${id}`, { headers: h });
     const rows = r.ok ? await r.json() : [];
-    return ((rows[0] && rows[0].data) || {})[String(pageId)] || '';
-  } catch { return ''; }
+    return (rows[0] && rows[0].data) || {};
+  } catch { return {}; }
+}
+async function storedToken(pageId) {
+  return (await fbRow('page_tokens'))[String(pageId)] || (await fbRow('page_tokens_zef'))[String(pageId)] || '';
 }
 
-// Decide o CRM. Padrão: Eva's CRM (como já funcionava). Só vai para o Zeferino's CRM se a Página
-// estiver em FB_ZEFERINO_PAGE_IDS ou se o nome da campanha/formulário tiver "Zeferino"
-// (e não tiver clean/limpeza/eva).
-function isZeferinoLead(pageId, j) {
+// Decide o CRM. Padrão: Eva's CRM (como já funcionava). Vai para o Zeferino's CRM se a Página
+// estiver ligada pelo app Zeferino Leads, estiver em FB_ZEFERINO_PAGE_IDS, ou se o nome da
+// campanha tiver "Zeferino" (e não tiver clean/limpeza/eva).
+async function isZeferinoLead(pageId, j) {
   const zefPages = env('FB_ZEFERINO_PAGE_IDS').split(',').map(x => x.trim()).filter(Boolean);
   if (zefPages.includes(String(pageId))) return true;
+  if ((await fbRow('page_tokens_zef'))[String(pageId)]) return true;
   const isZef = t => /zeferino/i.test(t || '') && !/clean|limpeza|eva/i.test(t || '');
   return isZef(j.campaign_name);
 }
@@ -117,6 +122,7 @@ async function allPageTokens() {
       const rows = r.ok ? await r.json() : [];
       Object.assign(out, (rows[0] && rows[0].data) || {});
     } catch {}
+    Object.assign(out, await fbRow('page_tokens_zef'));
   }
   try { Object.assign(out, JSON.parse(env('FB_PAGE_TOKENS') || '{}')); } catch {}
   const single = env('FB_PAGE_TOKEN');
@@ -160,7 +166,7 @@ async function handleMetaLead(v, skipCheck) {
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.field_data) return { ok: false, error: 'graph_' + r.status, detail: j.error && j.error.message };
   const f = fromFieldData(j.field_data);
-  const source = isZeferinoLead(v.page_id, j) ? 'site' : 'cleaning';
+  const source = (await isZeferinoLead(v.page_id, j)) ? 'site' : 'cleaning';
   if (!skipCheck && await alreadySaved(v.leadgen_id)) return { ok: true, duplicate: true };
   const lead = cleanLead({
     name: f.name, phone: f.phone, email: f.email, city: f.city, source,
@@ -182,7 +188,8 @@ export default async function handler(req, res) {
       console.log('fb-leads resync', JSON.stringify(report));
       return res.status(200).json({ ok: true, hours, report });
     }
-    if (q['hub.mode'] === 'subscribe' && env('FB_VERIFY_TOKEN') && q['hub.verify_token'] === env('FB_VERIFY_TOKEN')) {
+    const vt = [env('FB_VERIFY_TOKEN'), env('FB_ZEF_VERIFY_TOKEN')].filter(Boolean);
+    if (q['hub.mode'] === 'subscribe' && vt.includes(String(q['hub.verify_token'] || ''))) {
       return res.status(200).send(String(q['hub.challenge'] || ''));
     }
     return res.status(403).send('forbidden');
@@ -203,13 +210,13 @@ export default async function handler(req, res) {
   }
 
   // Webhook da Meta: confere a assinatura
-  const secret = env('FB_APP_SECRET');
-  if (!secret) return res.status(503).json({ ok: false, error: 'not_configured' });
+  const secrets = [env('FB_APP_SECRET'), env('FB_ZEF_APP_SECRET')].filter(Boolean);
+  if (!secrets.length) return res.status(503).json({ ok: false, error: 'not_configured' });
   const sig = String(req.headers['x-hub-signature-256'] || '');
-  const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(raw, 'utf8').digest('hex');
+  const okSig = secrets.some(sec => safeEqual(sig, 'sha256=' + crypto.createHmac('sha256', sec).update(raw, 'utf8').digest('hex')));
   // Se a assinatura não bater, segue mesmo assim: os dados do lead vêm sempre da Graph API com o
   // nosso token (um aviso falso não traz dados). Só registra no log.
-  if (!sig || !safeEqual(sig, expected)) console.warn('fb-leads: signature mismatch');
+  if (!sig || !okSig) console.warn('fb-leads: signature mismatch');
 
   console.log('fb-leads webhook', (body.entry || []).map(e => (e.changes || []).map(c => c.value && c.value.leadgen_id).join(',')).join(','));
   const results = [];
