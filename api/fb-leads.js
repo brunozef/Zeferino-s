@@ -79,17 +79,30 @@ async function storedToken(pageId) {
   } catch { return ''; }
 }
 
+// Decide o CRM: Zeferino's se a Página estiver em FB_ZEFERINO_PAGE_IDS, ou se o nome da
+// campanha/formulário/Página tiver "Zeferino" (sem ser de limpeza). O resto vai para o Eva's CRM.
+async function isZeferinoLead(pageId, j, token) {
+  const zefPages = env('FB_ZEFERINO_PAGE_IDS').split(',').map(x => x.trim()).filter(Boolean);
+  if (zefPages.includes(String(pageId))) return true;
+  const isZef = t => /zeferino/i.test(t || '') && !/clean|limpeza|eva/i.test(t || '');
+  if (isZef(j.campaign_name) || isZef(j.form_name)) return true;
+  try {
+    const r = await fetch(`https://graph.facebook.com/v21.0/${encodeURIComponent(pageId)}?fields=name&access_token=${encodeURIComponent(token)}`);
+    const p = await r.json().catch(() => ({}));
+    return isZef(p.name);
+  } catch { return false; }
+}
+
 async function handleMetaLead(v) {
   const tokens = (() => { try { return JSON.parse(env('FB_PAGE_TOKENS') || '{}'); } catch { return {}; } })();
   const token = tokens[v.page_id] || (await storedToken(v.page_id)) || env('FB_PAGE_TOKEN');
   if (!token) return { ok: false, error: 'no_page_token' };
-  const url = `https://graph.facebook.com/v21.0/${encodeURIComponent(v.leadgen_id)}?fields=created_time,field_data,ad_name,campaign_name,form_id&access_token=${encodeURIComponent(token)}`;
+  const url = `https://graph.facebook.com/v21.0/${encodeURIComponent(v.leadgen_id)}?fields=created_time,field_data,ad_name,campaign_name,form_id,form_name&access_token=${encodeURIComponent(token)}`;
   const r = await fetch(url);
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.field_data) return { ok: false, error: 'graph_' + r.status, detail: j.error && j.error.message };
   const f = fromFieldData(j.field_data);
-  const zefPages = env('FB_ZEFERINO_PAGE_IDS').split(',').map(x => x.trim()).filter(Boolean);
-  const source = zefPages.includes(String(v.page_id)) ? 'site' : 'cleaning';
+  const source = (await isZeferinoLead(v.page_id, j, token)) ? 'site' : 'cleaning';
   const lead = cleanLead({
     name: f.name, phone: f.phone, email: f.email, city: f.city, source,
     service: 'Facebook Lead Ad' + (j.campaign_name ? ' – ' + j.campaign_name : ''),

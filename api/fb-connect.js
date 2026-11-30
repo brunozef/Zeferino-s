@@ -21,14 +21,14 @@ async function gj(url, opt) {
 }
 
 const PAGE = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Conectar Facebook – Eva's CRM</title>
+<title>Conectar Facebook – Zeferino's & Eva's CRM</title>
 <style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#fdf2f7;margin:0;padding:24px;color:#3a2030}
 .b{max-width:560px;margin:0 auto;background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
 h1{font-size:20px;margin:0 0 6px}p{line-height:1.5}textarea{width:100%;box-sizing:border-box;height:110px;font-family:monospace;font-size:12px;padding:10px;border:1px solid #e5b8cc;border-radius:8px}
 button{margin-top:12px;width:100%;padding:14px;font-size:16px;font-weight:600;border:0;border-radius:10px;background:#d63d7f;color:#fff;cursor:pointer}button:disabled{opacity:.6}
 #m{margin-top:16px;padding:14px;border-radius:10px;display:none;white-space:pre-line}.ok{background:#e9f7ee;color:#1f6b3a}.er{background:#fdecec;color:#8a1f1f}</style></head>
-<body><div class="b"><h1>🧼 Conectar o Facebook ao Eva's CRM</h1>
-<p>Cole aqui o <b>Access Token</b> do Graph API Explorer (app <b>Eva Leads</b>) e clique em <b>Conectar</b>.</p>
+<body><div class="b"><h1>🔗 Conectar o Facebook aos CRMs (Zeferino's e Eva's)</h1>
+<p>Cole aqui o <b>Access Token</b> do Graph API Explorer (app <b>Eva Leads</b>) e clique em <b>Conectar</b>. Marque as duas Páginas (Zeferino's e Eva's) ao gerar o token: os leads da Zeferino's vão para o Zeferino's CRM e os de limpeza para o Eva's CRM.</p>
 <textarea id="t" placeholder="EAA…"></textarea><button id="g">Conectar</button><div id="m"></div></div>
 <script>document.getElementById('g').onclick=async()=>{const b=document.getElementById('g'),m=document.getElementById('m'),t=document.getElementById('t').value.trim();
 if(!t){return}b.disabled=true;b.textContent='Conectando…';m.style.display='none';
@@ -74,7 +74,7 @@ export default async function handler(req, res) {
     const acc = await gj(`${G}/me/accounts?fields=id,name,access_token&limit=50&access_token=${encodeURIComponent(longTok)}`);
     if (acc.ok) pages = (acc.j.data || []).filter(p => p.access_token);
   }
-  if (!pages.length) return res.status(400).json({ ok: false, message: 'Nenhuma Página liberada nesse token. Gere de novo e marque a página da Eva.' });
+  if (!pages.length) return res.status(400).json({ ok: false, message: 'Nenhuma Página liberada nesse token. Gere de novo e marque as Páginas da Zeferino's e da Eva.' });
 
   // 4) inscreve cada Página no app (campo leadgen) e guarda os tokens
   const tokens = {};
