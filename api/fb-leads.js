@@ -66,6 +66,19 @@ function fromFieldData(fd) {
   return { name, phone, email, city, extra };
 }
 
+// ZIP → cidade (ex.: "33914" → "Cape Coral, FL 33914") para saber de onde é o cliente
+async function cityFromZip(v) {
+  const z = String(v || '').match(/\b(\d{5})\b/);
+  if (!z || /[a-z]{3,}/i.test(String(v).replace(/\bFL\b/i, ''))) return v; // já tem nome de cidade
+  try {
+    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 2500);
+    const r = await fetch('https://api.zippopotam.us/us/' + z[1], { signal: ac.signal }); clearTimeout(t);
+    if (!r.ok) return v;
+    const j = await r.json(); const pl = j.places && j.places[0];
+    return pl ? `${pl['place name']}, ${pl['state abbreviation']} ${z[1]}` : v;
+  } catch { return v; }
+}
+
 // Tokens salvos pelas páginas /api/fb-connect (Eva, id "page_tokens") e
 // /api/fb-connect-zeferinos (Zeferino's, id "page_tokens_zef") — Supabase eva_records, coll "_fb"
 async function fbRow(id) {
@@ -169,7 +182,7 @@ async function handleMetaLead(v, skipCheck) {
   const source = (await isZeferinoLead(v.page_id, j)) ? 'site' : 'cleaning';
   if (!skipCheck && await alreadySaved(v.leadgen_id)) return { ok: true, duplicate: true };
   const lead = cleanLead({
-    name: f.name, phone: f.phone, email: f.email, city: f.city, source,
+    name: f.name, phone: f.phone, email: f.email, city: await cityFromZip(f.city), source,
     service: 'Facebook Lead Ad' + (j.campaign_name ? ' – ' + j.campaign_name : ''),
     details: ['📣 Lead from Facebook/Instagram ad' + (j.ad_name ? ` (${j.ad_name})` : ''), ...f.extra, 'Meta lead ID: ' + v.leadgen_id].join('\n')
   });
