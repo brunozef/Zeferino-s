@@ -1157,9 +1157,15 @@ function saveConfig(){
 var WDAYS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const dShort=d=>`${WDAYS[new Date(d+'T12:00').getDay()]} ${d.slice(8,10)}/${d.slice(5,7)}`;
 function firstName(c){const f=((c.name||'').trim().split(/\s+/)[0]||'');return f?f.charAt(0).toUpperCase()+f.slice(1).toLowerCase():''}
-function svcPhrase(c){const s=String(c.service||'').trim();if(!s||/^(other|outro|not sure)/i.test(s))return 'your project';return 'your '+s.toLowerCase().replace(/\s*project$/,'')+' project'}
+function svcPhrase(c){let s=String(c.service||'').trim();
+  // Lead do anúncio: usa a resposta "What do you need" em vez do nome da campanha
+  if(/^facebook lead ad/i.test(s)){const q=leadInfo(c).qa.find(([k])=>/need|service|servi[cç]o|precisa|work|trabalho/i.test(k));s=q?q[1]:''}
+  if(!s||/^(other|outro|not sure)/i.test(s))return 'your project';
+  s=s.toLowerCase().replace(/\s*project$/,'').replace(/\s*[\/&+,]\s*/g,' and ').replace(/\s+/g,' ').trim();
+  s=s.replace(/([a-z]{3,}[^s])s$/,'$1');
+  return 'your '+s+' project'}
 function smsText(c){const n=firstName(c)||'there';
-  return `Hi, ${n}! This is Zeferino's Precision Finish. Thank you for reaching out about ${svcPhrase(c)}! We'd be happy to schedule a visit to take measurements and give you a free, no-obligation estimate. Could you please send us the full address of the property? We look forward to hearing from you.`}
+  return `Hi ${n}! My name is Bruno, from Zeferino's Precision Finish. Thank you for reaching out about ${svcPhrase(c)}! We'd be happy to schedule a visit to take measurements and give you a free, no-obligation estimate. Could you please send us the full address of the property? Looking forward to hearing from you!`}
 function telOf(c){let tel=(c.phone||'').replace(/[^0-9+]/g,'');if(/^\d{10}$/.test(tel))tel='+1'+tel;return tel}
 const smsSep=()=>/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'&':'?';
 function smsHref(c){return 'sms:'+telOf(c)+smsSep()+'body='+encodeURIComponent(smsText(c))}
