@@ -65,6 +65,19 @@
       ]
     },
     {
+      "source": "/social/:path*",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/content-machine/:path*",
       "headers": [
         {
