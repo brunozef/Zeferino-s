@@ -1,0 +1,5 @@
+<!doctype html><meta name="robots" content="noindex"><script>
+(async()=>{const src=decodeURIComponent(location.hash.slice(1));
+if(!src){parent.postMessage({ping:1},'*');return}
+try{const r=await fetch(src);const b=await r.blob();parent.postMessage({blob:b,size:b.size},'*')}catch(e){parent.postMessage({err:String(e)},'*')}})();
+</script>
