@@ -2,7 +2,9 @@
 const clean = v => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, 300);
 const esc = v => clean(v).replace(/([,;\\])/g, '\\$1');
 
+import oneoff from './_lib/oneoff-est.js';
 export default function handler(req, res) {
+  if (req.method === 'GET' && req.query && req.query.t) return oneoff(req, res); // temporário
   if (req.method !== 'POST') return res.status(405).send('POST only');
   let b = req.body || {};
   if (typeof b === 'string') b = Object.fromEntries(new URLSearchParams(b));
