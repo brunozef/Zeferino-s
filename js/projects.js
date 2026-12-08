@@ -177,6 +177,21 @@ const projects = [
       .concat([['01', 'Tall oven cabinet with upper cabinets and crown'], ['02', 'Kitchen corner with wall cabinets and crown molding'], ['03', 'Staggered-height wall cabinets with crown'], ['04', 'Wall cabinets and base cabinets ready for the countertop'], ['05', 'Bathroom vanity wall with base cabinets and a tall linen cabinet'], ['06', 'Vanity base cabinet beside the bathroom door']]
       .map(([f, t]) => ({ url: 'images/punta-gorda-deep-creek-cabinets/pgdc-' + f + '.jpg', title: t }))),
     pairs: []
+  },
+  {
+    id: 'naples-cabinet-crown-molding',
+    title: 'Stained crown molding on kitchen cabinets',
+    city: 'Naples', state: 'FL',
+    types: ['Trim & molding', 'Cabinets'],
+    service: 'Cabinet crown molding',
+    text: 'Custom stained crown molding installed on top of tall kitchen cabinets in a Naples home, fitted by hand with tight mitered corners and stepped heights, and stained to match the cabinetry all the way to the ceiling.',
+    cover: 6, feature: 6,
+    photos: [{ url: 'videos/naples-cabinet-crown-molding-poster.jpg', video: 'videos/naples-cabinet-crown-molding.mp4', title: 'Video: before and after of the cabinet crown molding in Naples' }]
+      .concat([['01-before-cabinets-no-crown', 'Before: tall cabinets stopping short of the ceiling'], ['02-before-cabinets-pendants', 'Before: cabinet run over the island without crown'], ['03-before-corner', 'Before: open corner at the top of the cabinets'], ['04-stained-crown-molding', 'Stained crown molding ready for installation'], ['05-after-crown-over-refrigerator', 'After: stained crown molding over the refrigerator wall'], ['06-after-stepped-crown', 'After: stepped crown molding on the tall cabinets'], ['07-after-crown-corner-detail', 'After: tight mitered crown corner at the ceiling'], ['08-after-kitchen-crown', 'After: crown molding across the whole kitchen']]
+      .map(([f, t]) => ({ url: 'images/naples-cabinet-crown/' + f + '.jpg', title: t }))),
+    pairs: [
+      { before: 'images/naples-cabinet-crown/01-before-cabinets-no-crown.jpg', after: 'images/naples-cabinet-crown/05-after-crown-over-refrigerator.jpg', label: 'Refrigerator wall cabinets, before and after the crown molding', view: 'side' }
+    ]
   }
 ];
 
