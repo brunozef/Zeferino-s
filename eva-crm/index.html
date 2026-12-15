@@ -533,6 +533,16 @@ function textClient(id){const c=S.clients[id];if(!c||!c.phone)return;let tel=(c.
   const first=((c.name||'').trim().split(/\s+/)[0]||'');const sep=/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'&':'?';
   location.href='sms:'+tel+sep+'body='+encodeURIComponent(`Hi ${first.charAt(0).toUpperCase()+first.slice(1).toLowerCase()}, this is Eva from Eva's Expert Cleaning Services. `)}
 function isEva(){return whoAmI()==='Eva'}
+/* Follow-up: para quem já recebeu o primeiro contato e não respondeu */
+function followText(c){const f=((c.name||'').trim().split(/\s+/)[0]||'');const n=f?f.charAt(0).toUpperCase()+f.slice(1).toLowerCase():'there';
+  return `Hi ${n}! Just checking in to see if you're still interested in our cleaning service. We offer a free estimate! If you have any questions or need anything, feel free to reach out anytime. We'd be happy to help you!
+Eva 😊`}
+function contacted(c){return !!c.smsAt||['contacted','quoted'].includes(c.leadStatus)}
+function sendFollowUp(id){const c=S.clients[id];if(!c||!c.phone)return;closeModal();
+  let tel=(c.phone||'').replace(/[^0-9+]/g,'');if(/^\d{10}$/.test(tel))tel='+1'+tel;
+  const x=clone(c);x.fuAt=new Date().toISOString();x.fuBy=whoAmI();x.fuCount=(+x.fuCount||0)+1;if(x.leadStatus==='new')x.leadStatus='contacted';put('clients',x);
+  const sep=/iPhone|iPad|Macintosh/.test(navigator.userAgent)?'&':'?';location.href='sms:'+tel+sep+'body='+encodeURIComponent(followText(c))}
+const fuDate=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
 function smsCheck(){if(!isEva()||document.querySelector('.modal-bg')||/^#sms-/.test(location.hash||''))return;
   const lim=Date.now()-3*864e5;
   const c=Object.values(S.clients).filter(c=>c.lead&&c.phone&&!c.smsAt&&c.leadStatus==='new'&&new Date(c.leadDate||0).getTime()>lim&&!(S.smsSkip||new Set()).has(c.id)).sort((a,b)=>(b.leadDate||'').localeCompare(a.leadDate||''))[0];
@@ -585,8 +595,9 @@ function leadCard(c){
   ${L.type||L.freq?`<div style="background:#f6f7f9;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14px">${L.type?`<div class="small muted">Tipo de limpeza</div><div>${esc(leadTr(L.type))}</div>`:''}${L.freq&&leadTr(L.freq)!==leadTr(L.type)?`<div class="small muted" style="margin-top:${L.type?6:0}px">Frequência</div><div>${esc(leadTr(L.freq))}</div>`:''}</div>`:''}
   ${L.notes.length?`<div style="margin-top:8px"><div class="small muted">Observações do cliente</div><p class="small" style="white-space:pre-wrap;margin:2px 0 0">${esc(L.notes.join('\n'))}</p></div>`:''}
   ${c.smsAt?`<div class="small" style="margin-top:8px;color:#1f6b3a">📩 SMS enviado${c.smsBy?' por '+esc(c.smsBy):''} · ${new Date(c.smsAt).toLocaleString('pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`:''}
+  ${c.fuAt?`<div class="small" style="margin-top:4px;color:#1f6b3a">🔁 Follow-up enviado${+c.fuCount>1?' ('+c.fuCount+'x)':''}${c.fuBy?' por '+esc(c.fuBy):''} · ${fuDate(c.fuAt)}</div>`:''}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px">
-   ${c.phone?`<button class="btn sm ${c.smsAt?'':'a'}" onclick="sendLeadSms('${c.id}')">💬 ${c.smsAt?'Mandar SMS de novo':'Mandar SMS'}</button>`:''}
+   ${c.phone?(contacted(c)?`<button class="btn sm a" onclick="sendFollowUp('${c.id}')">🔁 ${c.fuAt?'Follow-up de novo':'Mandar follow-up'}</button>`:`<button class="btn sm a" onclick="sendLeadSms('${c.id}')">💬 Mandar SMS</button>`):''}
    <button class="btn sm" onclick="editJob(null,'${c.id}');setLead('${c.id}','contacted',true)">Agendar visita</button>
    <button class="btn sm a" onclick="setLead('${c.id}','quoted',true);newDoc('estimate','${c.id}')">Criar orçamento</button>
    <button class="btn sm" onclick="S.view='clientes';S.clientId='${c.id}';render()">Ver cliente</button>
@@ -597,11 +608,14 @@ function vLeads(){
   const f=S.leadF||'open';
   let list=Object.values(S.clients).filter(c=>c.lead);
   if(f==='open') list=list.filter(c=>['new','contacted','quoted'].includes(c.leadStatus));
-  list.sort((a,b)=>(b.leadDate||'').localeCompare(a.leadDate||''));
+  if(f==='fu') list=list.filter(c=>c.phone&&['contacted','quoted'].includes(c.leadStatus)&&contacted(c));
+  if(f==='fu') list.sort((a,b)=>(a.fuAt||a.smsAt||a.leadDate||'').localeCompare(b.fuAt||b.smsAt||b.leadDate||''));
+  else list.sort((a,b)=>(b.leadDate||'').localeCompare(a.leadDate||''));
   return `<div class="row spread"><div><h1>Leads</h1><p class="sub">Pedidos do formulário de limpeza do site (zeferinosusa.com/cleaning) entram aqui na hora</p></div>
   <div class="row">${isEva()?'<button class="btn a" onclick="openMessages()">💬 Mensagens</button>':''}${pushBtn()}<span class="small muted">${esc(S.leadMsg||'')}</span><button class="btn a" ${S.importing?'disabled':''} onclick="importLeads(true)">${S.importing?'Verificando…':'Atualizar leads'}</button></div></div>
-  <div class="tabs">${[['open','Em aberto'],['all','Todos']].map(([k,v])=>`<button class="${f===k?'on':''}" onclick="S.leadF='${k}';render()">${v}</button>`).join('')}</div>
+  <div class="tabs">${[['open','Em aberto'],['fu','🔁 Follow-up ('+Object.values(S.clients).filter(c=>c.lead&&c.phone&&['contacted','quoted'].includes(c.leadStatus)&&contacted(c)).length+')'],['all','Todos']].map(([k,v])=>`<button class="${f===k?'on':''}" onclick="S.leadF='${k}';render()">${v}</button>`).join('')}</div>
   ${list.length?`<div class="row" style="margin-bottom:6px"><button class="btn sm" onclick="${list.every(c=>S.leadSel.has(c.id))?'S.leadSel.clear()':`[${list.map(c=>`'${c.id}'`).join(',')}].forEach(i=>S.leadSel.add(i))`};render()">${list.every(c=>S.leadSel.has(c.id))?'Desmarcar todos':'Selecionar todos'}</button>${S.leadSel.size?`<button class="btn sm d" onclick="askDelLeads([...S.leadSel])">🗑 Apagar selecionados (${S.leadSel.size})</button><button class="btn sm ghost" onclick="S.leadSel.clear();render()">Limpar seleção</button>`:''}</div>`:''}
+  ${f==='fu'?'<p class="small muted" style="margin:0 0 8px">Clientes que já receberam o primeiro contato e ainda não fecharam. Toque em <b>🔁 Mandar follow-up</b> para abrir o SMS pronto. Quem esperou mais aparece primeiro.</p>':''}
   ${list.length?list.map(leadCard).join(''):'<div class="card empty">Nenhum lead aqui ainda. Quando alguém preencher o formulário do site, ele aparece nesta tela.</div>'}`;
 }
 function parseForm(txt){
@@ -686,7 +700,7 @@ function vClient(){
   const bal=docs.filter(d=>d.kind==='invoice'&&d.status!=='paid'&&d.status!=='draft').reduce((s,d)=>s+totals(d).balance,0);
   return `<button class="btn sm ghost" onclick="S.clientId=null;render()">← Clientes</button>
   <div class="row spread" style="margin:8px 0 16px"><div><h1>${esc(c.name)}</h1><p class="sub" style="margin:0">${esc(c.type||'')}${c.company?' · '+esc(c.company):''}</p></div>
-  <div class="row">${c.phone?`<button class="btn a" onclick="${c.lead?`sendLeadSms('${c.id}')`:`textClient('${c.id}')`}">💬 Mandar SMS</button>`:''}<button class="btn" onclick="saveContact('${c.id}')">📇 Salvar no celular</button><button class="btn" onclick="shareCleaning('${c.id}')">📤 Mandar p/ outra limpadora</button><button class="btn" onclick="editClient('${c.id}')">Editar</button><button class="btn" onclick="editJob(null,'${c.id}')">+ Agendar</button><button class="btn a" onclick="newDoc('estimate','${c.id}')">+ Estimate</button></div></div>
+  <div class="row">${c.phone?`<button class="btn a" onclick="${c.lead&&!contacted(c)?`sendLeadSms('${c.id}')`:`textClient('${c.id}')`}">💬 Mandar SMS</button>`:''}${c.phone&&c.lead&&contacted(c)?`<button class="btn a" onclick="sendFollowUp('${c.id}')">🔁 Follow-up</button>`:''}<button class="btn" onclick="saveContact('${c.id}')">📇 Salvar no celular</button><button class="btn" onclick="shareCleaning('${c.id}')">📤 Mandar p/ outra limpadora</button><button class="btn" onclick="editClient('${c.id}')">Editar</button><button class="btn" onclick="editJob(null,'${c.id}')">+ Agendar</button><button class="btn a" onclick="newDoc('estimate','${c.id}')">+ Estimate</button></div></div>
   <div class="grid two">
    <div class="card"><b>Contato</b>
     <table style="margin-top:8px">
