@@ -65,7 +65,7 @@ const projects = [
     city: 'Sanibel Island', state: 'FL',
     types: ['Stairs & railings'],
     service: 'Exterior finish carpentry',
-    text: 'Repair of a damaged section of deck railing on a raised home: new wood railing and balusters built and fitted to the existing rails and stairs.',
+    text: 'Repair of a damaged section of deck railing on a raised home: new wood railing and balusters built and fitted to the existing rails and stairs. Completed as a subcontractor for another company.',
     cover: 4, feature: 4,
     photos: [['01-before-stairs', 'Before: deck and stair railing'], ['02-before-railing', 'Before: damaged railing section'], ['03-after-railing', 'After: new railing section installed'], ['04-after-view', 'After: new railing seen from the deck'], ['05-after-exterior', 'After: the finished deck from outside']]
       .map(([f, t]) => ({ url: 'images/sanibel-deck-railing-' + f + '.jpg', title: t })),
@@ -79,7 +79,7 @@ const projects = [
     city: 'Sanibel Island', state: 'FL',
     types: ['Doors & windows'],
     service: 'Door installation',
-    text: 'Replacement of the old standard sliding glass doors on two levels of a Sanibel Island home with new PGT WinGuard impact-rated sliding doors.',
+    text: 'Replacement of the old standard sliding glass doors on two levels of a Sanibel Island home with new PGT WinGuard impact-rated sliding doors. Completed as a subcontractor for another company.',
     cover: 6, feature: 7,
     photos: [['01-before-upper-doors', 'Before: old sliding doors on the upper deck'], ['02-before-deck-doors', 'Before: old sliding doors on the lower deck'], ['03-removing-old-door', 'Removing the old sliding door'], ['04-old-panels-removed', 'Old door panels removed'], ['05-opening-ready', 'Opening prepared for the new door'], ['06-installing-impact-door', 'Installing the new impact sliding door'], ['07-after-upper-impact-door', 'After: new impact sliding door on the upper deck'], ['08-after-deck-impact-doors', 'After: new impact sliding doors on the lower deck']]
       .map(([f, t]) => ({ url: 'images/sanibel-impact-doors-' + f + '.jpg', title: t })),
@@ -107,7 +107,7 @@ const projects = [
     city: 'Arcadia Area', state: 'FL',
     types: ['Doors & windows'],
     service: 'Window installation',
-    text: 'Installation of new PlyGem windows in a new construction home near Arcadia, with flashing tape sealed around every opening, followed by exterior window trim and siding.',
+    text: 'Installation of new PlyGem windows in a new construction home near Arcadia, with flashing tape sealed around every opening, followed by exterior window trim and siding. Completed as a subcontractor for another company.',
     cover: 6, feature: 6,
     photos: [['01-before-front-openings', 'Before: rough window openings on the front of the house'], ['02-before-corner', 'Before: house wrapped, openings ready'], ['03-rough-opening-flashed', 'Rough opening with sill flashing'], ['04-new-plygem-window', 'New PlyGem window before installation'], ['05-window-installed', 'Window installed in the opening'], ['06-window-flashing-tape', 'Window sealed with flashing tape'], ['07-front-windows-installed', 'After: front windows and door installed'], ['08-side-window-installed', 'Side window installed'], ['09-rear-window-installed', 'Rear window installed'], ['10-window-trim-siding', 'Window trim with siding going on']]
       .map(([f, t]) => ({ url: 'images/new-construction-windows-' + f + '.jpg', title: t })),
