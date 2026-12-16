@@ -4,6 +4,8 @@
 // POST /api/fb-connect  {token} -> confere o token, troca por token longo,
 //      pega o token permanente da(s) Página(s), inscreve a Página no app (leadgen)
 //      e guarda o token no Supabase (eva_records, coll "_fb").
+import { adFeedback } from './_lib/ad-feedback.js';
+
 const SB = 'https://oxjcnimuhjgcthvodmcn.supabase.co';
 const G = 'https://graph.facebook.com/v21.0';
 const env = k => (process.env[k] || '').trim();
@@ -45,6 +47,11 @@ export default async function handler(req, res) {
     return res.status(200).send(PAGE);
   }
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
+
+  // Retorno do CRM para os anúncios (mesma função para não passar do limite de funções da Vercel)
+  let ab = req.body;
+  if (typeof ab === 'string') { try { ab = JSON.parse(ab); } catch { ab = {}; } }
+  if (ab && /^ads-/.test(String(ab.action || ''))) return adFeedback(req, res, ab);
 
   const appId = env('FB_ZEF_APP_ID');
   const secret = env('FB_ZEF_APP_SECRET');

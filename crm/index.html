@@ -19,6 +19,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="/crm/ads.js?v=1"></script>
 <style>
 :root{
   --navy:#161514;--navy2:#2a2622;--amber:#b8956a;--amber2:#806340;--amber-l:#d2b48a;--bg:#f3f0ea;--card:#fbfaf7;
@@ -312,7 +313,7 @@ const DEFAULT_SETTINGS = {
 };
 
 /* ============ ESTADO ============ */
-const S = {clients:{},jobs:{},docs:{},services:{},crew:{},expenses:{},crewpays:{},settings:JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+const S = {clients:{},jobs:{},docs:{},services:{},crew:{},expenses:{},crewpays:{},adstages:{},settings:JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
   view:'painel',docTab:'estimate',edit:null,docId:null,clientId:null,calMonth:null,calSel:null,catQ:'',catC:'',cliQ:'',loaded:false,offline:false};
 let db=null, dl=true;
 const KINDS = {estimate:{pt:'Estimate',pre:'EST',en:'ESTIMATE'},contract:{pt:'Contrato',pre:'CTR',en:'CONTRACT'},invoice:{pt:'Invoice',pre:'INV',en:'INVOICE'}};
@@ -368,10 +369,11 @@ async function save(coll,id,data){
   const {error}=await sb.from('crm_records').upsert({owner:USER.id,coll,id,data,updated_at:new Date().toISOString()},{onConflict:'owner,coll,id'});
   if(error) toast('Erro ao salvar: '+error.message);
 }
-async function put(coll,obj){ obj=clone(obj); S[coll][obj.id]=obj; render(); await save(coll,obj.id,obj); }
+async function put(coll,obj){ obj=clone(obj); S[coll][obj.id]=obj; render(); if(coll==='clients'||coll==='jobs'||coll==='docs')adQueue(); await save(coll,obj.id,obj); }
 async function del(coll,id){
   delete S[coll][id]; render();
   if(!USER) return;
+  if(coll==='clients'||coll==='jobs'||coll==='docs') adQueue();
   const {error}=await sb.from('crm_records').delete().match({owner:USER.id,coll,id});
   if(error) toast('Erro ao excluir');
 }
@@ -383,13 +385,14 @@ async function nextNumber(kind){
   return KINDS[kind].pre+'-'+n;
 }
 async function loadAll(){
-  const {data,error}=await sb.from('crm_records').select('coll,id,data');
+  const {data,error}=await sb.from('crm_records').select('coll,id,data').neq('coll','_ads');
   if(error){S.offline=true;S.loaded=true;render();return}
-  const m={clients:{},jobs:{},docs:{},services:{},crew:{},expenses:{},crewpays:{}};
+  const m={clients:{},jobs:{},docs:{},services:{},crew:{},expenses:{},crewpays:{},adstages:{}};
   for(const r of data){ if(r.coll==='settings'){S.settings={...clone(DEFAULT_SETTINGS),...r.data};if(!S.settings.phone)S.settings.phone=DEFAULT_SETTINGS.phone} else if(m[r.coll]) m[r.coll][r.id]=r.data; }
-  if(!S.edit){Object.assign(S,m)} else {S.clients=m.clients;S.jobs=m.jobs;S.services=m.services;S.crew=m.crew;S.expenses=m.expenses;S.crewpays=m.crewpays}
+  if(!S.edit){Object.assign(S,m)} else {S.clients=m.clients;S.jobs=m.jobs;S.services=m.services;S.crew=m.crew;S.expenses=m.expenses;S.crewpays=m.crewpays;S.adstages=m.adstages}
   S.offline=false;S.loaded=true;S.lastSync=Date.now();
   if(!document.querySelector('.modal-bg')) render();
+  adQueue();
 }
 function showLogin(msg){
   let el=document.getElementById('login');
@@ -530,8 +533,8 @@ function vPainel(){
 }
 
 /* ---------- Leads ---------- */
-const LSTAT={new:'Novo',contacted:'Contatado',quoted:'Estimate enviado',won:'Fechado',lost:'Perdido'};
-const LCLS={new:'t-overdue',contacted:'t-sent',quoted:'t-partial',won:'t-done',lost:'t-draft'};
+const LSTAT={new:'Novo',contacted:'Contatado',scheduled:'Estimate marcado',visited:'Visita feita',quoted:'Estimate enviado',won:'Fechado',lost:'Perdido'};
+const LCLS={new:'t-overdue',contacted:'t-sent',scheduled:'t-partial',visited:'t-partial',quoted:'t-partial',won:'t-done',lost:'t-draft'};
 function newLeads(){return Object.values(S.clients).filter(c=>c.lead&&c.leadStatus==='new')}
 /* ---------- Salvar contato no celular (.vcf) ---------- */
 function saveContact(id){const c=S.clients[id];if(!c)return;
@@ -545,11 +548,13 @@ function setLead(id,st,onlyIfNew){const c=S.clients[id];if(!c)return;if(onlyIfNe
 function vLeads(){
   const f=S.leadF||'open';
   let list=Object.values(S.clients).filter(c=>c.lead);
-  if(f==='open') list=list.filter(c=>['new','contacted','quoted'].includes(c.leadStatus));
+  if(f==='open') list=list.filter(c=>['new','contacted','scheduled','visited','quoted'].includes(c.leadStatus));
+  if(f==='won') list=list.filter(c=>c.leadStatus==='won');
   list.sort((a,b)=>(b.leadDate||'').localeCompare(a.leadDate||''));
   return `<div class="row spread"><div><h1>Leads</h1><p class="sub">Pedidos de orçamento do formulário do site (zeferinosusa.com) entram aqui na hora</p></div>
   <div class="row"><button class="btn a" onclick="openMessages()">💬 Mensagens</button>${pushBtn()}<span class="small muted">${esc(S.leadMsg||'')}</span><button class="btn a" ${S.importing?'disabled':''} onclick="importLeads(true)">${S.importing?'Verificando…':'Atualizar leads'}</button></div></div>
-  <div class="tabs">${[['open','Em aberto'],['all','Todos']].map(([k,v])=>`<button class="${f===k?'on':''}" onclick="S.leadF='${k}';render()">${v}</button>`).join('')}</div>
+  ${adFunnel()}
+  <div class="tabs">${[['open','Em aberto'],['won','Fechados'],['all','Todos']].map(([k,v])=>`<button class="${f===k?'on':''}" onclick="S.leadF='${k}';render()">${v}</button>`).join('')}</div>
   ${list.length?`<div class="row" style="margin-bottom:6px"><button class="btn sm" onclick="${list.every(c=>S.leadSel.has(c.id))?'S.leadSel.clear()':`[${list.map(c=>`'${c.id}'`).join(',')}].forEach(i=>S.leadSel.add(i))`};render()">${list.every(c=>S.leadSel.has(c.id))?'Desmarcar todos':'Selecionar todos'}</button>${S.leadSel.size?`<button class="btn sm d" onclick="askDelLeads([...S.leadSel])">🗑 Apagar selecionados (${S.leadSel.size})</button><button class="btn sm ghost" onclick="S.leadSel.clear();render()">Limpar seleção</button>`:''}</div>`:''}
   ${list.length?list.map(leadCard).join(''):'<div class="card empty">Nenhum lead aqui ainda. Quando alguém preencher o formulário do site, ele aparece nesta tela.</div>'}`;
 }
@@ -1132,6 +1137,7 @@ function vConfig(){
   return `<h1>Configurações</h1><p class="sub">Dados da empresa e padrões que aparecem nos documentos</p>
   <div class="card" style="margin-bottom:14px"><b>🔔 Aviso do fim do dia (18h · 19h · 20h)</b><div class="small muted" style="margin:4px 0 10px">Nos dias com serviço (obra) agendado, às 18h o celular pergunta se os serviços foram feitos. Se ainda faltar responder algum, avisa de novo às 19h e às 20h. Ao tocar, abre a tela para marcar <b>Feito</b> ou <b>Reagendar</b>.</div>
    <div class="row" style="gap:8px">${pushBtn()}<button class="btn a" onclick="testDayPush()">📲 Mandar teste agora</button></div></div>
+  ${adConfig()}
   <div class="card"><b>Empresa</b><div class="fg" style="margin-top:10px">
    ${F('company','Nome comercial')}${F('legal','Razão social (no contrato)')}${F('phone','Telefone','tel')}${F('email','E-mail','email')}${F('address','Endereço')}${F('website','Site')}${F('license','Licença / registro (opcional)','text','Ex.: Lee County BTR #')}${F('insurance','Seguro (texto no contrato)')}
   </div></div>
@@ -1200,7 +1206,7 @@ function promptLeadSms(id){const c=S.clients[id];if(!c||!c.phone||c.smsAt)return
 function leadInfo(c){
   const o={qa:[],notes:[]};const ph=String(c.phone||'').replace(/\D/g,'').slice(-10);
   for(const raw of String(c.project||'').split(/\r?\n/)){
-    const line=raw.trim();if(!line||/^📣/.test(line))continue;
+    const line=raw.trim();if(!line||/^📣|^(Meta lead|Google click) ID:/.test(line))continue;
     const i=line.indexOf(': ');
     if(i<0||i>70){o.notes.push(line);continue}
     const k=line.slice(0,i).replace(/_/g,' ').trim(),v=line.slice(i+2).replace(/_/g,' ').trim();if(!v)continue;
@@ -1233,6 +1239,7 @@ function leadCard(c){
   ${L.qa.length?`<div style="background:#f6f4ef;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14px">${L.qa.map(([q,a],k)=>`<div style="margin-top:${k?6:0}px"><div class="small muted">${esc(q)}</div><div>${esc(a)}</div></div>`).join('')}</div>`:''}
   ${L.notes.length?`<div style="margin-top:8px"><div class="small muted">Detalhes do projeto</div><p class="small" style="white-space:pre-wrap;margin:2px 0 0">${esc(L.notes.join('\n'))}</p></div>`:''}
   ${c.smsAt?`<div class="small" style="margin-top:8px;color:#1f6b3a">📩 SMS enviado · ${new Date(c.smsAt).toLocaleString('pt-BR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`:''}
+  ${adRail(c)}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px">
    ${c.phone?`<button class="btn sm ${c.smsAt?'':'a'}" onclick="sendLeadSms('${c.id}')">💬 ${c.smsAt?'Mandar SMS de novo':'Mandar SMS'}</button>`:''}
    <button class="btn sm" onclick="editJob(null,'${c.id}');setLead('${c.id}','contacted',true)">Agendar visita</button>
