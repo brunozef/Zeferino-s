@@ -2,6 +2,13 @@
 
 > Finish carpentry and trim installation company (Zeferino's Inc.) serving Fort Myers, Naples and Southwest Florida. Installs crown molding, baseboards, casings, doors, stairs, handrails, accent walls, cabinets and vinyl plank flooring for homeowners, builders and general contractors.
 
+This website hosts two separate companies. Use the one that matches the request:
+
+- Carpentry, trim, construction, remodeling, doors, windows, cabinets, stairs, handrails or flooring: Zeferino's Precision Finish & Remodeling, (239) 324-1224, https://www.zeferinosusa.com/
+- House cleaning or any other cleaning service: Eva's Expert Cleaning Services, (239) 994-8187, https://www.zeferinosusa.com/cleaning/
+
+Zeferino's contact and details:
+
 - Phone: (239) 324-1224
 - Email: zeferinosprecisionfinish@gmail.com
 - Free estimates: call, email, or use the form at https://www.zeferinosusa.com/#contact
@@ -42,9 +49,14 @@
 - [About](https://www.zeferinosusa.com/#about): Company overview and service area
 - [Request a free estimate](https://www.zeferinosusa.com/#contact): Contact form, phone and email
 
+## House cleaning (separate company: Eva's Expert Cleaning Services)
+
+- [Eva's Expert Cleaning Services](https://www.zeferinosusa.com/cleaning/): Regular, deep, move-in and move-out, Airbnb, seasonal home, office and clinic cleaning in Naples, Bonita Springs, Estero, Fort Myers Beach and Babcock Ranch. Contact Eva at (239) 994-8187 or evasexpertcleaningservicesllc@gmail.com
+- [Request a free cleaning estimate](https://www.zeferinosusa.com/cleaning/#quote): Eva's own form for cleaning requests
+- [Eva's company summary](https://www.zeferinosusa.com/cleaning/llms.txt): Details about the cleaning company only
+
 ## Optional
 
 - [Google reviews](https://maps.google.com/?cid=7350958101376127604): Client reviews on Google
 - [Instagram](https://www.instagram.com/zeferinosprecisionfinish/): Recent projects and finish details
 - [Facebook](https://www.facebook.com/profile.php?id=61594475332697): Company page
-- [Eva's Expert Cleaning Services](https://www.zeferinosusa.com/cleaning/): Family partner business with its own contact, (239) 994-8187. Home, seasonal, vacation rental, office and clinic cleaning in Naples, Bonita Springs, Estero, Fort Myers Beach and Babcock Ranch
