@@ -1,3 +1,5 @@
+# Public pages may be crawled by search engines and AI search assistants
+# (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, ClaudeBot and others).
 User-agent: *
 Allow: /
 Disallow: /api/
