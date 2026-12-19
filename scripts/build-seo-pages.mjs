@@ -17,6 +17,7 @@ const PHONE = '(239) 324-1224';
 const TEL = '+12393241224';
 const EMAIL = 'zeferinosprecisionfinish@gmail.com';
 const IG = 'https://www.instagram.com/zeferinosprecisionfinish/';
+const FB = 'https://www.facebook.com/profile.php?id=61594475332697';
 const BIZ_ID = SITE + '/#business';
 const AREA = ['Fort Myers', 'Naples', 'Estero', 'Bonita Springs', 'Cape Coral', 'Sanibel Island', 'Punta Gorda', 'Port Charlotte', 'Babcock Ranch'];
 // Must match the Google Business Profile name exactly.
@@ -467,6 +468,7 @@ const footer = `<footer class="site">
           <li><a href="tel:${TEL}">${PHONE}</a></li>
           <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
           <li><a href="${IG}" target="_blank" rel="noopener">@zeferinosprecisionfinish</a></li>
+          <li><a href="${FB}" target="_blank" rel="noopener">Zeferino&#39;s INC</a></li>
           <li><span>Southwest Florida</span></li>
         </ul>
       </div>
@@ -541,6 +543,7 @@ ${JSON.stringify(ld)}
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></g></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></symbol>
 </svg>
 <div class="topbar">
   <div class="wrap">
@@ -549,6 +552,7 @@ ${JSON.stringify(ld)}
       <a href="tel:${TEL}"><svg class="icon"><use href="#i-phone"/></svg>${PHONE}</a>
       <a class="wide" href="mailto:${EMAIL}"><svg class="icon"><use href="#i-mail"/></svg>${EMAIL}</a>
       <a href="${IG}" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-ig"/></svg><span class="wide">Instagram</span></a>
+      <a href="${FB}" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon"><use href="#i-fb"/></svg><span class="wide">Facebook</span></a>
     </div>
   </div>
 </div>
