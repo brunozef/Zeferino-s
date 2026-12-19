@@ -18,7 +18,9 @@ const TEL = '+12393241224';
 const EMAIL = 'zeferinosprecisionfinish@gmail.com';
 const IG = 'https://www.instagram.com/zeferinosprecisionfinish/';
 const BIZ_ID = SITE + '/#business';
-const AREA = ['Fort Myers', 'Naples', 'Cape Coral', 'Bonita Springs', 'Estero', 'Sanibel Island'];
+const AREA = ['Fort Myers', 'Naples', 'Estero', 'Bonita Springs', 'Cape Coral', 'Sanibel Island', 'Punta Gorda', 'Port Charlotte', 'Babcock Ranch'];
+// Must match the Google Business Profile name exactly.
+const BIZ_NAME = "Zeferino's Precision Finish";
 
 /* ---------- shared stylesheet: the home page's own styles + a few page rules ---------- */
 const home = readFileSync('index.html', 'utf8');
@@ -80,6 +82,22 @@ const ph = {
   shBeams: P('southaven-hospital-02-ceiling-beams-lobby.jpg', 'Decorative ceiling beams at the entrance', 'Southaven, MS'),
   sbRail: P('sanibel-deck-railing-03-after-railing.jpg', 'New deck railing section built and fitted', 'Sanibel Island, FL'),
   sbHandrail: P('sanibel-exterior-handrail/4EA3DBFF-8CCE-4055-ACD4-BB834CF81EDC_1_105_c.jpeg', 'Exterior wood handrail on stairs and porch', 'Sanibel Island, FL'),
+  sbRailView: P('sanibel-deck-railing-04-after-view.jpg', 'New railing seen from the deck', 'Sanibel Island, FL'),
+  sbRailExt: P('sanibel-deck-railing-05-after-exterior.jpg', 'Rebuilt deck railing seen from outside', 'Sanibel Island, FL'),
+  ccStairsBefore: P('cape-coral-01-stairs-before.jpg', 'Before: staircase before the work', 'Cape Coral, FL'),
+  ccStairsTop: P('cape-coral-08-stairs-top-view.jpg', 'Finished stairs seen from the top', 'Cape Coral, FL'),
+  tpCloset: P('tampa-flex-molding-05-closet-door.jpg', 'Louvered closet door with casing', 'Tampa, FL'),
+  pgOven: P('punta-gorda-deep-creek-cabinets/pgdc-01.jpg', 'Tall oven cabinet with upper cabinets and crown', 'Punta Gorda, FL'),
+  pgCorner: P('punta-gorda-deep-creek-cabinets/pgdc-02.jpg', 'Kitchen corner with wall cabinets and crown molding', 'Punta Gorda, FL'),
+  pgStagger: P('punta-gorda-deep-creek-cabinets/pgdc-03.jpg', 'Staggered-height wall cabinets with crown', 'Punta Gorda, FL'),
+  pgReady: P('punta-gorda-deep-creek-cabinets/pgdc-04.jpg', 'Wall and base cabinets ready for the countertop', 'Punta Gorda, FL'),
+  pgVanity: P('punta-gorda-deep-creek-cabinets/pgdc-05.jpg', 'Bathroom vanity wall with base cabinets and a tall linen cabinet', 'Punta Gorda, FL'),
+  pgVanityDoor: P('punta-gorda-deep-creek-cabinets/pgdc-06.jpg', 'Vanity base cabinet beside the bathroom door', 'Punta Gorda, FL'),
+  nfrHall: P('north-forum-reserve/nfr-02.jpg', 'Hallway with casing on three door openings', 'Fort Myers, FL'),
+  nfrBifold: P('north-forum-reserve/nfr-04.jpg', 'Interior door and bifold closet doors with casing', 'Fort Myers, FL'),
+  nfrSloped: P('north-forum-reserve/nfr-05.jpg', 'Bifold closet doors under a sloped ceiling', 'Fort Myers, FL'),
+  nfrBedroom: P('north-forum-reserve/nfr-07.jpg', 'Bedroom door and double bifold closet doors', 'Fort Myers, FL'),
+  nfrHandrail: P('north-forum-reserve/nfr-10.jpg', 'Wall-mounted wood handrail on the staircase', 'Fort Myers, FL'),
 };
 
 const FM_PROJECT = 'Our Fort Myers work includes crown molding, tray ceiling trim and layered frame ceilings installed in new construction homes at Esplanade Lake Club, from foyers and hallways to great rooms and bedrooms.';
@@ -224,6 +242,197 @@ const pages = [
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with your idea, the city and a few photos. Estimates are free.`]
     ]
   }
+  ,
+  {
+    slug: 'kitchen-cabinet-installation',
+    nav: 'Kitchen Cabinet Installation',
+    service: 'Kitchen cabinet installation',
+    title: "Kitchen Cabinet Installation in Fort Myers & Naples, FL | Zeferino's",
+    description: `Kitchen cabinet installation in Southwest Florida: base and wall cabinets set level, tall pantry and oven cabinets, crown on top. For homeowners and builders. Free estimates.`,
+    h1: 'Kitchen cabinet installation in Southwest Florida',
+    lead: 'Base and wall cabinets set level and plumb, tall oven and pantry cabinets, fillers, panels and crown on top, ready for the countertop template.',
+    area: AREA,
+    intro: [
+      "Zeferino's Precision Finish installs kitchen cabinets in new construction homes and remodels. Base cabinets are shimmed level across the run, wall cabinets are fastened to the framing and aligned with each other, and fillers, end panels and crown are fitted so the kitchen looks built in.",
+      'A recent project: white shaker cabinets in a new construction home in Deep Creek, Punta Gorda, with kitchen base and wall cabinets, a tall oven cabinet, staggered-height uppers with crown, and the bathroom vanities, all set level and ready for countertops.',
+      'We install cabinets supplied by the homeowner, the builder or the cabinet company. For builders and cabinet suppliers we work labor-only, on your schedule. We do not supply or fabricate cabinets, and plumbing and electrical connections are done by licensed trades.'
+    ],
+    includes: ['Base cabinets set level across the run', 'Wall cabinets aligned and fastened to framing', 'Tall oven and pantry cabinets', 'Fillers, end panels and scribe', 'Crown molding on top of cabinets', 'Hardware installation on request'],
+    photos: [ph.pgOven, ph.pgCorner, ph.pgStagger, ph.pgReady],
+    photosTitle: 'Cabinet installation in Punta Gorda',
+    faq: [
+      ['Do you supply the cabinets?', 'No. We install cabinets supplied by you, your builder or your cabinet company. Send us the layout and we quote the installation.'],
+      ['Do you install cabinets for builders and cabinet companies?', 'Yes. We provide labor-only cabinet installation for builders, general contractors and cabinet suppliers in Southwest Florida.'],
+      ['Do you connect sinks and appliances?', 'No. Plumbing and electrical connections should be done by licensed plumbers and electricians. We leave the cabinets ready for those trades and for the countertop template.'],
+      ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the cabinet layout, the city and a few photos. Estimates are free.`]
+    ]
+  },
+  {
+    slug: 'bathroom-vanity-installation',
+    nav: 'Bathroom Cabinet & Vanity Installation',
+    service: 'Bathroom cabinet and vanity installation',
+    title: "Bathroom Cabinet & Vanity Installation in SW Florida | Zeferino's",
+    description: `Bathroom vanity and cabinet installation in Fort Myers, Naples and Southwest Florida: vanity bases, linen cabinets and wall cabinets set level. Free estimates.`,
+    h1: 'Bathroom cabinet and vanity installation',
+    lead: 'Vanity base cabinets, tall linen cabinets and bathroom wall cabinets, set level and secured, ready for the countertop and the plumber.',
+    area: AREA,
+    intro: [
+      'Bathroom cabinets have little room for error: the vanity has to be level for the top, aligned with the plumbing rough-in, and tight to the walls. We install vanity bases, double vanities, tall linen cabinets and wall cabinets in new construction and remodels.',
+      'In the Deep Creek project in Punta Gorda we installed the bathroom vanities together with the kitchen: a vanity wall with base cabinets and a tall linen cabinet, and a vanity base beside the bathroom door.',
+      'We install vanities and cabinets supplied by you, your builder or your cabinet company. Plumbing connections are done by a licensed plumber; we leave the vanity ready for the top and the fixtures.'
+    ],
+    includes: ['Single and double vanity bases', 'Tall linen cabinets', 'Bathroom wall cabinets', 'Fillers and side panels', 'Vanities set level for the countertop'],
+    photos: [ph.pgVanity, ph.pgVanityDoor, ph.pgOven],
+    photosTitle: 'Vanity installation in Punta Gorda',
+    faq: [
+      ['Do you install vanities I already bought?', 'Yes. We install vanities and cabinets supplied by the homeowner, the builder or the cabinet company.'],
+      ['Do you connect the sink and faucet?', 'No. A licensed plumber makes the connections. We set the vanity level and secure so the top and fixtures can be installed.'],
+      ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the bathroom, the city and a few photos. Estimates are free.`]
+    ]
+  },
+  {
+    slug: 'deck-railing-installation',
+    nav: 'Deck & Railing Installation',
+    service: 'Deck and railing carpentry',
+    title: "Deck & Railing Carpentry in Southwest Florida | Zeferino's",
+    description: `Deck railing, balusters, deck boards and exterior wood handrails in Fort Myers, Sanibel Island and Southwest Florida, for homeowners and contractors. Free estimates.`,
+    h1: 'Deck and railing carpentry in Southwest Florida',
+    lead: 'Deck railings and balusters, deck board installation and replacement, and exterior wood handrails on stairs and porches.',
+    area: AREA,
+    intro: [
+      "Zeferino's Precision Finish builds and repairs the wood parts of outdoor living spaces: deck railings and balusters, deck boards, and handrails on exterior stairs and porches. Coastal Florida weather is hard on outdoor wood, so we pay attention to fastening, spacing and clean cuts that shed water.",
+      'On Sanibel Island we rebuilt a damaged section of deck railing on a raised home, with new railing and balusters fitted to the existing rails and stairs, and installed an exterior wood handrail on the stairs and porch of another residence.',
+      'For builders and general contractors we install decking and railings as a labor-only subcontractor. Work that needs a building permit, such as new structural framing, is done under the permit of the licensed contractor who holds the project.'
+    ],
+    includes: ['Deck railings and balusters', 'Deck board installation and replacement', 'Railing repairs on raised homes', 'Exterior wood handrails on stairs and porches', 'Labor-only decking for contractors'],
+    photos: [ph.sbRail, ph.sbRailView, ph.sbRailExt, ph.sbHandrail],
+    photosTitle: 'Deck and railing work on Sanibel Island',
+    faq: [
+      ['Do you repair deck railings?', 'Yes. On Sanibel Island we rebuilt a damaged railing section with new railing and balusters fitted to the existing deck and stairs.'],
+      ['Do you pull permits for new decks?', 'No. We do not hold a general contractor license. New structural deck work is done as a subcontractor under the permit of the licensed contractor running the project.'],
+      ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the deck, the city and a few photos. Estimates are free.`]
+    ]
+  },
+  {
+    slug: 'composite-trex-deck-installation',
+    nav: 'Composite & Trex Deck Installation',
+    service: 'Composite deck board installation',
+    title: "Composite & Trex Decking Installation in SW Florida | Zeferino's",
+    description: `Composite and Trex deck board and railing installation in Fort Myers, Naples and Southwest Florida, for homeowners and contractors. Labor-only available. Free estimates.`,
+    h1: 'Composite and Trex decking installation',
+    lead: 'Composite deck boards, hidden fasteners, picture-frame borders, fascia and composite railings, installed to the manufacturer’s spacing and fastening instructions.',
+    area: AREA,
+    intro: [
+      'Composite decking such as Trex holds up well to Florida sun, rain and salt air, but it has to be installed the way the manufacturer specifies: correct joist spacing, gaps for expansion, the right fasteners and proper ventilation under the boards. We follow the installation instructions of the product you choose.',
+      "We install composite deck boards, picture-frame borders, fascia boards, stair treads and composite railing systems over a sound substructure. Zeferino's is not a Trex dealer and does not sell decking; you, your builder or your supplier provide the materials.",
+      'New structural framing that needs a permit is done under the licensed contractor who holds the permit. We work labor-only for builders and contractors and directly with homeowners when the substructure is already in place.'
+    ],
+    includes: ['Composite and Trex deck boards', 'Hidden fastener systems', 'Picture-frame borders and fascia', 'Composite stair treads', 'Composite railing systems', 'Board replacement on existing decks'],
+    photos: [ph.sbRailView, ph.sbRail, ph.sbHandrail],
+    photosTitle: 'Outdoor carpentry from our projects',
+    photosNote: 'These photos show our wood deck railing and handrail work on Sanibel Island. Composite deck photos will be added as projects are completed.',
+    faq: [
+      ['Do you sell Trex or composite decking?', 'No. We install the decking and railings that you, your builder or your supplier provide.'],
+      ['Can you replace wood deck boards with composite?', 'Often yes, if the framing is sound and the joist spacing meets the manufacturer’s requirements. We check the structure before quoting.'],
+      ['Do you build the deck frame?', 'Structural framing that requires a permit is done under the licensed contractor holding the permit. We can install the boards and railings as their subcontractor.'],
+      ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the deck size, the product and a few photos. Estimates are free.`]
+    ]
+  },
+  {
+    slug: 'interior-door-installation',
+    nav: 'Interior Door Installation',
+    service: 'Interior door installation',
+    title: "Interior Door Installation in Fort Myers & Naples, FL | Zeferino's",
+    description: `Interior door installation in Southwest Florida: prehung doors, bifold and closet doors, door casing and hardware, for new construction and remodels. Free estimates.`,
+    h1: 'Interior door installation in Southwest Florida',
+    lead: 'Prehung interior doors, bifold and closet doors, door casing and hardware, hung plumb with even gaps and doors that close and latch cleanly.',
+    area: AREA,
+    intro: [
+      'A well-hung door swings freely, stays where you leave it and closes with an even gap all around. We install prehung interior doors, bifold and double bifold closet doors, louvered closet doors and the casing that finishes each opening.',
+      'At North Forum Reserve in Fort Myers we installed the prehung interior doors, bifold closet doors and door casing throughout a new construction home, along with the front entry door and a wall-mounted wood handrail on the stairs.',
+      'We install for homeowners and work labor-only for builders and general contractors, on new construction and remodels.'
+    ],
+    includes: ['Prehung interior doors', 'Bifold and double bifold closet doors', 'Louvered and closet doors', 'Door casing and trim', 'Hinges, knobs and levers', 'Door adjustments and rehanging'],
+    photos: [ph.nfrHall, ph.nfrBifold, ph.nfrBedroom, ph.nfrSloped, ph.tpCloset],
+    photosTitle: 'Interior doors at North Forum Reserve, Fort Myers',
+    faq: [
+      ['Do you install bifold closet doors?', 'Yes. Our North Forum Reserve project in Fort Myers included single and double bifold closet doors with casing.'],
+      ['Can you replace old interior doors?', 'Yes. We remove the old doors and install new prehung or slab doors with new casing where needed.'],
+      ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the number of doors, the city and a few photos. Estimates are free.`]
+    ]
+  },
+  {
+    slug: 'stair-handrail-installation',
+    nav: 'Stair & Handrail Installation',
+    service: 'Stair finishing and handrail installation',
+    title: "Stair Treads, Risers & Handrail Installation in SW Florida | Zeferino's",
+    description: `Stair finishing in Southwest Florida: wood stair treads and risers, stair nosing with new floors, and interior and exterior handrails. Cape Coral, Fort Myers and nearby.`,
+    h1: 'Stair and handrail installation',
+    lead: 'New stair treads and risers, nosing matched to new flooring, and interior and exterior handrails installed secure and at a comfortable height.',
+    area: AREA,
+    intro: [
+      'Stairs are the most visible carpentry in a two-story home. We finish staircases with new treads and risers, fit stair nosing when new flooring goes in, and install wall-mounted and exterior handrails.',
+      'In Cape Coral we finished a staircase with dark wood treads and white risers together with vinyl plank flooring through the house. At North Forum Reserve in Fort Myers we installed a wall-mounted wood handrail, and on Sanibel Island an exterior wood handrail on the stairs and porch.',
+      'We work on existing stair structures. New stair framing that needs a permit is done under the licensed contractor holding the project permit.'
+    ],
+    includes: ['Wood stair treads and risers', 'Stair nosing with new flooring', 'Wall-mounted handrails', 'Exterior wood handrails', 'Stair skirt and trim'],
+    photos: [ph.ccStairsBefore, ph.ccStairs, ph.ccStairsTop, ph.nfrHandrail, ph.sbHandrail],
+    photosTitle: 'Stairs and handrails from our projects',
+    faq: [
+      ['Can you redo my stairs when I get new floors?', 'Yes. In Cape Coral we installed new treads and risers together with vinyl plank flooring through the house.'],
+      ['Do you install exterior handrails?', 'Yes. On Sanibel Island we installed an exterior wood handrail on the stairs and porch of a residence.'],
+      ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the staircase, the city and a few photos. Estimates are free.`]
+    ]
+  },
+  {
+    slug: 'finish-carpentry-subcontractor',
+    nav: 'Finish Carpentry Subcontractor for Builders',
+    service: 'Finish carpentry subcontracting',
+    audience: 'Builders, general contractors, purchasing managers, superintendents and construction managers',
+    title: "Finish Carpentry & Trim Subcontractor in SW Florida | Zeferino's",
+    description: `Labor-only finish carpentry subcontractor for builders and GCs in Southwest Florida: trim, baseboards, crown, interior doors, casing, stairs and cabinets. Fort Myers to Naples.`,
+    h1: 'Finish carpentry subcontractor for builders and contractors',
+    lead: 'Labor-only trim and cabinet installation crews for builders, general contractors, superintendents and cabinet companies across Southwest Florida.',
+    area: AREA,
+    intro: [
+      "Zeferino's Precision Finish works as a finish carpentry subcontractor on new construction and remodels. You supply the materials and the schedule; our crew installs baseboards, casing, crown molding, interior doors, stair parts and cabinets, and leaves the house ready for paint and punch.",
+      'Our work for builders includes crown molding, tray ceiling trim and layered frame ceilings in new homes at Esplanade Lake Club in Fort Myers; interior doors, bifold doors, casing and a stair handrail at North Forum Reserve in Fort Myers; and kitchen and bathroom cabinets in a new home in Deep Creek, Punta Gorda. Several of our projects were completed as a subcontractor for other companies.',
+      "Zeferino's Inc. is the company behind Zeferino's Precision Finish. We do not hold a general contractor license and do not pull building permits: we install finish carpentry under the builder or general contractor who runs the job. Ask us for our company documents for your vendor setup."
+    ],
+    includes: ['Labor-only installation', 'Baseboards and shoe molding', 'Door and window casing', 'Crown molding and tray ceilings', 'Interior doors and bifold doors', 'Stair treads, risers and handrails', 'Kitchen and bath cabinet installation', 'Punch-list and warranty touch-ups'],
+    photos: [ph.fmTrayAfter, ph.nfrHall, ph.pgOven, ph.fmFoyer, ph.nfrHandrail, ph.shSlat],
+    photosTitle: 'Work completed for builders',
+    faq: [
+      ['Do you work labor-only?', 'Yes. Builders, general contractors and cabinet companies supply the materials and we provide the installation crew.'],
+      ['Which areas do you cover?', `Fort Myers, Naples, Estero, Bonita Springs, Cape Coral, Sanibel Island, Punta Gorda, Port Charlotte and Babcock Ranch.`],
+      ['Do you handle commercial interiors?', 'Most of our work is residential. Our projects also include interior finish carpentry at a hospital in the Memphis area: wall molding, shiplap, ceiling beams and door casing.'],
+      ['How do we add you as a vendor?', `Email ${EMAIL} or call ${PHONE}. We send our company documents and can bid from plans or a walkthrough.`]
+    ]
+  },
+  {
+    slug: 'cabinet-installation-subcontractor',
+    nav: 'Cabinet Installation Subcontractor',
+    service: 'Cabinet installation subcontracting',
+    audience: 'Cabinet companies, kitchen and bath showrooms, builders and general contractors',
+    title: "Cabinet Installation Subcontractor in Southwest Florida | Zeferino's",
+    description: `Labor-only cabinet installers for cabinet companies, showrooms, builders and GCs in Southwest Florida: kitchens, vanities, tall cabinets and crown. Free estimates.`,
+    h1: 'Cabinet installation subcontractor',
+    lead: 'Labor-only cabinet installation for cabinet companies, kitchen and bath showrooms, builders and general contractors from Punta Gorda to Naples.',
+    area: AREA,
+    intro: [
+      'Cabinet companies and builders need installers who show up on schedule, set the boxes level and leave the job ready for the countertop template. We install kitchen base and wall cabinets, tall oven and pantry cabinets, bathroom vanities and linen cabinets, fillers, panels and crown.',
+      'In Deep Creek, Punta Gorda, we installed the white shaker kitchen and bathroom cabinets in a new construction home: base and wall cabinets, staggered uppers with crown, a tall oven cabinet and the vanities.',
+      'We install the cabinets you supply, from your layout. We do not sell or fabricate cabinets, and plumbing and electrical connections are left to licensed trades.'
+    ],
+    includes: ['Labor-only cabinet installation', 'Kitchen base and wall cabinets', 'Tall oven and pantry cabinets', 'Bathroom vanities and linen cabinets', 'Fillers, panels and scribe', 'Crown and light rail'],
+    photos: [ph.pgOven, ph.pgCorner, ph.pgStagger, ph.pgReady, ph.pgVanity],
+    photosTitle: 'Cabinet installation in Punta Gorda',
+    faq: [
+      ['Do you install for cabinet companies?', 'Yes. We work labor-only for cabinet suppliers, showrooms, builders and general contractors.'],
+      ['Which areas do you cover?', 'Punta Gorda, Port Charlotte, Cape Coral, Fort Myers, Estero, Bonita Springs, Naples and Babcock Ranch.'],
+      ['How do we schedule an install?', `Email the layout to ${EMAIL} or call ${PHONE}. We confirm the scope and the date.`]
+    ]
+  }
 ];
 
 /* ---------- templates ---------- */
@@ -277,8 +486,15 @@ function page(p) {
       serviceType: p.service,
       url,
       description: p.description,
-      provider: { '@type': 'HomeAndConstructionBusiness', '@id': BIZ_ID, name: "Zeferino's Precision Finish & Remodeling", url: SITE + '/', telephone: '+1-239-324-1224' },
-      areaServed: p.area.map(city)
+      provider: { '@type': 'HomeAndConstructionBusiness', '@id': BIZ_ID, name: BIZ_NAME, url: SITE + '/', telephone: '+1-239-324-1224' },
+      areaServed: p.area.map(city),
+      ...(p.audience ? { audience: { '@type': 'BusinessAudience', audienceType: p.audience } } : {})
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      '@id': url + '#faq',
+      mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
     },
     {
       '@context': 'https://schema.org',
@@ -397,7 +613,7 @@ ${JSON.stringify(ld)}
     <div class="wrap">
       <div class="section-head">
         <div><div class="kicker">Real job-site photographs</div><h2>${esc(p.photosTitle)}</h2></div>
-        <p class="lead">Every photo is from a project completed by our crew. The caption shows where the work was done.</p>
+        <p class="lead">${esc(p.photosNote || 'Every photo is from a project completed by our crew. The caption shows where the work was done.')}</p>
       </div>
       <div class="photo-grid">
         ${p.photos.map(x => `<figure><div class="ph"><img src="${x.src}" alt="${esc(x.caption)}, ${esc(x.city)}" loading="lazy">${WM}</div><figcaption><b>${esc(x.city)}</b> · ${esc(x.caption)}</figcaption></figure>`).join('\n        ')}

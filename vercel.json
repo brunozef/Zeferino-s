@@ -39,6 +39,46 @@
       "source": "/custom-carpentry-southwest-florida/index.html",
       "destination": "/custom-carpentry-southwest-florida/",
       "permanent": true
+    },
+    {
+      "source": "/kitchen-cabinet-installation/index.html",
+      "destination": "/kitchen-cabinet-installation/",
+      "permanent": true
+    },
+    {
+      "source": "/bathroom-vanity-installation/index.html",
+      "destination": "/bathroom-vanity-installation/",
+      "permanent": true
+    },
+    {
+      "source": "/deck-railing-installation/index.html",
+      "destination": "/deck-railing-installation/",
+      "permanent": true
+    },
+    {
+      "source": "/composite-trex-deck-installation/index.html",
+      "destination": "/composite-trex-deck-installation/",
+      "permanent": true
+    },
+    {
+      "source": "/interior-door-installation/index.html",
+      "destination": "/interior-door-installation/",
+      "permanent": true
+    },
+    {
+      "source": "/stair-handrail-installation/index.html",
+      "destination": "/stair-handrail-installation/",
+      "permanent": true
+    },
+    {
+      "source": "/finish-carpentry-subcontractor/index.html",
+      "destination": "/finish-carpentry-subcontractor/",
+      "permanent": true
+    },
+    {
+      "source": "/cabinet-installation-subcontractor/index.html",
+      "destination": "/cabinet-installation-subcontractor/",
+      "permanent": true
     }
   ],
   "headers": [
