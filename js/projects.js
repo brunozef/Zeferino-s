@@ -24,7 +24,7 @@
 const PROJECT_TYPES = [
   'Trim & molding',
   'Architectural details',
-  'Doors & windows',
+  'Doors',
   'Flooring',
   'Stairs & railings',
   'Cabinets'
@@ -74,20 +74,6 @@ const projects = [
     ]
   },
   {
-    id: 'sanibel-impact-doors',
-    title: 'Impact sliding door replacement',
-    city: 'Sanibel Island', state: 'FL',
-    types: ['Doors & windows'],
-    service: 'Door installation',
-    text: 'Replacement of the old standard sliding glass doors on two levels of a Sanibel Island home with new PGT WinGuard impact-rated sliding doors. Completed as a subcontractor for another company.',
-    cover: 6, feature: 7,
-    photos: [['01-before-upper-doors', 'Before: old sliding doors on the upper deck'], ['02-before-deck-doors', 'Before: old sliding doors on the lower deck'], ['03-removing-old-door', 'Removing the old sliding door'], ['04-old-panels-removed', 'Old door panels removed'], ['05-opening-ready', 'Opening prepared for the new door'], ['06-installing-impact-door', 'Installing the new impact sliding door'], ['07-after-upper-impact-door', 'After: new impact sliding door on the upper deck'], ['08-after-deck-impact-doors', 'After: new impact sliding doors on the lower deck']]
-      .map(([f, t]) => ({ url: 'images/sanibel-impact-doors-' + f + '.jpg', title: t })),
-    pairs: [
-      { before: 'images/sanibel-impact-doors-01-before-upper-doors.jpg', after: 'images/sanibel-impact-doors-07-after-upper-impact-door.jpg', label: 'Upper deck sliding doors, before and after' , view: 'side' }
-    ]
-  },
-  {
     id: 'fort-myers-crown-molding',
     title: 'Crown molding and tray ceilings',
     city: 'Fort Myers', state: 'FL',
@@ -99,20 +85,6 @@ const projects = [
       .map(([f, t]) => ({ url: 'images/fort-myers-crown-' + f + '.jpg', title: t }))),
     pairs: [
       { before: 'images/fort-myers-crown-01-before-tray-ceiling.jpg', after: 'images/fort-myers-crown-02-after-tray-ceiling-crown.jpg', label: 'Tray ceiling, before and after crown molding' , view: 'side' }
-    ]
-  },
-  {
-    id: 'new-construction-windows',
-    title: 'New construction window installation',
-    city: 'Arcadia Area', state: 'FL',
-    types: ['Doors & windows'],
-    service: 'Window installation',
-    text: 'Installation of new PlyGem windows in a new construction home near Arcadia, with flashing tape sealed around every opening, followed by exterior window trim and siding. Completed as a subcontractor for another company.',
-    cover: 6, feature: 6,
-    photos: [['01-before-front-openings', 'Before: rough window openings on the front of the house'], ['02-before-corner', 'Before: house wrapped, openings ready'], ['03-rough-opening-flashed', 'Rough opening with sill flashing'], ['04-new-plygem-window', 'New PlyGem window before installation'], ['05-window-installed', 'Window installed in the opening'], ['06-window-flashing-tape', 'Window sealed with flashing tape'], ['07-front-windows-installed', 'After: front windows and door installed'], ['08-side-window-installed', 'Side window installed'], ['09-rear-window-installed', 'Rear window installed'], ['10-window-trim-siding', 'Window trim with siding going on']]
-      .map(([f, t]) => ({ url: 'images/new-construction-windows-' + f + '.jpg', title: t })),
-    pairs: [
-      { before: 'images/new-construction-windows-01-before-front-openings.jpg', after: 'images/new-construction-windows-07-front-windows-installed.jpg', label: 'Front of the house, before and after the windows' , view: 'side' }
     ]
   },
   {
@@ -145,11 +117,11 @@ const projects = [
     id: 'north-forum-reserve',
     title: 'Interior doors, casing and handrail',
     city: 'Fort Myers', state: 'FL',
-    types: ['Doors & windows', 'Trim & molding', 'Stairs & railings'],
+    types: ['Doors', 'Trim & molding', 'Stairs & railings'],
     service: 'New construction finish carpentry',
-    text: 'Finish carpentry in a new construction home at North Forum Reserve in Fort Myers: prehung interior doors, bifold closet doors, door casing, the front entry door and a wall-mounted wood handrail on the stairs.',
+    text: 'Finish carpentry in a new construction home at North Forum Reserve in Fort Myers: prehung interior doors, bifold closet doors, door casing and a wall-mounted wood handrail on the stairs.',
     cover: 3, feature: 3,
-    photos: [['01', 'Prehung interior door and bifold doors delivered to the room'], ['02', 'Hallway with casing on three door openings'], ['03', 'Hallway doors with casing, front door at the end'], ['04', 'Interior door and bifold closet doors with casing'], ['05', 'Bifold closet doors under a sloped ceiling'], ['06', 'Bifold closet door with casing beside a window'], ['07', 'Bedroom door and double bifold closet doors'], ['08', 'Bedroom with interior door and bifold closet'], ['09', 'Front entry door installed'], ['10', 'Wall-mounted wood handrail on the staircase']]
+    photos: [['01', 'Prehung interior door and bifold doors delivered to the room'], ['02', 'Hallway with casing on three door openings'], ['03', 'Hallway doors with casing'], ['04', 'Interior door and bifold closet doors with casing'], ['05', 'Bifold closet doors under a sloped ceiling'], ['06', 'Bifold closet door with casing beside a window'], ['07', 'Bedroom door and double bifold closet doors'], ['08', 'Bedroom with interior door and bifold closet'], ['10', 'Wall-mounted wood handrail on the staircase']]
       .map(([f, t]) => ({ url: 'images/north-forum-reserve/nfr-' + f + '.jpg', title: t })),
     pairs: []
   },
