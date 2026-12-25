@@ -1,0 +1,14 @@
+{
+  "modelo": "alibaba/wan-v3.0-video",
+  "regra": "Photorealistic footage of this exact real room. Keep the architecture, trim profiles, materials, colors, windows, tools and every object exactly as in the photo. Do not add, remove or restyle anything. No people, no text, no logos, no cuts. Smooth professional cinema camera, natural light, subtle depth, straight lines stay straight.",
+  "tomadas": [
+    {"nome": "escada", "dur": 9, "inicio": "anuncio/cape-coral-01-stairs-before.jpg", "fim": "anuncio/cape-coral-02-stairs-finished.jpg",
+     "direcao": "One continuous shot. For the first 3.5 seconds a slow, low dolly toward the worn, paint-stained stairs. Between 3.5 and 5 seconds a wave of warm light climbs the staircase from the bottom step to the top, and each worn step becomes a finished dark wood tread with a clean white riser as the light passes. Then the camera settles slowly on the finished stairs."},
+    {"nome": "hall", "dur": 3, "inicio": "anuncio/fort-myers-crown-04-foyer-triple-frame-ceiling.jpg",
+     "direcao": "Low angle looking up. Slow camera rotation of a few degrees under the triple-frame ceiling while rising gently, revealing the depth of the crown molding."},
+    {"nome": "sala", "dur": 4, "inicio": "anuncio/cape-coral-03-living-area.jpg",
+     "direcao": "Steadicam glide forward at knee height over the new floor toward the kitchen, with soft light sliding across the floor planks."},
+    {"nome": "janelas", "dur": 4, "inicio": "anuncio/fort-myers-crown-03-tray-ceiling-bay-windows.jpg",
+     "direcao": "Slow crane move: start on the tray ceiling crown molding and tilt down slightly toward the bright bay windows, sunlight gently shifting."}
+  ]
+}
