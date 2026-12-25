@@ -1,10 +1,12 @@
 """Uso: python3 scripts/trilha.py storyboards/NOME.json GERAL/trilha.wav
 
-Trilha original (o gerador de content-machine/make_reel.py) com um "whoosh" em cada
-transição e um impacto quando o logo da abertura acende. Sem direitos de terceiros.
+Música com um "whoosh" em cada transição e um impacto quando o logo da abertura acende.
+Com "trilha": {"arquivo": "x.mp3", "inicio": 12.0} no storyboard usa essa música de GERAL/,
+a partir do segundo indicado; sem isso, gera uma original (content-machine/make_reel.py).
 """
 import json
 import os
+import subprocess
 import sys
 import wave
 
@@ -18,7 +20,15 @@ SR = 48000
 sb = json.load(open(sys.argv[1]))
 ent = sb["entrada"]["dur"] if sb.get("entrada") else 0
 total = ent + sb["cenas"][-1]["ate"] + 1
-music(sys.argv[2], total, sb.get("semente", 6))
+faixa = sb.get("trilha")
+if faixa:
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-ss", str(faixa.get("inicio", 0)), "-t", str(total),
+         "-i", os.path.join(AQUI, "..", "GERAL", faixa["arquivo"]),
+         "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.3,afade=t=out:st={total - 3}:d=2",
+         "-ar", str(SR), "-ac", "2", sys.argv[2]], check=True)
+else:
+    music(sys.argv[2], total, sb.get("semente", 6))
 with wave.open(sys.argv[2]) as w:
     a = np.frombuffer(w.readframes(w.getnframes()), "<i2").reshape(-1, 2) / 32768
 fx = np.zeros(len(a))

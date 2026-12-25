@@ -4,8 +4,9 @@
   "entrada": {"midia": "entrada.mov", "dur": 7, "impacto": 4.4},
   "narracao": "nov-voz-final.m4a",
   "legendas": "nov-voz-final.json",
+  "trilha": {"arquivo": "musica-disco.mp3", "inicio": 12.17},
   "musica": "trilha.wav",
-  "volumeMusica": 0.2,
+  "volumeMusica": 0.17,
   "logoFinal": 29.9,
   "cenas": [
     {"midia": "anuncio/cape-coral-01-stairs-before.jpg", "de": 0, "ate": 4.0, "zoom": [1, 1.28], "foco": [50, 60]},

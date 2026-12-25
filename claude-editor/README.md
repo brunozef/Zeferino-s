@@ -33,4 +33,4 @@ Anúncio 4:5 com narração, no estilo da referência enviada em dezembro de 202
 2. `python3 scripts/trilha.py storyboards/NOME.json GERAL/trilha.wav` cria a música e os efeitos (precisa de numpy e pillow).
 3. `scripts/render.sh storyboards/NOME.json`
 
-A mídia desse exemplo está no git, menos a trilha, que o passo 2 recria.
+A mídia desse exemplo está no git, menos a música: coloque "Disco Ain't Old School" (Mixkit, faixa 935) em `GERAL/musica-disco.mp3` antes do passo 2.
