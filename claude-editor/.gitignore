@@ -10,3 +10,6 @@ hyperframes/*/assets/
 hyperframes/*/renders/
 hyperframes/*/snapshots/
 hyperframes/*/.hyperframes/
+
+# Vídeos finais são pesados: guarde fora do git
+CONCLUIDOS/*.mp4

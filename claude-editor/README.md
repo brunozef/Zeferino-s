@@ -24,3 +24,13 @@ O Remotion é gratuito para pessoas e empresas de até 3 funcionários; acima di
 O [ArtCraft](https://github.com/storytold/artcraft) cria imagem, vídeo e música com IA. É um app de computador, com login próprio, e não tem entrada oficial para o Claude controlar. O uso é manual: gere no app, salve em `GERAL/` e o arquivo entra no storyboard como `midia` ou `musica`.
 
 Bom para fundos, texturas e trilha. Nunca para mostrar obra: imagem de projeto é sempre foto ou vídeo real.
+
+## Formato Anuncio
+
+Anúncio 4:5 com narração, no estilo da referência enviada em dezembro de 2026: abertura, logo e telefone no topo, legenda com a palavra falada em amarelo, títulos grandes, faixa de oferta e logo girando no final. Exemplo: `storyboards/novo-ou-reforma.json` (campos em `remotion/Anuncio.tsx`).
+
+1. Narração em `GERAL/`, com `scripts/transcrever.sh` para gerar o tempo das palavras. O Whisper escreve "Zephyrino's": corrija no JSON.
+2. `python3 scripts/trilha.py storyboards/NOME.json GERAL/trilha.wav` cria a música e os efeitos (precisa de numpy e pillow).
+3. `scripts/render.sh storyboards/NOME.json`
+
+A mídia desse exemplo está no git, menos a trilha, que o passo 2 recria.

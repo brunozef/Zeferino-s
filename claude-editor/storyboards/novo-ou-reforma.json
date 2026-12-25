@@ -1,0 +1,31 @@
+{
+  "formato": "Anuncio",
+  "telefone": "(239) 324-1224",
+  "entrada": {"midia": "entrada.mov", "dur": 7, "impacto": 4.4},
+  "narracao": "nov-voz-final.m4a",
+  "legendas": "nov-voz-final.json",
+  "musica": "trilha.wav",
+  "volumeMusica": 0.2,
+  "logoFinal": 29.9,
+  "cenas": [
+    {"midia": "anuncio/cape-coral-01-stairs-before.jpg", "de": 0, "ate": 4.0, "zoom": [1, 1.28], "foco": [50, 60]},
+    {"midia": "anuncio/cape-coral-02-stairs-finished.jpg", "de": 4.0, "ate": 8.55, "zoom": [1, 1.28], "foco": [50, 60], "transicao": "zoom"},
+    {"midia": "obra-crown.mp4", "inicio": 28.6, "de": 8.55, "ate": 10.65},
+    {"midia": "obra-crown.mp4", "inicio": 8, "de": 10.65, "ate": 12.75},
+    {"midia": "anuncio/instalacao.mp4", "inicio": 8, "velocidade": 1.5, "de": 12.75, "ate": 16.3, "zoom": [1.35, 1.6], "foco": [50, 88]},
+    {"midia": "anuncio/tampa-flex-molding-03-arch-closet.jpg", "de": 16.3, "ate": 16.93, "zoom": [1.05, 1.12], "transicao": "vertical"},
+    {"midia": "anuncio/nfr-03.jpg", "de": 16.93, "ate": 17.38, "zoom": [1.35, 1.42], "foco": [90, 15]},
+    {"midia": "anuncio/cape-coral-05-hallway.jpg", "de": 17.38, "ate": 17.86, "zoom": [1.05, 1.12], "foco": [40, 80]},
+    {"midia": "anuncio/cape-coral-08-stairs-top-view.jpg", "de": 17.86, "ate": 18.75, "zoom": [1.1, 1.2], "foco": [45, 70]},
+    {"midia": "anuncio/fort-myers-crown-04-foyer-triple-frame-ceiling.jpg", "de": 18.75, "ate": 20.3, "zoom": [1, 1.12], "foco": [50, 20], "transicao": "zoom"},
+    {"midia": "anuncio/cape-coral-03-living-area.jpg", "de": 20.3, "ate": 24.1, "zoom": [1.05, 1.25], "foco": [50, 45]},
+    {"midia": "anuncio/fort-myers-crown-03-tray-ceiling-bay-windows.jpg", "de": 24.1, "ate": 27.25, "zoom": [1.05, 1.2], "foco": [50, 45], "transicao": "zoom"},
+    {"midia": "obra-crown.mp4", "inicio": 7, "velocidade": 0.45, "de": 27.25, "ate": 37.8, "transicao": "vertical"}
+  ],
+  "titulos": [
+    {"tipo": "cartoon", "linhas": ["NEW HOME OR", "A MAKEOVER?"], "de": 0, "ate": 3.95},
+    {"tipo": "limpo", "linhas": ["BEAUTIFUL", "SPACE"], "de": 5.2, "ate": 8.3},
+    {"tipo": "promo", "linhas": ["FRESH", "LOOK!"], "de": 21.2, "ate": 24.0},
+    {"tipo": "oferta", "linhas": ["FREE ESTIMATE"], "faixa": "YOUR NEXT PROJECT", "de": 24.4, "ate": 27.1}
+  ]
+}
