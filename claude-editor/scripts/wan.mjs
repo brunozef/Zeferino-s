@@ -1,6 +1,7 @@
 // Gera tomadas com o WAN (Vercel AI Gateway) a partir de fotos em GERAL/.
+// Na nuvem a chave real é um segredo de rede do ambiente (ai-gateway.vercel.sh); o proxy troca o placeholder.
 // Sem --gastar só mostra o plano e o custo. Tomadas prontas não são geradas de novo.
-// node scripts/wan.mjs storyboards/NOME.wan.json [--res 480p|720p|1080p] [--so tomada] [--gastar]
+// NODE_USE_ENV_PROXY=1 AI_GATEWAY_API_KEY=placeholder node scripts/wan.mjs storyboards/NOME.wan.json [--res 480p|720p|1080p] [--so tomada] [--gastar]
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {parseArgs} from 'node:util';
