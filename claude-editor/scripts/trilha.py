@@ -60,6 +60,8 @@ def impacto(d=1.6):
 for c in sb["cenas"]:
     if c.get("transicao"):
         somar(ent + c["de"] - 0.3, whoosh(), 0.55)
+    if c.get("som"):  # [início, duração] de um efeito dentro da cena
+        somar(ent + c["de"] + c["som"][0], whoosh(c["som"][1]), 0.6)
 for t in sb.get("titulos", []):
     somar(ent + t["de"] - 0.1, whoosh(0.35), 0.25)
 if ent:

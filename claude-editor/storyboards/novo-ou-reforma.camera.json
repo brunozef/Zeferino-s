@@ -1,0 +1,14 @@
+{
+  "tomadas": [
+    {"nome": "escada", "dur": 8.75, "antes": "anuncio/cape-coral-01-stairs-before.jpg", "depois": "anuncio/cape-coral-02-stairs-finished.jpg",
+     "pontosAntes": [[429, 34], [687, 34], [861, 1385], [298, 1389]], "pontosDepois": [[530, 259], [742, 259], [830, 1339], [365, 1332]],
+     "luz": [3.6, 5.0], "fuga": [558, 420], "k": 0.06,
+     "de": {"centro": [562, 780], "largura": 980}, "meio": {"centro": [562, 830], "largura": 840}, "para": {"centro": [562, 780], "largura": 1040}},
+    {"nome": "hall", "dur": 1.8, "foto": "anuncio/fort-myers-crown-04-foyer-triple-frame-ceiling.jpg", "fuga": [470, 640],
+     "de": {"centro": [450, 640], "largura": 850, "k": 0, "lado": [-25, 0]}, "para": {"centro": [455, 600], "largura": 740, "k": 0.12, "lado": [25, 0]}},
+    {"nome": "sala", "dur": 4.0, "foto": "anuncio/cape-coral-03-living-area.jpg", "fuga": [640, 640],
+     "de": {"centro": [562, 760], "largura": 1050, "k": 0, "lado": [0, 0]}, "para": {"centro": [610, 690], "largura": 880, "k": 0.22, "lado": [0, 0]}},
+    {"nome": "janelas", "dur": 3.4, "foto": "anuncio/fort-myers-crown-03-tray-ceiling-bay-windows.jpg", "fuga": [440, 900],
+     "de": {"centro": [430, 640], "largura": 800, "k": 0, "lado": [0, 0]}, "para": {"centro": [445, 860], "largura": 740, "k": 0.14, "lado": [0, 0]}}
+  ]
+}

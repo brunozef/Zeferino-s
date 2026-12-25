@@ -34,3 +34,13 @@ Anúncio 4:5 com narração, no estilo da referência enviada em dezembro de 202
 3. `scripts/render.sh storyboards/NOME.json`
 
 A mídia desse exemplo está no git, menos a música: coloque "Disco Ain't Old School" (Mixkit, faixa 935) em `GERAL/musica-disco.mp3` antes do passo 2.
+
+## Câmera de cinema a partir de foto
+
+`scripts/camera.py` move a câmera em 3D dentro de uma foto real, sem IA generativa: nada da obra é inventado. O plano fica em `storyboards/NOME.camera.json` e os vídeos em `GERAL/camera/`.
+
+    uv pip install --python .venv/bin/python onnxruntime opencv-python-headless numpy
+    curl -L -o modelos/midas-small.onnx https://github.com/isl-org/MiDaS/releases/download/v2_1/model-small.onnx
+    .venv/bin/python scripts/camera.py storyboards/novo-ou-reforma.camera.json
+
+`scripts/wan.mjs` faz o mesmo papel com o WAN (pago, precisa de chave da Vercel).

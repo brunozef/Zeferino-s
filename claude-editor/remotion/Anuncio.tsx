@@ -19,6 +19,10 @@ export type CenaAnuncio = {
   /** Ponto da imagem que fica no quadro, em % */
   foco?: [number, number];
   transicao?: 'zoom' | 'vertical';
+  /** Padrão: 1.04 em foto, 1.14 em vídeo */
+  brilho?: number;
+  /** Efeito sonoro dentro da cena: [início, duração], usado por scripts/trilha.py */
+  som?: [number, number];
 };
 
 type Titulo = {
@@ -82,7 +86,7 @@ const Cena = ({cena, sai}: {cena: CenaAnuncio; sai?: CenaAnuncio['transicao']}) 
       )}
       <AbsoluteFill style={{
         transformOrigin: `${x}% ${y}%`, transform: `translateY(${desloca}px) scale(${zoom})`,
-        filter: `${forca > 0 ? `url(#${id}) ` : ''}contrast(1.06) saturate(1.12) brightness(${foto ? 1.04 : 1.14})`,
+        filter: `${forca > 0 ? `url(#${id}) ` : ''}contrast(1.06) saturate(1.12) brightness(${cena.brilho ?? (foto ? 1.04 : 1.14)})`,
       }}>
         {foto ? <Img src={staticFile(cena.midia)} style={midia} /> : (
           <OffthreadVideo src={staticFile(cena.midia)} trimBefore={quadros(cena.inicio ?? 0)}
