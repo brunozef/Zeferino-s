@@ -1,0 +1,7 @@
+{
+  "cenas": [
+    {"midia": "obra-crown.mp4", "inicio": 7, "dur": 3, "etiqueta": "Fort Myers, FL", "titulo": "Crown molding, *finished*."},
+    {"midia": "obra-crown.mp4", "inicio": 10, "dur": 3, "titulo": "Look at the *corners*."},
+    {"midia": "encerramento.mp4", "dur": 3.5}
+  ]
+}

@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+modelos/
+# Arquivos brutos são pesados: ficam fora do git
+GERAL/*
+!GERAL/.gitkeep
+!GERAL/LEIA-ME.md
+# Cópias geradas pelo scripts/setup.sh
+hyperframes/*/assets/
+hyperframes/*/renders/
+hyperframes/*/snapshots/
+hyperframes/*/.hyperframes/

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: Pagella; src: url(assets/pagella-regular.woff) format("woff"); }
+      @font-face { font-family: Pagella; src: url(assets/pagella-italic.woff) format("woff"); font-style: italic; }
+      @font-face { font-family: Inter; src: url(assets/inter-500.woff) format("woff"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #161514; }
+      #root { position: relative; width: 1080px; height: 1920px; background: #161514; color: #fbfaf7; }
+      #cartela { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #logo { width: 480px; margin-bottom: 80px; }
+      #titulo { font: 400 136px/1.05 Pagella, serif; }
+      #titulo em { color: #d2b48a; }
+      #fio { width: 220px; height: 3px; background: #b8956a; margin: 56px 0; }
+      #contato { font: 500 48px/1.6 Inter, sans-serif; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.5" data-width="1080" data-height="1920">
+      <div id="cartela" class="clip" data-start="0" data-duration="3.5" data-track-index="0">
+        <img id="logo" src="assets/logo_stacked_transparent.png" alt="" />
+        <h1 id="titulo">Free <em>Estimate</em></h1>
+        <div id="fio"></div>
+        <div id="contato"><div>zeferinosusa.com</div><div>239-324-1224</div></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#logo", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0);
+      tl.fromTo("#titulo", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.25);
+      tl.fromTo("#fio", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 0.5);
+      tl.fromTo("#contato", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0.85);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

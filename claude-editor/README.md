@@ -1,0 +1,26 @@
+# Claude Editor
+
+    GERAL/         vídeos brutos (fora do git)
+    CONCLUIDOS/    vídeos finalizados
+    storyboards/   o plano de cada vídeo, para aprovar antes de renderizar
+
+| Ferramenta | Para quê | Comando |
+| --- | --- | --- |
+| todas | instalar | `npm run setup` |
+| Remotion | montar o vídeo a partir do storyboard | `scripts/render.sh storyboards/NOME.json` (`--rascunho` para prévia) |
+| HyperFrames | cartela final animada | `scripts/encerramento.sh` |
+| Whisper | transcrever e gerar legendas | `scripts/transcrever.sh GERAL/video.mp4 en` |
+| yt-dlp | baixar referência que você pode usar | `scripts/baixar.sh URL` |
+| FFmpeg | cortes, áudio, folha de imagens | `scripts/folha.sh GERAL/video.mp4` |
+
+Para usar: coloque o vídeo em `GERAL/` e peça, por exemplo, "faça um reel de 20 segundos com GERAL/obra.mp4".
+
+Precisa de Node 22.19+, Python 3 e FFmpeg. O exemplo `teste-crown.json` usa `GERAL/obra-crown.mp4`, cópia de `../content-machine/footage/fort-myers-crown-finished-walkthrough.mp4`, e `GERAL/encerramento.mp4`.
+
+O Remotion é gratuito para pessoas e empresas de até 3 funcionários; acima disso exige licença (remotion.dev/license).
+
+## ArtCraft
+
+O [ArtCraft](https://github.com/storytold/artcraft) cria imagem, vídeo e música com IA. É um app de computador, com login próprio, e não tem entrada oficial para o Claude controlar. O uso é manual: gere no app, salve em `GERAL/` e o arquivo entra no storyboard como `midia` ou `musica`.
+
+Bom para fundos, texturas e trilha. Nunca para mostrar obra: imagem de projeto é sempre foto ou vídeo real.

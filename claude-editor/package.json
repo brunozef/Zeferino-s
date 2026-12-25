@@ -1,0 +1,21 @@
+{
+  "name": "claude-editor",
+  "private": true,
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "studio": "remotion studio remotion/index.ts --public-dir=GERAL",
+    "render": "bash scripts/render.sh"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.71",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "typescript": "5.9.3"
+  }
+}
