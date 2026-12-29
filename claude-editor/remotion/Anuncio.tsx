@@ -37,7 +37,7 @@ type Titulo = {
 
 export type AnuncioProps = {
   telefone: string;
-  /** som: usa o áudio do próprio vídeo. cheia: vídeo vertical que preenche o quadro */
+  /** som: usa o áudio do próprio vídeo, baixado para não ficar mais alto que a voz. cheia: vídeo vertical que preenche o quadro */
   entrada?: {midia: string; dur: number; som?: boolean; cheia?: boolean};
   /** 1080x1920 em vez de 1080x1350; usa as tomadas de GERAL/camera-vertical */
   vertical?: boolean;
@@ -116,7 +116,7 @@ const Abertura = ({midia, dur, som, cheia}: NonNullable<AnuncioProps['entrada']>
         maskImage: 'linear-gradient(transparent, #000 14%, #000 86%, transparent)',
       }}>
         <OffthreadVideo src={staticFile(midia)} muted={!som} style={{width: '100%', height: '100%'}}
-          volume={(q) => interpolate(q, [fim - 10, fim], [1, 0], preso)} />
+          volume={(q) => interpolate(q, [fim - 10, fim], [0.42, 0], preso)} />
       </div>
     </AbsoluteFill>
   );
