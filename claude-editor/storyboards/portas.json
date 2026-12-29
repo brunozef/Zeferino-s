@@ -5,7 +5,7 @@
   "midia": "entrada-equipe.mp4",
   "dur": 4.0,
   "som": true,
-  "volume": 1
+  "volume": 0.48
  },
  "narracao": "portas-voz-final.mp3",
  "legendas": "portas-voz-final.json",
