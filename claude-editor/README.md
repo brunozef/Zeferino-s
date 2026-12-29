@@ -65,3 +65,4 @@ Os editores abrem em `localhost`: para ver a tela e mexer à mão, rode no seu c
 - Refaça câmera e trilha antes de renderizar: elas não ficam no git. A música `musica-disco.mp3` também não.
 - O som original de `GERAL/portas/obra.mp4` foi retirado: era conversa interna da obra.
 - `"contatos"` monta o cartão final com Instagram, site e chamada. Vídeo gravado andando treme: prefira quadros nítidos dele com movimento de `scripts/camera.py`.
+- `node entradas/porta/render.mjs` gera a abertura "knock knock" (porta em 3D, som e voz) em `GERAL/entrada-porta.mp4`; com segundos no fim (`... 0.5 1.8`) tira só provas.

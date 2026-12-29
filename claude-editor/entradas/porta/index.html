@@ -1,0 +1,103 @@
+<!doctype html><meta charset="utf-8"><title>Entrada: knock knock</title>
+<style>
+@font-face{font-family:Anton;src:url(/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+body{margin:0;background:#000;overflow:hidden}#q{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;inset:0}.t{position:absolute;left:0;right:0;text-align:center;font-family:Anton;color:#fff;line-height:1;white-space:nowrap;opacity:0;
+text-shadow:0 10px 0 rgba(0,0,0,.35),0 0 44px rgba(0,0,0,.75)}
+#k{top:1085px;font-size:400px;-webkit-text-stroke:10px #000;paint-order:stroke fill}
+#a{top:1180px;font-size:124px}#b{top:1322px;font-size:180px;color:#ffd21f}#a,#b{-webkit-text-stroke:12px #000;paint-order:stroke fill}
+#f{position:absolute;inset:0;background:#ffc870;mix-blend-mode:screen;opacity:0}
+</style>
+<div id="q"><div id="f"></div><div class="t" id="k">KNOCK</div><div class="t" id="a">SOUTHWEST FLORIDA</div><div class="t" id="b">HOMEOWNERS!</div></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const W=1080,H=1920,$=i=>document.getElementById(i);
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+r.toneMapping=T.ACESFilmicToneMapping;$('q').prepend(r.domElement);
+const s=new T.Scene();s.background=new T.Color('#050302');
+s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;s.environmentIntensity=.42;
+const cam=new T.PerspectiveCamera(38,W/H,.05,80);
+const mat=(color,roughness,metalness=0,o={})=>new T.MeshStandardMaterial({color,roughness,metalness,...o});
+const preto=mat('#0d1a2b',.3,.05),ouro=mat('#e2a531',.2,1,{envMapIntensity:2.6}),branco=mat('#efece6',.55),parede=mat('#c9c6bf',.8);
+const add=(p,g,m,x,y,z)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const cx=(w,h,d,raio=.03)=>new RoundedBoxGeometry(w,h,d,4,raio);
+// Parede de tábuas, guarnição e piso
+for(let y=-5;y<9;y+=.55)for(const l of[-1,1]){const b=add(s,cx(6,.56,.12,.02),parede,l*4.95,y,-.12);b.rotation.x=-.07}
+for(let y=4.6;y<9;y+=.55)add(s,cx(4.6,.56,.12,.02),parede,0,y,-.12).rotation.x=-.07;
+for(const l of[-1,1]){add(s,cx(.42,8.2,.34),branco,l*1.76,.1,0);add(s,cx(.12,8.2,.42),branco,l*1.6,.1,0)}
+add(s,cx(4.3,.5,.4),branco,0,4.35,.02);add(s,cx(4.7,.16,.56),branco,0,4.66,.06);
+add(s,cx(3.4,.14,.9),mat('#6b4a22',.4,.5),0,-3.62,.2);
+add(s,new T.BoxGeometry(20,.2,12),mat('#8b8378',.85),0,-3.8,6);
+add(s,new T.BoxGeometry(20,.2,16),mat('#5a3515',.22),0,-3.72,-8);
+// Porta de seis almofadas, com a dobradiça à esquerda
+const porta=new T.Group();porta.position.set(-1.53,0,-.02);s.add(porta);
+add(porta,cx(3.06,7.7,.16,.02),preto,1.53,.25,0);
+const alm=(x,y,h)=>{const w=1.06;
+  for(const[a,b,c,d]of[[w+.12,.07,0,h/2],[w+.12,.07,0,-h/2],[.07,h,w/2,0],[.07,h,-w/2,0]])add(porta,cx(a,b,.08,.03),preto,x+c,y+d,.1);
+  const g=new T.ExtrudeGeometry(new T.Shape([[-w/2+.2,-h/2+.2],[w/2-.2,-h/2+.2],[w/2-.2,h/2-.2],[-w/2+.2,h/2-.2]].map(p=>new T.Vector2(...p))),{depth:.02,bevelSize:.1,bevelThickness:.07,bevelSegments:3});
+  add(porta,g,preto,x,y,.08)};
+for(const x of[.83,2.23]){alm(x,3.25,.95);alm(x,1.35,2.2);alm(x,-1.95,2.6)}
+// Maçaneta
+add(porta,cx(.26,1.15,.06),ouro,2.8,-.35,.12);const mac=add(porta,new T.SphereGeometry(.17,40,30),ouro,2.8,-.1,.36);add(porta,new T.CylinderGeometry(.06,.08,.22,24),ouro,2.8,-.1,.2).rotation.x=Math.PI/2;
+const fech=add(porta,new T.CylinderGeometry(.085,.085,.08,24),ouro,2.8,-.62,.15);fech.rotation.x=Math.PI/2;
+// Aldrava: placa com o Z e argola que bate
+const tex=await new T.TextureLoader().loadAsync('/z.png');tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
+add(porta,cx(.98,.98,.1,.05),ouro,1.53,1.72,.14);add(porta,cx(.86,.86,.04,.03),mat('#0b0b0b',.35),1.53,1.72,.19);
+const zz=add(porta,new T.PlaneGeometry(.86,.724),new T.MeshStandardMaterial({map:tex,transparent:true,roughness:.4,metalness:.3,emissive:'#fff',emissiveMap:tex,emissiveIntensity:.35}),1.53,1.72,.215);zz.castShadow=false;
+const argola=new T.Group();argola.position.set(1.53,1.2,.3);porta.add(argola);
+const aro=add(argola,new T.TorusGeometry(.5,.075,24,80),ouro,0,-.5,0);aro.scale.y=1.12;add(argola,new T.SphereGeometry(.16,32,24),ouro,0,-1.06,0);
+add(porta,cx(.36,.2,.24,.05),ouro,1.53,1.2,.24);add(porta,new T.CylinderGeometry(.17,.2,.12,32),ouro,1.53,.14,.13).rotation.x=Math.PI/2;
+// Dentro: brilho dourado, raios, poeira e logo
+const grad=(fn,w=512,h=512)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t};
+const halo=grad((g,w)=>{const a=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);a.addColorStop(0,'#e9a63c');a.addColorStop(.2,'#8a4d0e');a.addColorStop(.48,'#2a1504');a.addColorStop(1,'#080402');g.fillStyle=a;g.fillRect(0,0,w,w)});
+const fundo=new T.Mesh(new T.PlaneGeometry(26,26),new T.MeshBasicMaterial({map:halo}));fundo.position.set(0,.9,-11);s.add(fundo);
+const raioT=grad((g,w,h)=>{const a=g.createLinearGradient(0,0,w,0);a.addColorStop(0,'rgba(255,200,90,0)');a.addColorStop(.5,'rgba(255,205,110,.5)');a.addColorStop(1,'rgba(255,200,90,0)');g.fillStyle=a;g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-in';const b=g.createLinearGradient(0,0,0,h);b.addColorStop(0,'#fff');b.addColorStop(1,'transparent');g.fillStyle=b;g.fillRect(0,0,w,h)});
+const raios=new T.Group();raios.position.set(0,.9,-9.5);s.add(raios);
+for(let i=0;i<14;i++){const g=new T.PlaneGeometry(.5+(i*7%5)*.28,13);g.translate(0,-6.5,0);const m=new T.Mesh(g,new T.MeshBasicMaterial({map:raioT,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.3}));m.rotation.z=i/14*Math.PI*2+(i%3)*.12;raios.add(m)}
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const po=[];for(let i=0;i<260;i++)po.push((rnd()-.5)*8,(rnd()-.5)*9,-rnd()*9-.4);
+const pg=new T.BufferGeometry();pg.setAttribute('position',new T.Float32BufferAttribute(po,3));
+const bola=grad((g,w)=>{const a=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);a.addColorStop(0,'#fff');a.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=a;g.fillRect(0,0,w,w)},64,64);
+const poeira=new T.Points(pg,new T.PointsMaterial({map:bola,color:'#ffd27a',size:.075,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));s.add(poeira);
+const lt=await new T.TextureLoader().loadAsync('/logo.png');lt.colorSpace=T.SRGBColorSpace;lt.anisotropy=8;const corte=730/941;lt.repeat.y=corte;lt.offset.y=1-corte;
+const logo=new T.Mesh(new T.PlaneGeometry(2.62,2.62*730/1612),new T.MeshBasicMaterial({map:lt,transparent:true,toneMapped:false}));logo.position.set(0,.95,-6.4);s.add(logo);
+const sombra=new T.Mesh(new T.PlaneGeometry(9,7),new T.MeshBasicMaterial({map:grad((g,w)=>{const a=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);a.addColorStop(0,'rgba(8,4,1,.8)');a.addColorStop(.4,'rgba(8,4,1,.55)');a.addColorStop(1,'rgba(8,4,1,0)');g.fillStyle=a;g.fillRect(0,0,w,w)}),transparent:true,depthWrite:false}));sombra.position.set(0,.95,-6.6);s.add(sombra);
+// Luzes
+const sol=new T.SpotLight('#fff0d8',190,30,.62,.55,2);sol.position.set(-4.2,6.5,8.5);sol.target.position.set(.3,.6,0);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.bias=-.0004;sol.shadow.radius=5;s.add(sol,sol.target);
+const rec=new T.PointLight('#7fb0ff',22,14,2);rec.position.set(3.6,-1,4);s.add(rec);
+const dentro=new T.PointLight('#ffb545',0,26,1.6);dentro.position.set(.4,1.2,-3.4);dentro.castShadow=true;dentro.shadow.mapSize.set(1024,1024);dentro.shadow.bias=-.002;s.add(dentro);
+const comp=new EffectComposer(r,new T.WebGLRenderTarget(W,H,{type:T.HalfFloatType,samples:4}));comp.setSize(W,H);comp.addPass(new RenderPass(s,cam));
+const bloom=new UnrealBloomPass(new T.Vector2(W/2,H/2),.28,.6,.9);comp.addPass(bloom);comp.addPass(new OutputPass());
+await document.fonts.load('100px Anton');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,a,b)=>cl((t-a)/(b-a)),saida=x=>1-(1-x)**3,suave=x=>x*x*(3-2*x),mix=(a,b,x)=>a+(b-a)*x;
+const costas=x=>1+2.7*(x-1)**3+1.7*(x-1)**2;
+const K=[.13,.48,.83],ABRE=1.16;
+window.quadro=t=>{
+  // argola: levanta antes de cada batida e volta com força
+  let ang=0;for(const k of K){if(t<=k&&t>k-.2)ang=.62*Math.sin(p(t,k-.2,k)**.8*Math.PI*.5)*(t>k-.045?(k-t)/.045:1);if(t>k&&t<k+.12)ang=.1*Math.sin(p(t,k,k+.12)*Math.PI)}
+  argola.rotation.x=-ang;
+  const ab=saida(p(t,ABRE,ABRE+.75));porta.rotation.y=ab*1.86;mac.rotation.z=0;
+  // cada batida aproxima a câmera um passo, sem tremer
+  let z=9.2;for(const k of K)z-=.72*saida(p(t,k,k+.16));
+  const entra=suave(p(t,ABRE+.12,ABRE+1.15));z=mix(z,.95,entra)-.35*p(t,ABRE+.9,3.8);
+  cam.position.set(0,mix(.72,.35,entra),z);cam.lookAt(0,mix(.55,.35,entra),z-10);
+  const luz=p(t,ABRE,ABRE+.35);dentro.intensity=120*luz*(1-.5*p(t,ABRE+.5,ABRE+1.2));
+  raios.rotation.z=t*.16;raios.children.forEach((m,i)=>m.material.opacity=luz*(.2+.12*Math.sin(t*2+i*1.7)));fundo.material.color.setScalar(luz*.8);
+  poeira.position.set(Math.sin(t*.7)*.1,t*.12,t*.3);poeira.material.opacity=luz*.9;
+  const l=p(t,ABRE+.22,ABRE+.62);logo.material.opacity=p(t,ABRE+.12,ABRE+.3);sombra.material.opacity=p(t,ABRE+.45,ABRE+1);logo.scale.setScalar(mix(.55,1,costas(l)));
+  bloom.strength=.28+.75*luz*(1-p(t,ABRE+.35,ABRE+.95));
+  $('f').style.opacity=.2*p(t,ABRE+.02,ABRE+.12)*(1-p(t,ABRE+.12,ABRE+.42));
+  const n=K.filter(k=>t>=k-.001).length,k=$('k');
+  if(n&&t<ABRE+.12){const u=p(t,K[n-1],K[n-1]+.11);k.style.opacity=1-p(t,ABRE,ABRE+.1);k.style.color=n===3?'#ffd21f':'#fff';
+    k.style.transform=`rotate(${[-5,4,-3][n-1]}deg) scale(${mix(1.65,[.78,.9,1.04][n-1],saida(u))})`}else k.style.opacity=0;
+  const cai=(e,a)=>{const u=p(t,a,a+.16);e.style.opacity=cl(u*3);e.style.transform=`scale(${mix(1.7,1,saida(u))})`};cai($('a'),VOZ+.28);cai($('b'),VOZ+1.08);
+  comp.render()};
+const VOZ=1.42;window.pronto=true;
+</script>
