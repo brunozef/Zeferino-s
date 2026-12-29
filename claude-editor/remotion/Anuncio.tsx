@@ -52,6 +52,10 @@ export type AnuncioProps = {
   contatos?: {de: number; instagram: string; site: string; chamada: string};
   cenas: CenaAnuncio[];
   titulos: Titulo[];
+  /** Etiqueta sobre a imagem. nota: linha miúda, ex.: aviso de que a imagem é digital */
+  rotulos?: {texto: string; nota?: string; de: number; ate: number}[];
+  /** Trechos em que o logo pequeno do topo some, ex.: quando o logo já está na cena */
+  semLogo?: [number, number][];
 };
 
 const LADO = 1080;
@@ -327,9 +331,23 @@ const TituloView = ({t}: {t: Titulo}) => {
   return <Digitado linhas={t.linhas} topo={500} estilo={{fontFamily: 'Luckiest Guy', fontSize: 214, lineHeight: '206px', color: '#fff', ...contorno(30, '#111'), filter: 'drop-shadow(0 8px 12px rgba(0,0,0,.5))'}} />;
 };
 
+const Rotulo = ({texto, nota}: {texto: string; nota?: string}) => {
+  const p = interpolate(useCurrentFrame(), [0, 5], [0, 1], {...preso, easing: Easing.out(Easing.cubic)});
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1130, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, opacity: p}}>
+      {texto && <span style={{
+        fontFamily: 'Montserrat', fontWeight: 800, fontSize: 40, letterSpacing: '.04em', lineHeight: '64px', padding: '0 30px', borderRadius: 8,
+        color: nota ? '#111' : '#fff', background: nota ? AMARELO : 'rgba(0,0,0,.72)', boxShadow: '0 4px 14px rgba(0,0,0,.4)',
+      }}>{texto}</span>}
+      {nota && <span style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: 27, color: '#fff', textShadow: '0 0 4px #000, 0 0 8px #000, 0 1px 3px #000'}}>{nota}</span>}
+    </div>
+  );
+};
+
 export const duracaoAnuncio = (p: AnuncioProps) => quadros(p.entrada?.dur ?? 0) + quadros(p.cenas.at(-1)?.ate ?? 1);
 
 export const Anuncio = (p: AnuncioProps) => {
+  const f = useCurrentFrame();
   const ent = quadros(p.entrada?.dur ?? 0);
   const fim = quadros(p.cenas.at(-1)!.ate);
   const logoGrande = quadros(p.logoFinal);
@@ -350,7 +368,7 @@ export const Anuncio = (p: AnuncioProps) => {
         {p.titulos.map((t, i) => (
           <Sequence key={i} from={quadros(t.de)} durationInFrames={quadros(t.ate) - quadros(t.de)}><AbsoluteFill style={faixa}><TituloView t={t} /></AbsoluteFill></Sequence>
         ))}
-        <Sequence durationInFrames={logoGrande}><AbsoluteFill style={faixa}><Assinatura telefone={p.telefone} grande={false} /></AbsoluteFill></Sequence>
+        <Sequence durationInFrames={logoGrande}><AbsoluteFill style={{...faixa, opacity: (p.semLogo ?? []).some(([a, b]) => f >= quadros(a) + ent && f < quadros(b) + ent) ? 0 : 1}}><Assinatura telefone={p.telefone} grande={false} /></AbsoluteFill></Sequence>
         <Sequence from={logoGrande} durationInFrames={fim - logoGrande}>
           <AbsoluteFill style={{background: `rgba(0,0,0,${p.contatos ? 0.5 : 0.35})`}} />
           <AbsoluteFill style={faixa}><Assinatura telefone={p.telefone} grande fim={p.contatos ? undefined : fim - logoGrande}
@@ -359,6 +377,9 @@ export const Anuncio = (p: AnuncioProps) => {
         {p.contatos && (
           <Sequence from={quadros(p.contatos.de)}><AbsoluteFill style={faixa}><Contatos {...p.contatos} /></AbsoluteFill></Sequence>
         )}
+        {(p.rotulos ?? []).map((r, i) => (
+          <Sequence key={i} from={quadros(r.de)} durationInFrames={quadros(r.ate) - quadros(r.de)}><AbsoluteFill style={faixa}><Rotulo {...r} /></AbsoluteFill></Sequence>
+        ))}
         <AbsoluteFill style={faixa}><Legendas palavras={p.palavras ?? []} /></AbsoluteFill>
         <Audio src={staticFile(p.narracao)} />
       </Sequence>

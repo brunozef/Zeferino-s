@@ -1,0 +1,162 @@
+{
+ "formato": "Anuncio",
+ "telefone": "(239) 324-1224",
+ "narracao": "pronto-voz.wav",
+ "legendas": "pronto-voz.json",
+ "trilha": {
+  "arquivo": "musica-disco.mp3",
+  "inicio": 12.17
+ },
+ "musica": "trilha-pronto.wav",
+ "volumeMusica": 0.17,
+ "logoFinal": 18.05,
+ "titulos": [
+  {
+   "tipo": "oferta",
+   "linhas": [
+    "FREE ESTIMATE"
+   ],
+   "faixa": "DOORS & BASEBOARDS",
+   "de": 16.05,
+   "ate": 17.95
+  }
+ ],
+ "rotulos": [
+  {
+   "texto": "JOB SITE",
+   "de": 0,
+   "ate": 0.95
+  },
+  {
+   "texto": "FINISHED LOOK",
+   "nota": "Digital rendering of the finished look",
+   "de": 0.95,
+   "ate": 3.5
+  },
+  {
+   "texto": "JOB SITE",
+   "de": 3.5,
+   "ate": 4.2
+  },
+  {
+   "texto": "FINISHED LOOK",
+   "nota": "Digital rendering of the finished look",
+   "de": 4.2,
+   "ate": 5.53
+  },
+  {
+   "texto": "JOB SITE",
+   "de": 5.53,
+   "ate": 6.23
+  },
+  {
+   "texto": "FINISHED LOOK",
+   "nota": "Digital rendering of the finished look",
+   "de": 6.23,
+   "ate": 7.6
+  },
+  {
+   "texto": "FINISHED LOOK",
+   "nota": "Digital rendering of the finished look",
+   "de": 10.2,
+   "ate": 15.95
+  },
+  {
+   "texto": "FINISHED LOOK",
+   "nota": "Digital rendering of the finished look",
+   "de": 15.95,
+   "ate": 18.05
+  },
+  {
+   "texto": "",
+   "nota": "Digital rendering of the finished look",
+   "de": 18.05,
+   "ate": 25.9
+  }
+ ],
+ "semLogo": [
+  [
+   7.6,
+   10.2
+  ]
+ ],
+ "contatos": {
+  "de": 20.0,
+  "instagram": "@zeferinosprecisionfinish",
+  "site": "zeferinosusa.com",
+  "chamada": "GET YOUR FREE ESTIMATE"
+ },
+ "cenas": [
+  {
+   "midia": "camera/f-sala.mp4",
+   "de": 0,
+   "ate": 3.5,
+   "brilho": 1.0
+  },
+  {
+   "midia": "camera/f-armario.mp4",
+   "de": 3.5,
+   "ate": 5.53,
+   "brilho": 1.0
+  },
+  {
+   "midia": "camera/f-corredor.mp4",
+   "de": 5.53,
+   "ate": 7.6,
+   "brilho": 1.0
+  },
+  {
+   "midia": "camera/f-equipe.mp4",
+   "de": 7.6,
+   "ate": 10.2,
+   "brilho": 1.0,
+   "transicao": "zoom"
+  },
+  {
+   "midia": "camera/f-portas.mp4",
+   "de": 10.2,
+   "ate": 11.18,
+   "brilho": 1.0,
+   "transicao": "zoom"
+  },
+  {
+   "midia": "camera/f-batente.mp4",
+   "de": 11.18,
+   "ate": 11.75,
+   "brilho": 1.0
+  },
+  {
+   "midia": "camera/f-rodape.mp4",
+   "de": 11.75,
+   "ate": 12.41,
+   "brilho": 1.0
+  },
+  {
+   "midia": "camera/f-sala2.mp4",
+   "de": 12.41,
+   "ate": 14.4,
+   "brilho": 1.0,
+   "transicao": "vertical"
+  },
+  {
+   "midia": "camera/f-armario2.mp4",
+   "de": 14.4,
+   "ate": 15.95,
+   "brilho": 1.0
+  },
+  {
+   "midia": "camera/f-corredor2.mp4",
+   "de": 15.95,
+   "ate": 18.05,
+   "brilho": 1.0,
+   "transicao": "zoom"
+  },
+  {
+   "midia": "camera/f-sala3.mp4",
+   "de": 18.05,
+   "ate": 25.9,
+   "brilho": 1.0,
+   "transicao": "zoom"
+  }
+ ]
+}
