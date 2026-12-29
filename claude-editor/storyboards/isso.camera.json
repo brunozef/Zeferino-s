@@ -2,7 +2,7 @@
  "tomadas": [
   {
    "nome": "g-sala",
-   "dur": 3.29,
+   "dur": 3.01,
    "foto": "final/depois/sala.jpg",
    "fuga": [
     650,
@@ -27,7 +27,7 @@
   },
   {
    "nome": "g-armario",
-   "dur": 2.74,
+   "dur": 2.51,
    "foto": "final/depois/armario.jpg",
    "fuga": [
     850,
@@ -52,7 +52,7 @@
   },
   {
    "nome": "g-rodape",
-   "dur": 1.23,
+   "dur": 1.35,
    "foto": "final/depois/armario.jpg",
    "fuga": [
     300,
@@ -77,7 +77,7 @@
   },
   {
    "nome": "g-batente",
-   "dur": 1.25,
+   "dur": 1.23,
    "foto": "final/depois/corredor.jpg",
    "fuga": [
     760,
@@ -102,7 +102,7 @@
   },
   {
    "nome": "g-portas",
-   "dur": 1.69,
+   "dur": 1.55,
    "foto": "final/depois/armario.jpg",
    "fuga": [
     1050,
@@ -127,7 +127,7 @@
   },
   {
    "nome": "g-corredor",
-   "dur": 2.35,
+   "dur": 1.92,
    "foto": "final/depois/corredor.jpg",
    "fuga": [
     730,

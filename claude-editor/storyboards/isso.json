@@ -5,7 +5,7 @@
  "legendas": "isso-voz.json",
  "musica": "trilha-isso.wav",
  "volumeMusica": 1,
- "logoFinal": 31.28,
+ "logoFinal": 31.47,
  "titulos": [
   {
    "tipo": "limpo",
@@ -13,8 +13,8 @@
     "YOU PAID",
     "FOR THIS?"
    ],
-   "de": 5.11,
-   "ate": 6.57,
+   "de": 4.72,
+   "ate": 6.12,
    "ritmo": 0.8
   },
   {
@@ -22,8 +22,8 @@
    "linhas": [
     "FOR THIS?"
    ],
-   "de": 8.0,
-   "ate": 8.87,
+   "de": 7.57,
+   "ate": 8.33,
    "ritmo": 0.8
   },
   {
@@ -31,8 +31,8 @@
    "linhas": [
     "THIS?!"
    ],
-   "de": 10.3,
-   "ate": 11.02,
+   "de": 10.42,
+   "ate": 11.1,
    "ritmo": 0.8
   },
   {
@@ -40,8 +40,8 @@
    "linhas": [
     "AND THIS?!"
    ],
-   "de": 12.45,
-   "ate": 13.38,
+   "de": 12.55,
+   "ate": 14.07,
    "ritmo": 0.8
   },
   {
@@ -50,8 +50,8 @@
     "FREE ESTIMATE"
    ],
    "faixa": "DOORS & BASEBOARDS",
-   "de": 29.08,
-   "ate": 31.23
+   "de": 29.7,
+   "ate": 31.42
   }
  ],
  "figurinhas": [
@@ -61,8 +61,8 @@
    "y": 330,
    "tam": 320,
    "gira": -10,
-   "de": 6.77,
-   "ate": 7.87
+   "de": 6.32,
+   "ate": 7.42
   },
   {
    "arquivo": "carinhas/1f628.svg",
@@ -70,8 +70,8 @@
    "y": 330,
    "tam": 340,
    "gira": 9,
-   "de": 9.07,
-   "ate": 10.17
+   "de": 8.53,
+   "ate": 9.63
   },
   {
    "arquivo": "carinhas/1f627.svg",
@@ -79,8 +79,8 @@
    "y": 360,
    "tam": 340,
    "gira": -8,
-   "de": 11.22,
-   "ate": 12.32
+   "de": 11.3,
+   "ate": 12.4
   },
   {
    "arquivo": "carinhas/1f631.svg",
@@ -88,26 +88,26 @@
    "y": 960,
    "tam": 470,
    "gira": 7,
-   "de": 13.58,
-   "ate": 15.23
+   "de": 14.27,
+   "ate": 15.92
   }
  ],
  "rotulos": [
   {
    "texto": "FINISHED LOOK",
-   "de": 19.64,
-   "ate": 31.28,
+   "de": 20.8,
+   "ate": 31.47,
    "destaque": true
   }
  ],
  "semLogo": [
   [
    0,
-   19.64
+   20.8
   ]
  ],
  "contatos": {
-  "de": 31.97,
+  "de": 32.15,
   "instagram": "@zeferinosprecisionfinish",
   "site": "zeferinosusa.com",
   "chamada": "GET YOUR FREE ESTIMATE"
@@ -116,7 +116,7 @@
   {
    "midia": "final/antes/corredor.jpg",
    "de": 0,
-   "ate": 4.98,
+   "ate": 4.57,
    "brilho": 0.42,
    "cor": "saturate(.35) contrast(1.15)",
    "zoom": [
@@ -130,14 +130,14 @@
   },
   {
    "midia": "final/ruim/preto.png",
-   "de": 4.98,
-   "ate": 6.57,
+   "de": 4.57,
+   "ate": 6.12,
    "brilho": 1.0
   },
   {
    "midia": "final/ruim/r1.jpg",
-   "de": 6.57,
-   "ate": 7.87,
+   "de": 6.12,
+   "ate": 7.42,
    "brilho": 1.0,
    "transicao": "zoom",
    "foco": [
@@ -151,14 +151,14 @@
   },
   {
    "midia": "final/ruim/preto.png",
-   "de": 7.87,
-   "ate": 8.87,
+   "de": 7.42,
+   "ate": 8.33,
    "brilho": 1.0
   },
   {
    "midia": "final/ruim/r2.jpg",
-   "de": 8.87,
-   "ate": 10.17,
+   "de": 8.33,
+   "ate": 9.63,
    "brilho": 1.0,
    "transicao": "zoom",
    "foco": [
@@ -172,14 +172,14 @@
   },
   {
    "midia": "final/ruim/preto.png",
-   "de": 10.17,
-   "ate": 11.02,
+   "de": 9.63,
+   "ate": 11.1,
    "brilho": 1.0
   },
   {
    "midia": "final/ruim/r3.jpg",
-   "de": 11.02,
-   "ate": 12.32,
+   "de": 11.1,
+   "ate": 12.4,
    "brilho": 1.0,
    "transicao": "zoom",
    "foco": [
@@ -193,14 +193,14 @@
   },
   {
    "midia": "final/ruim/preto.png",
-   "de": 12.32,
-   "ate": 13.38,
+   "de": 12.4,
+   "ate": 14.07,
    "brilho": 1.0
   },
   {
    "midia": "final/ruim/r4.jpg",
-   "de": 13.38,
-   "ate": 15.23,
+   "de": 14.07,
+   "ate": 15.92,
    "brilho": 1.0,
    "transicao": "zoom",
    "foco": [
@@ -214,58 +214,58 @@
   },
   {
    "midia": "final/ruim/preto.png",
-   "de": 15.23,
-   "ate": 16.99,
+   "de": 15.92,
+   "ate": 18.15,
    "brilho": 1.0
   },
   {
    "midia": "camera/f-equipe.mp4",
-   "de": 16.99,
-   "ate": 19.64,
+   "de": 18.15,
+   "ate": 20.8,
    "brilho": 1.0
   },
   {
    "midia": "camera/g-sala.mp4",
-   "de": 19.64,
-   "ate": 22.78,
+   "de": 20.8,
+   "ate": 23.66,
    "brilho": 1.0,
    "transicao": "zoom"
   },
   {
    "midia": "camera/g-armario.mp4",
-   "de": 22.78,
-   "ate": 25.37,
+   "de": 23.66,
+   "ate": 26.02,
    "brilho": 1.0
   },
   {
    "midia": "camera/g-rodape.mp4",
-   "de": 25.37,
-   "ate": 26.45,
+   "de": 26.02,
+   "ate": 27.22,
    "brilho": 1.0
   },
   {
    "midia": "camera/g-batente.mp4",
-   "de": 26.45,
-   "ate": 27.54,
+   "de": 27.22,
+   "ate": 28.3,
    "brilho": 1.0
   },
   {
    "midia": "camera/g-portas.mp4",
-   "de": 27.54,
-   "ate": 29.08,
+   "de": 28.3,
+   "ate": 29.7,
    "brilho": 1.0
   },
   {
    "midia": "camera/g-corredor.mp4",
-   "de": 29.08,
-   "ate": 31.28,
+   "de": 29.7,
+   "ate": 31.47,
    "brilho": 1.0,
    "transicao": "zoom"
   },
   {
    "midia": "camera/f-sala3.mp4",
-   "de": 31.28,
-   "ate": 38.37,
+   "de": 31.47,
+   "ate": 37.5,
    "brilho": 1.0,
    "transicao": "zoom"
   }
