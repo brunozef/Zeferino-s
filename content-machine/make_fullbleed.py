@@ -3,9 +3,9 @@
 
 Run from the repository root:  python3 content-machine/make_fullbleed.py [name ...]
 Output goes to content-machine/drafts/ (waiting for approval, never published).
-Cuts land on the beat of the original music from make_reel.py (100 bpm).
+Cuts land every 0.6 s steps (100 bpm). Videos are silent: add a real song from Instagram's catalogue.
 """
-import os, subprocess, sys, wave
+import os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -25,7 +25,7 @@ B, A = IMG + 'fort-myers-crown-01-before-tray-ceiling.jpg', IMG + 'fort-myers-cr
 SB, SA = IMG + 'cape-coral-01-stairs-before.jpg', IMG + 'cape-coral-02-stairs-finished.jpg'
 
 REELS = {
- '1-reel-fort-myers-ceilings': dict(seed=7, place=FM, scenes=[
+ '1-reel-fort-myers-ceilings': dict(place=FM, scenes=[
   dict(m=B, gamma=.8, beats=3, tag='BEFORE', cap='This ceiling looked *unfinished.*'),
   dict(m=LADDER, start=0, speed=6, beats=3, cap='So we went *up the ladder.*', focus=(.5, .8, 1.7)),
   dict(m=LADDER, start=17.5, speed=6, beats=3, cap='Fitting it *piece by piece.*', focus=(.05, .8, 1.7)),
@@ -35,12 +35,12 @@ REELS = {
   dict(m=IMG + 'fort-myers-crown-04-foyer-triple-frame-ceiling.jpg', gamma=.8, beats=3, cap='Foyer: *three frames.*'),
   dict(m=IMG + 'fort-myers-crown-07-hallway-tray-crown.jpg', gamma=.8, beats=3, cap='Even the *hallway.*'),
   dict(m=IMG + 'fort-myers-crown-03-tray-ceiling-bay-windows.jpg', gamma=.8, beats=6, cap='Which room would you *start with?*', end=1)]),
- '2-reel-cape-coral-stairs': dict(seed=3, place=CC, scenes=[
+ '2-reel-cape-coral-stairs': dict(place=CC, scenes=[
   dict(m=SB, beats=3, tag='BEFORE', cap='Would you keep *these stairs?*'),
   dict(m=SA, wipe=SB, beats=5, slow=1, tag='AFTER', cap='Same stairs. *New look.*'),
   dict(m=IMG + 'cape-coral-08-stairs-top-view.jpg', beats=4, cap='Dark treads. *White risers.*'),
   dict(split=(SB, SA), beats=7, cap='Worth it? *Yes or no?*', end=1)]),
- '3-reel-punta-gorda-kitchen': dict(seed=11, place=PG, band=165, scenes=[
+ '3-reel-punta-gorda-kitchen': dict(place=PG, band=165, scenes=[
   dict(m=CAB, gamma=1.3, start=4.7, speed=1, beats=3, tag='PART 1', cap='Step inside this *new kitchen.*'),
   dict(m=CAB, gamma=1.3, start=.3, speed=1.3, beats=4, cap='Wall cabinets *up.*'),
   dict(m=CAB, gamma=1.3, start=7, speed=1, beats=3, cap='Tall *oven cabinet.*'),
@@ -125,7 +125,7 @@ def frames(sc, n):
     return res
 
 def reel(name, spec):
-    out = f'{OUT}/{name}.mp4'; tmp = out + '.v.mp4'; wav = out + '.wav'
+    out = f'{OUT}/{name}.mp4'; tmp = out + '.v.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
         '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     total = 0
@@ -140,10 +140,10 @@ def reel(name, spec):
             p.stdin.write(f.tobytes())
         total += n / FPS
     p.stdin.close(); p.wait()
-    mr.music(wav, total + 2.4 + 1, spec['seed'])  # skip the quiet first bar so the beat starts at once
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-ss', '2.4', '-i', wav, '-t', f'{total:.3f}', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-        '-af', f'afade=t=out:st={total - 1:.2f}:d=1,loudnorm=I=-15:TP=-1.5,aresample=48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
-    os.remove(tmp); os.remove(wav); print(out, round(total, 2), 's')
+    # Silent track on purpose: the owner rejected generated music. A real song is added from Instagram's catalogue when scheduling.
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', f'{total:.3f}', '-c:v', 'copy',
+        '-c:a', 'aac', '-movflags', '+faststart', out], check=True)
+    os.remove(tmp); print(out, round(total, 2), 's')
 
 def carousel():
     w, h = 1080, 1350; opts = [('02-after-tray-ceiling-crown', 'Octagon tray', .3), ('03-tray-ceiling-bay-windows', 'Bay window tray', .45),
