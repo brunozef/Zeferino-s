@@ -146,7 +146,7 @@ def reel(name, spec):
     # A real song from Instagram's catalogue, never generated music (the owner rejected it).
     song = os.path.join(os.environ.get('MUSIC_DIR', ''), spec['song'][0] + '.m4a')
     if os.environ.get('MUSIC_DIR'):
-        audio = ['-ss', str(spec['song'][1]), '-i', song, '-af', f'afade=t=in:d=.02,afade=t=out:st={total - .8:.2f}:d=.8,loudnorm=I=-14:TP=-1.5,aresample=48000']
+        audio = ['-ss', str(spec['song'][1]), '-i', song, '-af', f'afade=t=in:d=0.02,afade=t=out:st={total - .8:.2f}:d=.8,loudnorm=I=-14:TP=-1.5,aresample=48000']
     else: audio = ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, *audio, '-map', '0:v', '-map', '1:a', '-t', f'{total:.3f}', '-c:v', 'copy',
         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
