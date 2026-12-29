@@ -1,6 +1,6 @@
 # Legendas e datas (rascunho, aguardando aprovação)
 
-Horário da Flórida. Em todos: marcar a cidade e convidar a construtora ou o designer da obra como colaborador (Collab), com autorização deles.
+Horário da Flórida. Em todos: marcar a cidade. Sem Collab e sem marcar parceiros (decisão do dono, 29/dez/2026). Música: canção real do catálogo do Instagram, nunca trilha gerada.
 
 ## 1. Reel: tetos de Fort Myers (quarta, 30/dez, 10h)
 Before: a plain tray ceiling. After: crown molding. Same room. 👀
