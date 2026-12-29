@@ -1,16 +1,20 @@
 """Movimento de câmera em 3D a partir de foto, de graça e sem inventar nada: só desloca os pixels da foto
 conforme a profundidade (modelo MiDaS). Tempos em segundos, posições em pixels da foto.
 
-.venv/bin/python scripts/camera.py storyboards/NOME.camera.json [tomada ...]
-Sai em GERAL/camera/TOMADA.mp4, 1080x1350, 30 qps."""
+.venv/bin/python scripts/camera.py storyboards/NOME.camera.json [--vertical] [tomada ...]
+Sai em GERAL/camera/TOMADA.mp4, 1080x1350, 30 qps. Com --vertical: GERAL/camera-vertical/, 1080x1920.
+Enquadramento por "largura" (pixels da foto) ou "zoom" (1 = o maior quadro que cabe, serve aos dois formatos)."""
 import json, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 import cv2
 import numpy as np
 import onnxruntime
 
 AQUI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GERAL = os.path.join(AQUI, "GERAL")
-L, A, FPS = 1080, 1350, 30
+VERTICAL = "--vertical" in sys.argv
+L, A, FPS = 1080, 1920 if VERTICAL else 1350, 30
+PASTA = os.path.join(GERAL, "camera-vertical" if VERTICAL else "camera")
 cv2.setNumThreads(1)
 
 
@@ -66,11 +70,46 @@ def simples(t):
     a, b = t["de"], t["para"]
     mix = lambda c, p: np.array(a.get(c, [0, 0])) * (1 - p) + np.array(b.get(c, [0, 0])) * p
 
+    def enquadra(p):
+        if "zoom" not in a:
+            return cantos(mix("centro", p), mix("largura", p))
+        H, W = cena[0].shape[:2]
+        w = min(W, H * L / A) / float(mix("zoom", p))
+        h = w * A / L
+        cx, cy = mix("centro", p)
+        return cantos((np.clip(cx, w / 2, W - w / 2), np.clip(cy, h / 2, H - h / 2)), w)
+
     def f(s):
         # Meio linear, meio suave: a câmera nunca chega a parar
         u = s / t["dur"]
         p = 0.6 * u + 0.4 * suave(u)
-        return quadro(cena, cantos(mix("centro", p), mix("largura", p)), t["fuga"], float(mix("k", p)), mix("lado", p))
+        return quadro(cena, enquadra(p), t["fuga"], float(mix("k", p)), mix("lado", p))
+    return f
+
+
+def luz(a, b, s, ini, fim):
+    """Uma luz sobe pelo quadro e troca a imagem a pela b."""
+    frente = A + 200 - (A + 400) * (s - ini) / (fim - ini) + 18 * np.sin(X / 140)
+    m = suave((Y - frente) / 90 + 0.5)[..., None]
+    brilho = (np.exp(-((Y - frente) / 60) ** 2) + 0.35 * np.exp(-((Y - frente) / 190) ** 2))[..., None]
+    base = a * (1 - m) + b * m
+    return base + brilho * (np.array([70, 150, 215]) * 0.4 + base * 0.3)
+
+
+def etapas(t):
+    """Fotos da mesma obra em sequência, trocadas pela luz. "luz": [[início, fim], ...], uma por troca."""
+    tr = t["luz"]
+    ini = [0] + [x[0] for x in tr]
+    fim = [x[1] for x in tr] + [t["dur"]]
+    cenas = [simples({**e, "dur": fim[i] - ini[i]}) for i, e in enumerate(t["etapas"])]
+
+    def f(s):
+        i = max(k for k in range(len(cenas)) if s >= ini[k])
+        im, fora = cenas[i](s - ini[i])
+        if i and s < fim[i - 1]:
+            antes, fora2 = cenas[i - 1](s - ini[i - 1])
+            return luz(antes, im, s, ini[i], fim[i - 1]), max(fora, fora2)
+        return im, fora
     return f
 
 
@@ -98,17 +137,13 @@ def transforma(t):
             return a, fora
         if s >= fim:
             return b, fora
-        frente = A + 200 - (A + 400) * (s - ini) / (fim - ini) + 18 * np.sin(X / 140)
-        m = suave((Y - frente) / 90 + 0.5)[..., None]
-        brilho = (np.exp(-((Y - frente) / 60) ** 2) + 0.35 * np.exp(-((Y - frente) / 190) ** 2))[..., None]
-        base = a * (1 - m) + b * m
-        return base + brilho * (np.array([70, 150, 215]) * 0.4 + base * 0.3), fora
+        return luz(a, b, s, ini, fim), fora
     return f
 
 
 def filma(t):
-    f = transforma(t) if "antes" in t else simples(t)
-    saida = os.path.join(GERAL, "camera", t["nome"] + ".mp4")
+    f = etapas(t) if "etapas" in t else transforma(t) if "antes" in t else simples(t)
+    saida = os.path.join(PASTA, t["nome"] + ".mp4")
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{L}x{A}", "-r", str(FPS),
                           "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-crf", "15", "-preset", "fast",
                           "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
@@ -125,11 +160,14 @@ def filma(t):
 
 
 if __name__ == "__main__":
-    tomadas = [t for t in json.load(open(sys.argv[1]))["tomadas"] if len(sys.argv) < 3 or t["nome"] in sys.argv[2:]]
-    os.makedirs(os.path.join(GERAL, "camera"), exist_ok=True)
+    nomes = [a for a in sys.argv[2:] if a != "--vertical"]
+    tomadas = [t for t in json.load(open(sys.argv[1]))["tomadas"] if not nomes or t["nome"] in nomes]
+    os.makedirs(PASTA, exist_ok=True)
     if len(tomadas) == 1:
         filma(tomadas[0])
     else:
-        ps = [subprocess.Popen([sys.executable, __file__, sys.argv[1], t["nome"]]) for t in tomadas]
-        if any([p.wait() for p in ps]):
-            raise SystemExit(1)
+        # Uma tomada por processador, para não travar o computador
+        extra = ["--vertical"] if VERTICAL else []
+        with ThreadPoolExecutor(os.cpu_count()) as ex:
+            if any(ex.map(lambda t: subprocess.call([sys.executable, __file__, sys.argv[1], *extra, t["nome"]]), tomadas)):
+                raise SystemExit(1)

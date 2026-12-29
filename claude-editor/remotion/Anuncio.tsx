@@ -1,7 +1,7 @@
 import type {CSSProperties} from 'react';
 import {
   AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence,
-  interpolate, random, spring, staticFile, useCurrentFrame,
+  interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import logo from '../../content-machine/assets/logo_stacked_transparent.png';
 import {cor} from './estilo';
@@ -21,6 +21,8 @@ export type CenaAnuncio = {
   transicao?: 'zoom' | 'vertical';
   /** Padrão: 1.04 em foto, 1.14 em vídeo */
   brilho?: number;
+  /** Ajuste de cor em CSS, somado ao padrão. Ex.: "sepia(.12) contrast(1.1)" */
+  cor?: string;
   /** Efeito sonoro dentro da cena: [início, duração], usado por scripts/trilha.py */
   som?: [number, number];
 };
@@ -35,7 +37,10 @@ type Titulo = {
 
 export type AnuncioProps = {
   telefone: string;
-  entrada?: {midia: string; dur: number};
+  /** som: usa o áudio do próprio vídeo. cheia: vídeo vertical que preenche o quadro */
+  entrada?: {midia: string; dur: number; som?: boolean; cheia?: boolean};
+  /** 1080x1920 em vez de 1080x1350; usa as tomadas de GERAL/camera-vertical */
+  vertical?: boolean;
   narracao: string;
   legendas: string;
   palavras?: Palavra[];
@@ -86,7 +91,7 @@ const Cena = ({cena, sai}: {cena: CenaAnuncio; sai?: CenaAnuncio['transicao']}) 
       )}
       <AbsoluteFill style={{
         transformOrigin: `${x}% ${y}%`, transform: `translateY(${desloca}px) scale(${zoom})`,
-        filter: `${forca > 0 ? `url(#${id}) ` : ''}contrast(1.06) saturate(1.12) brightness(${cena.brilho ?? (foto ? 1.04 : 1.14)})`,
+        filter: `${forca > 0 ? `url(#${id}) ` : ''}contrast(1.06) saturate(1.12) brightness(${cena.brilho ?? (foto ? 1.04 : 1.14)}) ${cena.cor ?? ''}`,
       }}>
         {foto ? <Img src={staticFile(cena.midia)} style={midia} /> : (
           <OffthreadVideo src={staticFile(cena.midia)} trimBefore={quadros(cena.inicio ?? 0)}
@@ -97,19 +102,21 @@ const Cena = ({cena, sai}: {cena: CenaAnuncio; sai?: CenaAnuncio['transicao']}) 
   );
 };
 
-const Abertura = ({midia, dur}: {midia: string; dur: number}) => {
+const Abertura = ({midia, dur, som, cheia}: NonNullable<AnuncioProps['entrada']>) => {
   const f = useCurrentFrame();
+  const alto = useVideoConfig().height;
   const fim = quadros(dur);
   const saida = interpolate(f, [fim - 7, fim], [0, 1], {...preso, easing: Easing.in(Easing.cubic)});
   // O vídeo é 16:9: aparece 40% maior que a largura exata, sem cortar o logo, e some no preto em cima e embaixo
   const altura = LADO * 1.4 * (9 / 16);
   return (
     <AbsoluteFill style={{background: '#050403', overflow: 'hidden', transform: `scale(${1 + saida * 0.6})`, filter: saida ? `blur(${saida * 20}px)` : undefined}}>
-      <div style={{
-        position: 'absolute', width: LADO * 1.4, height: altura, left: -LADO * 0.2, top: (ALTO - altura) / 2,
+      <div style={cheia ? {position: 'absolute', width: LADO, height: 1920, top: (alto - 1920) / 2} : {
+        position: 'absolute', width: LADO * 1.4, height: altura, left: -LADO * 0.2, top: (alto - altura) / 2,
         maskImage: 'linear-gradient(transparent, #000 14%, #000 86%, transparent)',
       }}>
-        <OffthreadVideo src={staticFile(midia)} muted style={{width: '100%', height: '100%'}} />
+        <OffthreadVideo src={staticFile(midia)} muted={!som} style={{width: '100%', height: '100%'}}
+          volume={(q) => interpolate(q, [fim - 10, fim], [1, 0], preso)} />
       </div>
     </AbsoluteFill>
   );
@@ -285,6 +292,8 @@ export const Anuncio = (p: AnuncioProps) => {
   const ent = quadros(p.entrada?.dur ?? 0);
   const fim = quadros(p.cenas.at(-1)!.ate);
   const logoGrande = quadros(p.logoFinal);
+  // Textos ficam na faixa 4:5 central: no vertical, fora dos botões do Reels
+  const faixa: CSSProperties = {top: ((p.vertical ? 1920 : ALTO) - ALTO) / 2, height: ALTO};
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {p.entrada && (
@@ -293,19 +302,19 @@ export const Anuncio = (p: AnuncioProps) => {
       <Sequence from={ent} durationInFrames={fim}>
         {p.cenas.map((c, i) => (
           <Sequence key={i} from={quadros(c.de)} durationInFrames={quadros(c.ate) - quadros(c.de)}>
-            <Cena cena={c} sai={p.cenas[i + 1]?.transicao} />
+            <Cena cena={p.vertical ? {...c, midia: c.midia.replace(/^camera\//, 'camera-vertical/')} : c} sai={p.cenas[i + 1]?.transicao} />
           </Sequence>
         ))}
         <AbsoluteFill style={{background: 'linear-gradient(rgba(0,0,0,.5), transparent 26%)'}} />
         {p.titulos.map((t, i) => (
-          <Sequence key={i} from={quadros(t.de)} durationInFrames={quadros(t.ate) - quadros(t.de)}><TituloView t={t} /></Sequence>
+          <Sequence key={i} from={quadros(t.de)} durationInFrames={quadros(t.ate) - quadros(t.de)}><AbsoluteFill style={faixa}><TituloView t={t} /></AbsoluteFill></Sequence>
         ))}
-        <Sequence durationInFrames={logoGrande}><Assinatura telefone={p.telefone} grande={false} /></Sequence>
+        <Sequence durationInFrames={logoGrande}><AbsoluteFill style={faixa}><Assinatura telefone={p.telefone} grande={false} /></AbsoluteFill></Sequence>
         <Sequence from={logoGrande} durationInFrames={fim - logoGrande}>
           <AbsoluteFill style={{background: 'rgba(0,0,0,.35)', opacity: 1}} />
-          <Assinatura telefone={p.telefone} grande fim={fim - logoGrande} />
+          <AbsoluteFill style={faixa}><Assinatura telefone={p.telefone} grande fim={fim - logoGrande} /></AbsoluteFill>
         </Sequence>
-        <Legendas palavras={p.palavras ?? []} />
+        <AbsoluteFill style={faixa}><Legendas palavras={p.palavras ?? []} /></AbsoluteFill>
         <Audio src={staticFile(p.narracao)} />
       </Sequence>
       {p.musica && <Audio src={staticFile(p.musica)} volume={(f) => {

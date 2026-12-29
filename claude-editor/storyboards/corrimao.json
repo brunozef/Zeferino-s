@@ -1,0 +1,160 @@
+{
+ "formato": "Anuncio",
+ "telefone": "(239) 324-1224",
+ "entrada": {
+  "midia": "entrada-z.mp4",
+  "dur": 8.4,
+  "som": true,
+  "cheia": true
+ },
+ "narracao": "corrimao-voz.mp3",
+ "legendas": "corrimao-voz.json",
+ "trilha": {
+  "arquivo": "musica-disco.mp3",
+  "inicio": 12.17
+ },
+ "musica": "trilha-corrimao.wav",
+ "volumeMusica": 0.17,
+ "logoFinal": 33.6,
+ "cenas": [
+  {
+   "midia": "camera/c-velho1.mp4",
+   "de": 0,
+   "ate": 2.4,
+   "brilho": 1.02,
+   "transicao": "zoom"
+  },
+  {
+   "midia": "camera/c-velho2.mp4",
+   "de": 2.4,
+   "ate": 4.45,
+   "brilho": 1.02
+  },
+  {
+   "midia": "camera/c-varanda.mp4",
+   "de": 4.45,
+   "ate": 7.1,
+   "brilho": 1.02,
+   "transicao": "zoom"
+  },
+  {
+   "midia": "camera/c-detalhe.mp4",
+   "de": 7.1,
+   "ate": 8.85,
+   "brilho": 1.02
+  },
+  {
+   "midia": "camera/c-cima.mp4",
+   "de": 8.85,
+   "ate": 10.95,
+   "brilho": 1.02
+  },
+  {
+   "midia": "camera/c-etapas.mp4",
+   "de": 10.95,
+   "ate": 18.1,
+   "brilho": 1.02,
+   "transicao": "zoom",
+   "som": [
+    3.35,
+    1.0
+   ]
+  },
+  {
+   "midia": "camera/c-casa.mp4",
+   "de": 18.1,
+   "ate": 20.95,
+   "brilho": 1.02,
+   "transicao": "vertical"
+  },
+  {
+   "midia": "camera/c-degraus.mp4",
+   "de": 20.95,
+   "ate": 22.2,
+   "brilho": 1.02
+  },
+  {
+   "midia": "camera/c-reforma.mp4",
+   "de": 22.2,
+   "ate": 24.1,
+   "brilho": 1.02
+  },
+  {
+   "midia": "camera/c-vista.mp4",
+   "de": 24.1,
+   "ate": 25.0,
+   "brilho": 1.02,
+   "transicao": "vertical"
+  },
+  {
+   "midia": "camera/c-varanda2.mp4",
+   "de": 25.0,
+   "ate": 25.55,
+   "brilho": 1.02
+  },
+  {
+   "midia": "camera/c-corrimao.mp4",
+   "de": 25.55,
+   "ate": 26.28,
+   "brilho": 1.02
+  },
+  {
+   "midia": "camera/c-porch.mp4",
+   "de": 26.28,
+   "ate": 28.3,
+   "brilho": 1.02,
+   "transicao": "zoom"
+  },
+  {
+   "midia": "camera/c-canto.mp4",
+   "de": 28.3,
+   "ate": 31.0,
+   "brilho": 1.02
+  },
+  {
+   "midia": "camera/c-final.mp4",
+   "de": 31.0,
+   "ate": 40.1,
+   "brilho": 1.02,
+   "transicao": "vertical"
+  }
+ ],
+ "titulos": [
+  {
+   "tipo": "cartoon",
+   "linhas": [
+    "NEW RAILING",
+    "OR A REPAIR?"
+   ],
+   "de": 0,
+   "ate": 4.1
+  },
+  {
+   "tipo": "limpo",
+   "linhas": [
+    "BEAUTIFUL",
+    "ENTRY"
+   ],
+   "de": 6.15,
+   "ate": 8.7
+  },
+  {
+   "tipo": "promo",
+   "linhas": [
+    "BUILT",
+    "RIGHT!"
+   ],
+   "de": 26.35,
+   "ate": 28.2
+  },
+  {
+   "tipo": "oferta",
+   "linhas": [
+    "FREE ESTIMATE"
+   ],
+   "faixa": "YOUR RAILING PROJECT",
+   "de": 28.5,
+   "ate": 30.9
+  }
+ ]
+}

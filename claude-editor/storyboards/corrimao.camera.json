@@ -1,0 +1,581 @@
+{
+ "tomadas": [
+  {
+   "nome": "c-velho1",
+   "dur": 2.5,
+   "foto": "../../images/sanibel-deck-railing-01-before-stairs.jpg",
+   "fuga": [
+    900,
+    500
+   ],
+   "de": {
+    "centro": [
+     1000,
+     600
+    ],
+    "zoom": 1.02,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     960,
+     560
+    ],
+    "zoom": 1.14,
+    "k": 0.14,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-velho2",
+   "dur": 2.15,
+   "foto": "../../images/sanibel-deck-railing-02-before-railing.jpg",
+   "fuga": [
+    700,
+    500
+   ],
+   "de": {
+    "centro": [
+     840,
+     600
+    ],
+    "zoom": 1.12,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     1000,
+     600
+    ],
+    "zoom": 1.06,
+    "k": 0.1,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-varanda",
+   "dur": 2.75,
+   "foto": "../../images/sanibel-exterior-handrail/C3C7060E-694A-445E-A18D-D41A167435DA_1_105_c.jpeg",
+   "fuga": [
+    90,
+    420
+   ],
+   "de": {
+    "centro": [
+     400,
+     540
+    ],
+    "zoom": 1.0,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     330,
+     520
+    ],
+    "zoom": 1.12,
+    "k": 0.2,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-detalhe",
+   "dur": 1.85,
+   "foto": "../../images/sanibel-exterior-handrail/BCFB0049-DC83-4F3E-B7DB-36A4330BFBC5_1_105_c.jpeg",
+   "fuga": [
+    380,
+    420
+   ],
+   "de": {
+    "centro": [
+     330,
+     520
+    ],
+    "zoom": 1.25,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     380,
+     440
+    ],
+    "zoom": 1.4,
+    "k": 0.12,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-cima",
+   "dur": 2.2,
+   "foto": "../../images/sanibel-exterior-handrail/26DB59AF-25AC-4096-A038-03B0751374B5_1_105_c.jpeg",
+   "fuga": [
+    330,
+    420
+   ],
+   "de": {
+    "centro": [
+     400,
+     640
+    ],
+    "zoom": 1.12,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     350,
+     560
+    ],
+    "zoom": 1.2,
+    "k": 0.16,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-etapas",
+   "dur": 7.25,
+   "luz": [
+    [
+     3.4,
+     4.25
+    ],
+    [
+     5.15,
+     5.9
+    ]
+   ],
+   "etapas": [
+    {
+     "nome": "",
+     "dur": 0,
+     "foto": "../../images/sanibel-exterior-handrail/D94BD2A5-2852-4F19-945F-BBD602754D6F_1_105_c.jpeg",
+     "fuga": [
+      380,
+      560
+     ],
+     "de": {
+      "centro": [
+       360,
+       640
+      ],
+      "zoom": 1.12,
+      "k": 0,
+      "lado": [
+       0,
+       0
+      ]
+     },
+     "para": {
+      "centro": [
+       375,
+       610
+      ],
+      "zoom": 1.35,
+      "k": 0.1,
+      "lado": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "nome": "",
+     "dur": 0,
+     "foto": "../../images/sanibel-exterior-handrail/4EA3DBFF-8CCE-4055-ACD4-BB834CF81EDC_1_105_c.jpeg",
+     "fuga": [
+      400,
+      500
+     ],
+     "de": {
+      "centro": [
+       384,
+       520
+      ],
+      "zoom": 1.0,
+      "k": 0,
+      "lado": [
+       0,
+       0
+      ]
+     },
+     "para": {
+      "centro": [
+       384,
+       520
+      ],
+      "zoom": 1.05,
+      "k": 0.06,
+      "lado": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "nome": "",
+     "dur": 0,
+     "foto": "../../images/sanibel-exterior-handrail/6342C326-B229-47BE-9545-8562816ABA6C_1_105_c.jpeg",
+     "fuga": [
+      400,
+      450
+     ],
+     "de": {
+      "centro": [
+       400,
+       540
+      ],
+      "zoom": 1.02,
+      "k": 0,
+      "lado": [
+       0,
+       0
+      ]
+     },
+     "para": {
+      "centro": [
+       400,
+       520
+      ],
+      "zoom": 1.1,
+      "k": 0.08,
+      "lado": [
+       0,
+       0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "nome": "c-casa",
+   "dur": 2.95,
+   "foto": "../../images/sanibel-deck-railing-05-after-exterior.jpg",
+   "fuga": [
+    850,
+    700
+   ],
+   "de": {
+    "centro": [
+     850,
+     600
+    ],
+    "zoom": 1.0,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     830,
+     640
+    ],
+    "zoom": 1.14,
+    "k": 0.14,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-degraus",
+   "dur": 1.35,
+   "foto": "../../images/sanibel-exterior-handrail/732B7692-87C6-42E9-A679-8B90C5EA64F4_1_105_c.jpeg",
+   "fuga": [
+    400,
+    300
+   ],
+   "de": {
+    "centro": [
+     400,
+     560
+    ],
+    "zoom": 1.0,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     400,
+     520
+    ],
+    "zoom": 1.1,
+    "k": 0.14,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-reforma",
+   "dur": 2.0,
+   "foto": "../../images/sanibel-deck-railing-03-after-railing.jpg",
+   "fuga": [
+    950,
+    350
+   ],
+   "de": {
+    "centro": [
+     850,
+     600
+    ],
+    "zoom": 1.04,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     900,
+     560
+    ],
+    "zoom": 1.12,
+    "k": 0.12,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-vista",
+   "dur": 0.95,
+   "foto": "../../images/sanibel-deck-railing-04-after-view.jpg",
+   "fuga": [
+    900,
+    500
+   ],
+   "de": {
+    "centro": [
+     760,
+     620
+    ],
+    "zoom": 1.05,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     800,
+     640
+    ],
+    "zoom": 1.12,
+    "k": 0.1,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-varanda2",
+   "dur": 0.65,
+   "foto": "../../images/sanibel-exterior-handrail/9F43FB68-CFC7-4308-9ECE-886829AC72D7_1_105_c.jpeg",
+   "fuga": [
+    560,
+    430
+   ],
+   "de": {
+    "centro": [
+     400,
+     540
+    ],
+    "zoom": 1.02,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     420,
+     520
+    ],
+    "zoom": 1.08,
+    "k": 0.1,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-corrimao",
+   "dur": 0.8,
+   "foto": "../../images/sanibel-exterior-handrail/4EA3DBFF-8CCE-4055-ACD4-BB834CF81EDC_1_105_c.jpeg",
+   "fuga": [
+    400,
+    400
+   ],
+   "de": {
+    "centro": [
+     384,
+     480
+    ],
+    "zoom": 1.1,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     384,
+     470
+    ],
+    "zoom": 1.18,
+    "k": 0.1,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-porch",
+   "dur": 2.15,
+   "foto": "../../images/sanibel-exterior-handrail/4A6715AE-7844-4985-BA0A-C1273ADAF72C_1_105_c.jpeg",
+   "fuga": [
+    370,
+    420
+   ],
+   "de": {
+    "centro": [
+     384,
+     520
+    ],
+    "zoom": 1.0,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     380,
+     500
+    ],
+    "zoom": 1.12,
+    "k": 0.22,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-canto",
+   "dur": 2.85,
+   "foto": "../../images/sanibel-exterior-handrail/9B67283C-C193-4368-9B80-06FD240A8675_1_105_c.jpeg",
+   "fuga": [
+    330,
+    330
+   ],
+   "de": {
+    "centro": [
+     384,
+     540
+    ],
+    "zoom": 1.0,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     400,
+     520
+    ],
+    "zoom": 1.1,
+    "k": 0.14,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "nome": "c-final",
+   "dur": 9.2,
+   "foto": "../../images/sanibel-exterior-handrail/6342C326-B229-47BE-9545-8562816ABA6C_1_105_c.jpeg",
+   "fuga": [
+    400,
+    450
+   ],
+   "de": {
+    "centro": [
+     400,
+     530
+    ],
+    "zoom": 1.0,
+    "k": 0,
+    "lado": [
+     0,
+     0
+    ]
+   },
+   "para": {
+    "centro": [
+     400,
+     500
+    ],
+    "zoom": 1.12,
+    "k": 0.16,
+    "lado": [
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

@@ -19,13 +19,15 @@ from make_reel import music  # noqa: E402
 SR = 48000
 sb = json.load(open(sys.argv[1]))
 ent = sb["entrada"]["dur"] if sb.get("entrada") else 0
+# Abertura com som próprio: a música só começa quando ela termina
+espera = max(0, ent - 0.15) if ent and sb["entrada"].get("som") else 0
 total = ent + sb["cenas"][-1]["ate"] + 1
 faixa = sb.get("trilha")
 if faixa:
     subprocess.run(
-        ["ffmpeg", "-v", "error", "-y", "-ss", str(faixa.get("inicio", 0)), "-t", str(total),
+        ["ffmpeg", "-v", "error", "-y", "-ss", str(faixa.get("inicio", 0)), "-t", str(total - espera),
          "-i", os.path.join(AQUI, "..", "GERAL", faixa["arquivo"]),
-         "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.3,afade=t=out:st={total - 3}:d=2",
+         "-af", f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d={0.05 if espera else 0.3},afade=t=out:st={total - espera - 3}:d=2,adelay={round(espera * 1000)}:all=1",
          "-ar", str(SR), "-ac", "2", sys.argv[2]], check=True)
 else:
     music(sys.argv[2], total, sb.get("semente", 6))
@@ -64,7 +66,7 @@ for c in sb["cenas"]:
         somar(ent + c["de"] + c["som"][0], whoosh(c["som"][1]), 0.6)
 for t in sb.get("titulos", []):
     somar(ent + t["de"] - 0.1, whoosh(0.35), 0.25)
-if ent:
+if ent and not espera:
     somar(sb["entrada"].get("impacto", ent - 2.5), impacto(), 0.8)
 a = np.clip(a * 0.8 + fx[:, None], -1, 1)
 with wave.open(sys.argv[2], "wb") as w:

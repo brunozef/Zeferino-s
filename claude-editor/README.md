@@ -56,3 +56,11 @@ Ficam em `.claude/skills/` na raiz do repositório. Atualize com `npx skills upd
 | `openfilm` | Montar o filme ao vivo, com edição à mão | `scripts/editores.sh openfilm film render` na pasta do filme |
 
 Os editores abrem em `localhost`: para ver a tela e mexer à mão, rode no seu computador. Na nuvem, o Claude usa os dois sem a tela.
+
+### Anúncios com a abertura vertical do Z dourado
+
+- `storyboards/portas.json`: portas e baseboard. `storyboards/corrimao.json`: corrimão externo, montado e ainda não renderizado.
+- Abertura: `"som": true` usa o áudio do próprio vídeo (a música entra depois) e `"cheia": true` é para vídeo 9:16.
+- `scripts/render.sh storyboards/NOME.json --vertical` sai em 1080x1920. Antes, rode `scripts/camera.py storyboards/NOME.camera.json --vertical`.
+- Refaça câmera e trilha antes de renderizar: elas não ficam no git. A música `musica-disco.mp3` também não.
+- O som original de `GERAL/portas/obra.mp4` foi retirado: era conversa interna da obra.

@@ -1,0 +1,222 @@
+{
+ "formato": "Anuncio",
+ "telefone": "(239) 324-1224",
+ "entrada": {
+  "midia": "entrada-z.mp4",
+  "dur": 8.8,
+  "som": true,
+  "cheia": true
+ },
+ "narracao": "portas-voz.mp3",
+ "legendas": "portas-voz.json",
+ "trilha": {
+  "arquivo": "musica-disco.mp3",
+  "inicio": 12.17
+ },
+ "musica": "trilha-portas.wav",
+ "volumeMusica": 0.17,
+ "logoFinal": 33.2,
+ "cenas": [
+  {
+   "midia": "portas/obra.mp4",
+   "inicio": 35.75,
+   "velocidade": 0.42,
+   "de": 0,
+   "ate": 3.0,
+   "zoom": [
+    1.02,
+    1.1
+   ],
+   "transicao": "zoom",
+   "brilho": 0.97,
+   "cor": "sepia(.08)"
+  },
+  {
+   "midia": "portas/obra.mp4",
+   "inicio": 28.35,
+   "velocidade": 0.45,
+   "de": 3.0,
+   "ate": 5.1,
+   "zoom": [
+    1.02,
+    1.1
+   ],
+   "brilho": 0.97,
+   "cor": "sepia(.08)"
+  },
+  {
+   "midia": "camera/p-corredor.mp4",
+   "de": 5.1,
+   "ate": 7.15,
+   "brilho": 1.0,
+   "transicao": "zoom",
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-hall.mp4",
+   "de": 7.15,
+   "ate": 8.7,
+   "brilho": 1.0,
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-alta.mp4",
+   "de": 8.7,
+   "ate": 10.65,
+   "brilho": 1.0,
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-pilha.mp4",
+   "de": 10.65,
+   "ate": 12.3,
+   "brilho": 1.0,
+   "transicao": "vertical",
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "portas/obra.mp4",
+   "inicio": 36.0,
+   "velocidade": 0.7,
+   "de": 12.3,
+   "ate": 13.55,
+   "zoom": [
+    1.02,
+    1.1
+   ],
+   "brilho": 0.97,
+   "cor": "sepia(.08)"
+  },
+  {
+   "midia": "camera/p-chuveiro.mp4",
+   "de": 13.55,
+   "ate": 14.7,
+   "brilho": 1.0,
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-batente.mp4",
+   "de": 14.7,
+   "ate": 15.85,
+   "brilho": 1.0,
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-rodape.mp4",
+   "de": 15.85,
+   "ate": 18.15,
+   "brilho": 1.0,
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-dupla.mp4",
+   "de": 18.15,
+   "ate": 20.85,
+   "brilho": 1.0,
+   "transicao": "vertical",
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-portas2.mp4",
+   "de": 20.85,
+   "ate": 21.85,
+   "brilho": 1.0,
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-batente2.mp4",
+   "de": 21.85,
+   "ate": 22.4,
+   "brilho": 1.0,
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-rodape2.mp4",
+   "de": 22.4,
+   "ate": 23.05,
+   "brilho": 1.0,
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-hall2.mp4",
+   "de": 23.05,
+   "ate": 25.1,
+   "brilho": 1.0,
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-bifold.mp4",
+   "de": 25.1,
+   "ate": 26.05,
+   "brilho": 1.0,
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "camera/p-dupla2.mp4",
+   "de": 26.05,
+   "ate": 28.35,
+   "brilho": 1.0,
+   "transicao": "zoom",
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  },
+  {
+   "midia": "portas/obra.mp4",
+   "inicio": 0.0,
+   "velocidade": 1.0,
+   "de": 28.35,
+   "ate": 30.55,
+   "zoom": [
+    1.02,
+    1.1
+   ],
+   "brilho": 0.97,
+   "cor": "sepia(.08)"
+  },
+  {
+   "midia": "camera/p-final.mp4",
+   "de": 30.55,
+   "ate": 38.4,
+   "brilho": 1.0,
+   "transicao": "vertical",
+   "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
+  }
+ ],
+ "titulos": [
+  {
+   "tipo": "cartoon",
+   "linhas": [
+    "NEW DOORS OR",
+    "A MAKEOVER?"
+   ],
+   "de": 0,
+   "ate": 4.8
+  },
+  {
+   "tipo": "limpo",
+   "linhas": [
+    "CLEAN",
+    "LINES"
+   ],
+   "de": 8.75,
+   "ate": 10.5
+  },
+  {
+   "tipo": "promo",
+   "linhas": [
+    "DONE",
+    "RIGHT!"
+   ],
+   "de": 26.4,
+   "ate": 28.2
+  },
+  {
+   "tipo": "oferta",
+   "linhas": [
+    "FREE ESTIMATE"
+   ],
+   "faixa": "DOORS & BASEBOARDS",
+   "de": 28.5,
+   "ate": 30.45
+  }
+ ]
+}

@@ -51,6 +51,7 @@ export const Root = () => (
       if (!props.cenas.length) return {};
       return {
         durationInFrames: duracaoAnuncio(props),
+        height: props.vertical ? 1920 : 1350,
         props: {...props, palavras: await lerPalavras(props.legendas)},
       };
     }}
