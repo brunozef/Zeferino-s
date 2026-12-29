@@ -56,6 +56,8 @@ export type AnuncioProps = {
   titulos: Titulo[];
   /** Etiqueta sobre a imagem. nota: linha miúda, ex.: aviso de que a imagem é digital */
   rotulos?: {texto: string; nota?: string; destaque?: boolean; de: number; ate: number}[];
+  /** Carinha que pula na tela. x, y: centro na faixa 4:5; tam em pixels; gira em graus */
+  figurinhas?: {arquivo: string; x: number; y: number; tam: number; gira?: number; de: number; ate: number}[];
   /** Trechos em que o logo pequeno do topo some, ex.: quando o logo já está na cena */
   semLogo?: [number, number][];
 };
@@ -346,6 +348,20 @@ const Rotulo = ({texto, nota, destaque}: {texto: string; nota?: string; destaque
   );
 };
 
+const Figurinha = ({arquivo, x, y, tam, gira = 0}: NonNullable<AnuncioProps['figurinhas']>[number]) => {
+  const f = useCurrentFrame();
+  const p = spring({frame: f, fps: FPS, config: {damping: 8, stiffness: 190, mass: 0.7}});
+  // Treme de medo logo depois de aparecer e acalma
+  const medo = interpolate(f, [5, 10, 30], [0, 1, 0.25], preso);
+  return (
+    <Img src={staticFile(arquivo)} style={{
+      position: 'absolute', left: x - tam / 2, top: y - tam / 2, width: tam, height: tam,
+      transform: `translateX(${Math.sin(f * 2.1) * 7 * medo}px) rotate(${gira + (1 - p) * -40}deg) scale(${p})`,
+      filter: 'drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #fff) drop-shadow(0 12px 18px rgba(0,0,0,.55))',
+    }} />
+  );
+};
+
 export const duracaoAnuncio = (p: AnuncioProps) => quadros(p.entrada?.dur ?? 0) + quadros(p.cenas.at(-1)?.ate ?? 1);
 
 export const Anuncio = (p: AnuncioProps) => {
@@ -381,6 +397,9 @@ export const Anuncio = (p: AnuncioProps) => {
         )}
         {(p.rotulos ?? []).map((r, i) => (
           <Sequence key={i} from={quadros(r.de)} durationInFrames={quadros(r.ate) - quadros(r.de)}><AbsoluteFill style={faixa}><Rotulo {...r} /></AbsoluteFill></Sequence>
+        ))}
+        {(p.figurinhas ?? []).map((g, i) => (
+          <Sequence key={i} from={quadros(g.de)} durationInFrames={quadros(g.ate) - quadros(g.de)}><AbsoluteFill style={faixa}><Figurinha {...g} /></AbsoluteFill></Sequence>
         ))}
         <AbsoluteFill style={faixa}><Legendas palavras={p.palavras ?? []} /></AbsoluteFill>
         <Audio src={staticFile(p.narracao)} />

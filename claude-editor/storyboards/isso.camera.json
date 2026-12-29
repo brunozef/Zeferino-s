@@ -1,0 +1,154 @@
+{
+ "tomadas": [
+  {
+   "nome": "g-sala",
+   "dur": 3.29,
+   "foto": "final/depois/sala.jpg",
+   "fuga": [
+    650,
+    1200
+   ],
+   "de": {
+    "centro": [
+     680,
+     1250
+    ],
+    "zoom": 1.12,
+    "k": 0
+   },
+   "para": {
+    "centro": [
+     680,
+     1230
+    ],
+    "zoom": 1.0,
+    "k": 0
+   }
+  },
+  {
+   "nome": "g-armario",
+   "dur": 2.74,
+   "foto": "final/depois/armario.jpg",
+   "fuga": [
+    850,
+    1240
+   ],
+   "de": {
+    "centro": [
+     850,
+     1240
+    ],
+    "zoom": 1.15,
+    "k": 0
+   },
+   "para": {
+    "centro": [
+     850,
+     1240
+    ],
+    "zoom": 1.02,
+    "k": 0
+   }
+  },
+  {
+   "nome": "g-rodape",
+   "dur": 1.23,
+   "foto": "final/depois/armario.jpg",
+   "fuga": [
+    300,
+    1750
+   ],
+   "de": {
+    "centro": [
+     440,
+     1700
+    ],
+    "zoom": 1.75,
+    "k": 0
+   },
+   "para": {
+    "centro": [
+     520,
+     1700
+    ],
+    "zoom": 1.75,
+    "k": 0.02
+   }
+  },
+  {
+   "nome": "g-batente",
+   "dur": 1.25,
+   "foto": "final/depois/corredor.jpg",
+   "fuga": [
+    760,
+    900
+   ],
+   "de": {
+    "centro": [
+     760,
+     860
+    ],
+    "zoom": 1.7,
+    "k": 0
+   },
+   "para": {
+    "centro": [
+     760,
+     900
+    ],
+    "zoom": 1.85,
+    "k": 0.03
+   }
+  },
+  {
+   "nome": "g-portas",
+   "dur": 1.69,
+   "foto": "final/depois/armario.jpg",
+   "fuga": [
+    1050,
+    1280
+   ],
+   "de": {
+    "centro": [
+     1020,
+     1240
+    ],
+    "zoom": 1.45,
+    "k": 0
+   },
+   "para": {
+    "centro": [
+     1030,
+     1250
+    ],
+    "zoom": 1.62,
+    "k": 0.03
+   }
+  },
+  {
+   "nome": "g-corredor",
+   "dur": 2.35,
+   "foto": "final/depois/corredor.jpg",
+   "fuga": [
+    730,
+    1300
+   ],
+   "de": {
+    "centro": [
+     730,
+     1300
+    ],
+    "zoom": 1.0,
+    "k": 0
+   },
+   "para": {
+    "centro": [
+     730,
+     1300
+    ],
+    "zoom": 1.14,
+    "k": 0.02
+   }
+  }
+ ]
+}

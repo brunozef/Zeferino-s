@@ -1,15 +1,18 @@
-"""python3 scripts/som_isso.py   Monta voz, legendas e trilha do anúncio "isso":
+"""python3 scripts/som_isso.py   Monta o anúncio "isso" a partir da gravação da voz:
 pergunta no escuro -> PAM! com a foto (4 vezes) -> silêncio -> música animada.
-Usa GERAL/isso-a.mp3 e GERAL/isso-b.mp3 (narração) e GERAL/musica-disco.mp3."""
+Entrada: GERAL/isso-trailer.mp3 e .json ([palavra, início, fim]) e GERAL/musica-disco.mp3,
+GERAL/susto.mp3 e GERAL/carinhas/ (Noto Emoji, licença aberta).
+Gera voz, legendas, trilha, storyboards/isso.json e storyboards/isso.camera.json (tomadas do tamanho das falas)."""
 import json, os, subprocess, sys, wave
 import numpy as np
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SR = 48000
-PAM, VIRADA, DISCO, FIM = [5.05, 7.3, 9.4, 11.75], 13.6, 16.65, 31.3
+VOZ = "GERAL/isso-trailer"
+SUSPENSE, VENDA = 1.2, 1.42  # velocidade da voz em cada parte
 
 
-def le(f, canais, *antes):
-    x = subprocess.run(["ffmpeg", "-v", "error", *antes, "-i", f, "-ac", str(canais), "-ar", str(SR), "-f", "f32le", "-"],
+def le(f, canais, *antes, filtro="anull"):
+    x = subprocess.run(["ffmpeg", "-v", "error", *antes, "-i", f, "-af", filtro, "-ac", str(canais), "-ar", str(SR), "-f", "f32le", "-"],
                        capture_output=True, check=True).stdout
     return np.frombuffer(x, "<f4").reshape(-1, canais)
 
@@ -20,32 +23,103 @@ def grava(f, x):
         w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 
 
-# (gravação, início, fim, onde entra no vídeo)
-P = [("a", 0, 3.45, .3), ("a", 4.05, 5.2, 3.95), ("a", 6.3, 7.2, 6.45), ("a", 8.28, 9.12, 8.65),
-     ("a", 10.18, 11.2, 10.75), ("a", 12.58, 15.32, 13.9), ("b", 0, 13.56, 16.9)]
-A = {k: le(f"GERAL/isso-{k}.mp3", 1) for k in "ab"}
-voz = np.zeros((int(FIM * SR), 1), "f4")
-for k, a, b, em in P:
-    x = A[k][int(a * SR):int(b * SR)].copy(); n = int(.02 * SR)
-    x[:n] *= np.linspace(0, 1, n)[:, None]; x[-n:] *= np.linspace(1, 0, n)[:, None]
-    i = int(em * SR); voz[i:i + len(x)] += x
+pal = json.load(open(VOZ + ".json"))
+som = {v: le(VOZ + ".mp3", 1, filtro=f"rubberband=tempo={v}:pitchq=quality") for v in (SUSPENSE, VENDA)}
+voz, legendas, i = np.zeros((60 * SR, 1), "f4"), [], 0
+
+
+def fala(n, em, vel, legenda=True):
+    """Coloca as próximas n palavras no tempo "em"; devolve quando a fala termina."""
+    global i
+    ini, fim = pal[i][1], (pal[i + n][1] if i + n < len(pal) else pal[-1][2])
+    x = som[vel][int(max(0, ini - .07) / vel * SR):int((fim - .05) / vel * SR)]
+    alto = np.flatnonzero(np.abs(x[:, 0]) > .012)
+    x = x[:min(len(x), alto[-1] + int(.06 * SR))].copy()  # corta o silêncio do fim
+    m = int(.015 * SR)
+    x[:m] *= np.linspace(0, 1, m)[:, None]; x[-m:] *= np.linspace(1, 0, m)[:, None]
+    a = int(em * SR); voz[a:a + len(x)] += x
+    fim = em + len(x) / SR
+    if legenda:
+        for p, b, c in pal[i:i + n]:
+            legendas.append({"word": p, "start": round(em + (b - ini + .07) / vel, 3), "end": round(min(fim, em + (c - ini + .07) / vel), 3)})
+    i += n
+    return fim
+
+
+cenas, titulos, pam, tomadas, caras = [], [], [], [], []
+# Carinha assustada de cada foto: arquivo, x, y, tamanho, giro. Longe do defeito
+CARAS = [("1f632", 245, 330, 320, -10), ("1f628", 830, 330, 340, 9), ("1f627", 830, 360, 340, -8), ("1f631", 770, 960, 470, 7)]
+PRETO = "final/ruim/preto.png"
+r = lambda x: round(x, 2)
+
+
+def cena(midia, de, ate, **k):
+    cenas.append(dict(midia=midia, de=r(de), ate=r(ate), brilho=k.pop("brilho", 1.0), **k))
+
+
+def tomada(nome, de, ate, foto, fuga, c0, z0, c1, z1, k=0, **extra):
+    tomadas.append({"nome": nome, "dur": r(ate - de + .15), "foto": f"final/depois/{foto}.jpg", "fuga": fuga,
+                    "de": {"centro": c0, "zoom": z0, "k": 0}, "para": {"centro": c1, "zoom": z1, "k": k}})
+    cena(f"camera/{nome}.mp4", de, ate, **extra)
+
+
+# 1. Entrando na casa, no escuro
+t = fala(10, .3, SUSPENSE)
+legendas[-1]["end"] = r(t - .45)
+cena("final/antes/corredor.jpg", 0, t + .15, brilho=.42, cor="saturate(.35) contrast(1.15)", zoom=[1.05, 1.45], foco=[48, 48])
+t += .15
+# 2. Pergunta -> PAM!
+FOTOS = [(4, ["YOU PAID", "FOR THIS?"], [62, 56], [1.15, 1.4], 1.3), (2, ["FOR THIS?"], [52, 62], [1.15, 1.4], 1.3),
+         (1, ["THIS?!"], [47, 64], [1.3, 1.6], 1.3), (2, ["AND THIS?!"], [42, 52], [1.15, 1.5], 1.85)]
+for n, (qtd, texto, foco, zoom, dur) in enumerate(FOTOS, 1):
+    p = fala(qtd, t + .15, SUSPENSE, legenda=False) + .04
+    cena(PRETO, t, p); titulos.append(dict(tipo="limpo", linhas=texto, de=r(t + .13), ate=r(p), ritmo=.8))
+    pam.append(r(p)); cena(f"final/ruim/r{n}.jpg", p, p + dur, transicao="zoom", foco=foco, zoom=zoom)
+    arq, x, y, tam, gira = CARAS[n - 1]
+    caras.append(dict(arquivo=f"carinhas/{arq}.svg", x=x, y=y, tam=tam, gira=gira, de=r(p + .2), ate=r(p + dur)))
+    t = p + dur
+virada = r(t)
+# 3. Silêncio, equipe e logo
+f = fala(10, t + .35, SUSPENSE); legendas[-1]["end"] = r(f - .45)
+disco = f + .2
+cena(PRETO, t, disco - 2.65); cena("camera/f-equipe.mp4", disco - 2.65, disco)
+# 4. Venda
+a = disco
+b = fala(8, a + .15, VENDA); c = fala(6, b + .12, VENDA)
+tomada("g-sala", a, b + .06, "sala", [650, 1200], [680, 1250], 1.12, [680, 1230], 1.0, transicao="zoom")
+tomada("g-armario", b + .06, c + .06, "armario", [850, 1240], [850, 1240], 1.15, [850, 1240], 1.02)
+d = fala(2, c + .12, VENDA); e = fala(2, d + .12, VENDA); g = fala(3, e + .12, VENDA)
+tomada("g-rodape", c + .06, d + .06, "armario", [300, 1750], [440, 1700], 1.75, [520, 1700], 1.75, .02)
+tomada("g-batente", d + .06, e + .06, "corredor", [760, 900], [760, 860], 1.7, [760, 900], 1.85, .03)
+tomada("g-portas", e + .06, g + .08, "armario", [1050, 1280], [1020, 1240], 1.45, [1030, 1250], 1.62, .03)
+h = fala(5, g + .2, VENDA)
+tomada("g-corredor", g + .08, h + .1, "corredor", [730, 1300], [730, 1300], 1.0, [730, 1300], 1.14, .02, transicao="zoom")
+titulos.append(dict(tipo="oferta", linhas=["FREE ESTIMATE"], faixa="DOORS & BASEBOARDS", de=r(g + .08), ate=r(h + .05)))
+logo = r(h + .1)
+j = fala(2, h + .2, VENDA); l = fala(4, j + .1, VENDA); u = fala(3, l + .1, VENDA)
+FIM = r(u + 1.1)
+cena("camera/f-sala3.mp4", logo, FIM, transicao="zoom")
+
+voz = voz[:int(FIM * SR)]
 grava("GERAL/isso-voz.wav", voz * .89 / np.abs(voz).max())
+json.dump({"segments": [{"words": legendas}]}, open("GERAL/isso-voz.json", "w"))
+json.dump({"tomadas": tomadas}, open("storyboards/isso.camera.json", "w"), indent=1)
+json.dump(dict(formato="Anuncio", telefone="(239) 324-1224", narracao="isso-voz.wav", legendas="isso-voz.json", musica="trilha-isso.wav",
+               volumeMusica=1, logoFinal=logo, titulos=titulos, figurinhas=caras, rotulos=[dict(texto="FINISHED LOOK", de=r(disco), ate=logo, destaque=True)],
+               semLogo=[[0, r(disco)]], contatos=dict(de=r(j - .1), instagram="@zeferinosprecisionfinish", site="zeferinosusa.com",
+                                                     chamada="GET YOUR FREE ESTIMATE"), cenas=cenas),
+          open("storyboards/isso.json", "w"), indent=1, ensure_ascii=False)
 
-# Legendas: as perguntas aparecem grandes na tela, então ficam fora daqui
-W = {("a", .3): "Imagine 0 .488 hiring .534 .882 a .94 .964 company, 1.022 1.509 and 1.533 1.649 walking 1.718 2.067 into 2.113 2.276 your 2.334 2.45 new 2.508 2.635 home. 2.694 2.8",
-     ("a", 13.9 - 12.58): "You 12.655 12.806 deserve 12.875 13.166 a 13.189 13.224 company 13.282 13.63 that 13.677 13.793 treats 13.827 14.095 you 14.129 14.199 with 14.245 14.362 more 14.396 14.524 respect. 14.571 14.65",
-     ("b", 16.9): "At 0 .163 Zeferino's, .209 .975 we 1.022 1.149 take 1.207 1.405 pride 1.451 1.73 in 1.765 1.811 our 1.869 1.974 work, 2.032 2.345 and 2.368 2.485 we 2.543 2.635 look 2.705 2.879 after 2.937 3.251 every 3.367 3.692 detail. 3.75 4.342 Tight 4.458 4.702 corners. 4.737 5.259 Straight 5.329 5.631 lines. 5.666 6.107 A 6.13 6.211 clean 6.269 6.502 finish. 6.56 7.059 Get 7.338 7.488 your 7.523 7.628 free 7.686 7.906 estimate 7.964 8.394 today! 8.417 8.893 Call 9.067 9.311 us, 9.404 9.636 follow 9.706 10.008 us 10.066 10.147 on 10.205 10.298 Instagram, 10.344 10.948 or 10.995 11.122 visit 11.192 11.459 zeferinosusa.com. 11.505 13.1"}
-ws = []
-for (_, d), s in W.items():
-    s = s.split()
-    ws += [{"word": s[i], "start": round(float(s[i + 1]) + d, 3), "end": round(float(s[i + 2]) + d, 3)} for i in range(0, len(s), 3)]
-json.dump({"segments": [{"words": ws}]}, open("GERAL/isso-voz.json", "w"))
-
-subprocess.run([sys.executable, "scripts/terror.py", "/tmp/terror-isso.wav", str(VIRADA), *map(str, PAM)], check=True)
+subprocess.run([sys.executable, "scripts/terror.py", "/tmp/terror-isso.wav", str(virada), *map(str, pam)], check=True)
 mix = np.zeros((int((FIM + 1) * SR), 2), "f4")
-t = le("/tmp/terror-isso.wav", 2); mix[:len(t)] += .8 * t
-d = le("GERAL/musica-disco.mp3", 2, "-ss", "12.17", "-t", str(FIM - DISCO))
-d = d * .11 / np.sqrt((d ** 2).mean()) * .28
-d[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))[:, None]
-i = int(DISCO * SR); mix[i:i + len(d)] += d
+x = le("/tmp/terror-isso.wav", 2); mix[:len(x)] += .8 * x
+# Susto logo depois de cada pancada, em tons diferentes para não parecer repetido
+for em, tom, ganho in zip(pam, (1, .8, 1.12, .92), (.5, .5, .5, .65)):
+    x = le("GERAL/susto.mp3", 2, filtro=f"rubberband=pitch={tom}")
+    x = x * ganho / np.abs(x).max(); a = int((em + .22) * SR); mix[a:a + len(x)] += x
+x = le("GERAL/musica-disco.mp3", 2, "-ss", "12.17", "-t", str(FIM - disco))
+x = x * .031 / np.sqrt((x ** 2).mean())
+x[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))[:, None]
+a = int(disco * SR); mix[a:a + len(x)] += x
 grava("GERAL/trilha-isso.wav", mix)
+print("pam", pam, "virada", virada, "disco", r(disco), "logo", logo, "fim", FIM, "palavras", i, len(pal))
