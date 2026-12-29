@@ -53,7 +53,7 @@ export type AnuncioProps = {
   cenas: CenaAnuncio[];
   titulos: Titulo[];
   /** Etiqueta sobre a imagem. nota: linha miúda, ex.: aviso de que a imagem é digital */
-  rotulos?: {texto: string; nota?: string; de: number; ate: number}[];
+  rotulos?: {texto: string; nota?: string; destaque?: boolean; de: number; ate: number}[];
   /** Trechos em que o logo pequeno do topo some, ex.: quando o logo já está na cena */
   semLogo?: [number, number][];
 };
@@ -331,13 +331,13 @@ const TituloView = ({t}: {t: Titulo}) => {
   return <Digitado linhas={t.linhas} topo={500} estilo={{fontFamily: 'Luckiest Guy', fontSize: 214, lineHeight: '206px', color: '#fff', ...contorno(30, '#111'), filter: 'drop-shadow(0 8px 12px rgba(0,0,0,.5))'}} />;
 };
 
-const Rotulo = ({texto, nota}: {texto: string; nota?: string}) => {
+const Rotulo = ({texto, nota, destaque}: {texto: string; nota?: string; destaque?: boolean}) => {
   const p = interpolate(useCurrentFrame(), [0, 5], [0, 1], {...preso, easing: Easing.out(Easing.cubic)});
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: 1130, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, opacity: p}}>
       {texto && <span style={{
         fontFamily: 'Montserrat', fontWeight: 800, fontSize: 40, letterSpacing: '.04em', lineHeight: '64px', padding: '0 30px', borderRadius: 8,
-        color: nota ? '#111' : '#fff', background: nota ? AMARELO : 'rgba(0,0,0,.72)', boxShadow: '0 4px 14px rgba(0,0,0,.4)',
+        color: destaque ? '#111' : '#fff', background: destaque ? AMARELO : 'rgba(0,0,0,.72)', boxShadow: '0 4px 14px rgba(0,0,0,.4)',
       }}>{texto}</span>}
       {nota && <span style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: 27, color: '#fff', textShadow: '0 0 4px #000, 0 0 8px #000, 0 1px 3px #000'}}>{nota}</span>}
     </div>

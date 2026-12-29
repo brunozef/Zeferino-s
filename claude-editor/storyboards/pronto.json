@@ -29,9 +29,9 @@
   },
   {
    "texto": "FINISHED LOOK",
-   "nota": "Digital rendering of the finished look",
    "de": 0.95,
-   "ate": 3.5
+   "ate": 3.5,
+   "destaque": true
   },
   {
    "texto": "JOB SITE",
@@ -40,9 +40,9 @@
   },
   {
    "texto": "FINISHED LOOK",
-   "nota": "Digital rendering of the finished look",
    "de": 4.2,
-   "ate": 5.53
+   "ate": 5.53,
+   "destaque": true
   },
   {
    "texto": "JOB SITE",
@@ -51,27 +51,21 @@
   },
   {
    "texto": "FINISHED LOOK",
-   "nota": "Digital rendering of the finished look",
    "de": 6.23,
-   "ate": 7.6
+   "ate": 7.6,
+   "destaque": true
   },
   {
    "texto": "FINISHED LOOK",
-   "nota": "Digital rendering of the finished look",
    "de": 10.2,
-   "ate": 15.95
+   "ate": 15.95,
+   "destaque": true
   },
   {
    "texto": "FINISHED LOOK",
-   "nota": "Digital rendering of the finished look",
    "de": 15.95,
-   "ate": 18.05
-  },
-  {
-   "texto": "",
-   "nota": "Digital rendering of the finished look",
-   "de": 18.05,
-   "ate": 25.9
+   "ate": 18.05,
+   "destaque": true
   }
  ],
  "semLogo": [
