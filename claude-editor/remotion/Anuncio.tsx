@@ -31,6 +31,8 @@ type Titulo = {
   tipo: 'cartoon' | 'limpo' | 'promo' | 'oferta';
   linhas: string[];
   faixa?: string;
+  /** limpo: quadros por letra ao digitar (padrão 2) */
+  ritmo?: number;
   de: number;
   ate: number;
 };
@@ -277,7 +279,7 @@ const Cartoon = ({linhas}: {linhas: string[]}) => {
   );
 };
 
-const Digitado = ({linhas, estilo, topo}: {linhas: string[]; estilo: CSSProperties; topo: number}) => {
+const Digitado = ({linhas, estilo, topo, ritmo = 2}: {linhas: string[]; estilo: CSSProperties; topo: number; ritmo?: number}) => {
   const f = useCurrentFrame();
   let n = 0;
   return (
@@ -286,7 +288,7 @@ const Digitado = ({linhas, estilo, topo}: {linhas: string[]; estilo: CSSProperti
         <div key={l}>
           {[...l].map((c) => {
             const i = n++;
-            return <span key={i} style={{opacity: f >= i * 2 ? 1 : 0}}>{c}</span>;
+            return <span key={i} style={{opacity: f >= i * ritmo ? 1 : 0}}>{c}</span>;
           })}
         </div>
       ))}
@@ -326,7 +328,7 @@ const TituloView = ({t}: {t: Titulo}) => {
   if (t.tipo === 'cartoon') return <Cartoon linhas={t.linhas} />;
   if (t.tipo === 'oferta') return <Oferta linhas={t.linhas} faixa={t.faixa} />;
   if (t.tipo === 'limpo') {
-    return <Digitado linhas={t.linhas} topo={640} estilo={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: 126, lineHeight: '142px', letterSpacing: '-.02em', color: '#fff', textShadow: '0 4px 24px rgba(0,0,0,.55)'}} />;
+    return <Digitado linhas={t.linhas} ritmo={t.ritmo} topo={640} estilo={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: 126, lineHeight: '142px', letterSpacing: '-.02em', color: '#fff', textShadow: '0 4px 24px rgba(0,0,0,.55)'}} />;
   }
   return <Digitado linhas={t.linhas} topo={500} estilo={{fontFamily: 'Luckiest Guy', fontSize: 214, lineHeight: '206px', color: '#fff', ...contorno(30, '#111'), filter: 'drop-shadow(0 8px 12px rgba(0,0,0,.5))'}} />;
 };
