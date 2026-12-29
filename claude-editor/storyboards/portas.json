@@ -2,10 +2,9 @@
  "formato": "Anuncio",
  "telefone": "(239) 324-1224",
  "entrada": {
-  "midia": "entrada-porta.mp4",
-  "dur": 3.7,
+  "midia": "entrada-equipe.mp4",
+  "dur": 4.0,
   "som": true,
-  "cheia": true,
   "volume": 1
  },
  "narracao": "portas-voz-final.mp3",

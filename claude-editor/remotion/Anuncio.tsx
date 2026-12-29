@@ -109,10 +109,14 @@ const Abertura = ({midia, dur, som, cheia, volume = 0.42}: NonNullable<AnuncioPr
   const alto = useVideoConfig().height;
   const fim = quadros(dur);
   const saida = interpolate(f, [fim - 7, fim], [0, 1], {...preso, easing: Easing.in(Easing.cubic)});
-  // O vídeo é 16:9: aparece 40% maior que a largura exata, sem cortar o logo, e some no preto em cima e embaixo
+  // O vídeo é 16:9: aparece 40% maior que a largura exata, sem cortar o logo, e se mistura à própria cena desfocada em cima e embaixo
   const altura = LADO * 1.4 * (9 / 16);
   return (
     <AbsoluteFill style={{background: '#050403', overflow: 'hidden', transform: `scale(${1 + saida * 0.6})`, filter: saida ? `blur(${saida * 20}px)` : undefined}}>
+      {!cheia && (
+        <OffthreadVideo src={staticFile(midia)} muted
+          style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', scale: '1.5', filter: 'blur(150px) brightness(.8)'}} />
+      )}
       <div style={cheia ? {position: 'absolute', width: LADO, height: 1920, top: (alto - 1920) / 2} : {
         position: 'absolute', width: LADO * 1.4, height: altura, left: -LADO * 0.2, top: (alto - altura) / 2,
         maskImage: 'linear-gradient(transparent, #000 14%, #000 86%, transparent)',
