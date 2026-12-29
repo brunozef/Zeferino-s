@@ -1,0 +1,61 @@
+{
+  "skills": {
+    "hyperframes": {
+      "commit": "805304e79d619f880949bf9d41e0eb5991dd93bf",
+      "computedHash": "378800211ab5e4e79aca22a9d7354ea63895f00113c91d63a7d62f093641d166",
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-cli": {
+      "commit": "805304e79d619f880949bf9d41e0eb5991dd93bf",
+      "computedHash": "adeed853cede07fbc7e42ff81d6d4b6360ba561a25e758c67318763e4f5c177e",
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-registry": {
+      "commit": "805304e79d619f880949bf9d41e0eb5991dd93bf",
+      "computedHash": "e42dc988157fc59f9ec9f0b0cc4b8e6b597519970b0c845ffa035920cbeda06a",
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "media-use": {
+      "commit": "805304e79d619f880949bf9d41e0eb5991dd93bf",
+      "computedHash": "f58df7868c49ecf1c3e5ac5646e253b66615fbb4750df658aa1a910f7f6859c1",
+      "installMode": "copy",
+      "skillPath": "skills/media-use/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "openchatcut": {
+      "commit": "f992924ed294a2488b8f558b9ce2fa90c7329c13",
+      "computedHash": "82e01ff2cf05fbcccbb0697cd4d650bfdcdcef16034e245b51d0e18e20f2a760",
+      "installMode": "copy",
+      "skillPath": "skills/openchatcut/SKILL.md",
+      "source": "0xsline/OpenChatCut",
+      "sourceType": "github"
+    },
+    "openfilm": {
+      "commit": "4c6ba5e911aa3af95c530dd5bccb6973bcc432c2",
+      "computedHash": "70eecf8311f639b7413f08392093bf7ca026056e5807f4f72b6fa398fddb6aac",
+      "installMode": "copy",
+      "skillPath": "skills/openfilm/SKILL.md",
+      "source": "openfilm/openfilm",
+      "sourceType": "github"
+    },
+    "reverse-any-video": {
+      "commit": "805304e79d619f880949bf9d41e0eb5991dd93bf",
+      "computedHash": "731a6f58d42bccd0dbc5c44e4f33d14447a012a1bf0d33f642b9d4805e5e3f9f",
+      "installMode": "copy",
+      "skillPath": "skills/reverse-any-video/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

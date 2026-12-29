@@ -44,3 +44,15 @@ A mídia desse exemplo está no git, menos a música: coloque "Disco Ain't Old S
     .venv/bin/python scripts/camera.py storyboards/novo-ou-reforma.camera.json
 
 `scripts/wan.mjs` faz o mesmo papel com o WAN (pago, precisa de chave da Vercel).
+
+## Skills de montagem
+
+Ficam em `.claude/skills/` na raiz do repositório. Atualize com `npx skills update`.
+
+| Skill | Para quê | Como rodar |
+| --- | --- | --- |
+| `openchatcut` | Tirar pausas, cortar e legendar fala numa linha do tempo editável | `scripts/editores.sh openchatcut`, com `OPENCHATCUT_MCP_TOKEN` definido; MCP em `http://localhost:5199/api/external-mcp/mcp` |
+| `hyperframes`, `reverse-any-video` | Refazer um vídeo de referência, todo editável | `npx hyperframes` |
+| `openfilm` | Montar o filme ao vivo, com edição à mão | `scripts/editores.sh openfilm film render` na pasta do filme |
+
+Os editores abrem em `localhost`: para ver a tela e mexer à mão, rode no seu computador. Na nuvem, o Claude usa os dois sem a tela.
