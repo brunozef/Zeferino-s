@@ -2,13 +2,13 @@
  "formato": "Anuncio",
  "telefone": "(239) 324-1224",
  "entrada": {
-  "midia": "entrada-z.mp4",
-  "dur": 8.8,
+  "midia": "entrada-z-curta.mp4",
+  "dur": 3.0,
   "som": true,
   "cheia": true
  },
- "narracao": "portas-voz.mp3",
- "legendas": "portas-voz.json",
+ "narracao": "portas-voz-final.mp3",
+ "legendas": "portas-voz-final.json",
  "trilha": {
   "arquivo": "musica-disco.mp3",
   "inicio": 12.17
@@ -18,31 +18,19 @@
  "logoFinal": 33.2,
  "cenas": [
   {
-   "midia": "portas/obra.mp4",
-   "inicio": 35.75,
-   "velocidade": 0.42,
+   "midia": "camera/p-vao.mp4",
    "de": 0,
    "ate": 3.0,
-   "zoom": [
-    1.02,
-    1.1
-   ],
    "transicao": "zoom",
-   "brilho": 0.97,
-   "cor": "sepia(.08)"
+   "brilho": 1.0,
+   "cor": "sepia(.1) contrast(1.05)"
   },
   {
-   "midia": "portas/obra.mp4",
-   "inicio": 28.35,
-   "velocidade": 0.45,
+   "midia": "camera/p-vao2.mp4",
    "de": 3.0,
    "ate": 5.1,
-   "zoom": [
-    1.02,
-    1.1
-   ],
-   "brilho": 0.97,
-   "cor": "sepia(.08)"
+   "brilho": 1.0,
+   "cor": "sepia(.1) contrast(1.05)"
   },
   {
    "midia": "camera/p-corredor.mp4",
@@ -75,17 +63,11 @@
    "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
   },
   {
-   "midia": "portas/obra.mp4",
-   "inicio": 36.0,
-   "velocidade": 0.7,
+   "midia": "camera/p-vao3.mp4",
    "de": 12.3,
    "ate": 13.55,
-   "zoom": [
-    1.02,
-    1.1
-   ],
-   "brilho": 0.97,
-   "cor": "sepia(.08)"
+   "brilho": 1.0,
+   "cor": "sepia(.1) contrast(1.05)"
   },
   {
    "midia": "camera/p-chuveiro.mp4",
@@ -160,22 +142,16 @@
    "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
   },
   {
-   "midia": "portas/obra.mp4",
-   "inicio": 0.0,
-   "velocidade": 1.0,
+   "midia": "camera/p-armario.mp4",
    "de": 28.35,
    "ate": 30.55,
-   "zoom": [
-    1.02,
-    1.1
-   ],
-   "brilho": 0.97,
-   "cor": "sepia(.08)"
+   "brilho": 1.0,
+   "cor": "sepia(.1) contrast(1.05)"
   },
   {
    "midia": "camera/p-final.mp4",
    "de": 30.55,
-   "ate": 38.4,
+   "ate": 45.5,
    "brilho": 1.0,
    "transicao": "vertical",
    "cor": "sepia(.13) contrast(1.13) saturate(1.12)"
@@ -218,5 +194,11 @@
    "de": 28.5,
    "ate": 30.45
   }
- ]
+ ],
+ "contatos": {
+  "de": 37.3,
+  "instagram": "@zeferinosprecisionfinish",
+  "site": "zeferinosusa.com",
+  "chamada": "GET YOUR FREE ESTIMATE"
+ }
 }

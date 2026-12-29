@@ -352,7 +352,7 @@
   },
   {
    "nome": "p-final",
-   "dur": 8.0,
+   "dur": 15.1,
    "foto": "portas/corredor.jpg",
    "fuga": [
     130,
@@ -373,6 +373,106 @@
     ],
     "zoom": 1.0,
     "k": 0.1
+   }
+  },
+  {
+   "nome": "p-vao",
+   "dur": 3.1,
+   "foto": "portas/vao.jpg",
+   "fuga": [
+    500,
+    1300
+   ],
+   "de": {
+    "centro": [
+     760,
+     1330
+    ],
+    "zoom": 1.06,
+    "k": 0
+   },
+   "para": {
+    "centro": [
+     640,
+     1330
+    ],
+    "zoom": 1.22,
+    "k": 0.1
+   }
+  },
+  {
+   "nome": "p-vao2",
+   "dur": 2.2,
+   "foto": "portas/vao2.jpg",
+   "fuga": [
+    500,
+    1200
+   ],
+   "de": {
+    "centro": [
+     700,
+     1300
+    ],
+    "zoom": 1.04,
+    "k": 0
+   },
+   "para": {
+    "centro": [
+     600,
+     1280
+    ],
+    "zoom": 1.16,
+    "k": 0.1
+   }
+  },
+  {
+   "nome": "p-vao3",
+   "dur": 1.35,
+   "foto": "portas/vao3.jpg",
+   "fuga": [
+    850,
+    1250
+   ],
+   "de": {
+    "centro": [
+     720,
+     1300
+    ],
+    "zoom": 1.06,
+    "k": 0
+   },
+   "para": {
+    "centro": [
+     820,
+     1280
+    ],
+    "zoom": 1.2,
+    "k": 0.1
+   }
+  },
+  {
+   "nome": "p-armario",
+   "dur": 2.3,
+   "foto": "portas/armario.jpg",
+   "fuga": [
+    720,
+    1100
+   ],
+   "de": {
+    "centro": [
+     720,
+     1200
+    ],
+    "zoom": 1.02,
+    "k": 0
+   },
+   "para": {
+    "centro": [
+     720,
+     1180
+    ],
+    "zoom": 1.12,
+    "k": 0.06
    }
   }
  ]

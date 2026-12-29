@@ -48,6 +48,8 @@ export type AnuncioProps = {
   volumeMusica?: number;
   /** Quando o logo grande entra no centro */
   logoFinal: number;
+  /** Cartão final: o logo sobe e entram Instagram, site e a chamada. Fica até o último quadro */
+  contatos?: {de: number; instagram: string; site: string; chamada: string};
   cenas: CenaAnuncio[];
   titulos: Titulo[];
 };
@@ -132,8 +134,9 @@ const Logo = ({largura}: {largura: number}) => {
   );
 };
 
-const Assinatura = ({telefone, grande, fim}: {telefone: string; grande: boolean; fim?: number}) => {
+const Assinatura = ({telefone, grande, fim, sobe}: {telefone: string; grande: boolean; fim?: number; sobe?: number}) => {
   const f = useCurrentFrame();
+  const alto = sobe === undefined ? 400 : interpolate(f, [sobe, sobe + 14], [400, 170], {...preso, easing: Easing.inOut(Easing.cubic)});
   const ent = interpolate(f, [2, 34], [0, 1], {...preso, easing: Easing.out(Easing.cubic)});
   const sai = fim ? interpolate(f, [fim - 24, fim - 2], [0, 1], {...preso, easing: Easing.in(Easing.cubic)}) : 0;
   const p = ent * (1 - sai);
@@ -141,7 +144,7 @@ const Assinatura = ({telefone, grande, fim}: {telefone: string; grande: boolean;
   const larg = grande ? 700 : 350;
   return (
     <div style={{
-      position: 'absolute', left: 0, right: 0, top: grande ? 400 : 26, display: 'flex', flexDirection: 'column',
+      position: 'absolute', left: 0, right: 0, top: grande ? alto : 26, display: 'flex', flexDirection: 'column',
       alignItems: 'center', gap: grande ? 22 : 6, perspective: 1400,
     }}>
       <div style={{
@@ -158,6 +161,41 @@ const Assinatura = ({telefone, grande, fim}: {telefone: string; grande: boolean;
         filter: `drop-shadow(0 0 ${grande ? 16 : 9}px rgba(255,214,60,.95))`,
       }}>{telefone}</div>
     </div>
+  );
+};
+
+const Contatos = ({instagram, site, chamada}: NonNullable<AnuncioProps['contatos']>) => {
+  const f = useCurrentFrame();
+  const entra = (n: number) => interpolate(f, [8 + n * 6, 20 + n * 6], [0, 1], {...preso, easing: Easing.out(Easing.back(1.4))});
+  const linha = (n: number, topo: number): CSSProperties => ({
+    position: 'absolute', left: 0, right: 0, top: topo, height: 84, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22,
+    fontFamily: 'Montserrat', fontWeight: 800, fontSize: 54, letterSpacing: '-.02em', color: '#fff', ...contorno(9, '#000'),
+    opacity: Math.min(1, Math.max(0, entra(n)) * 1.5), transform: `translateY(${(1 - entra(n)) * 50}px)`,
+    filter: 'drop-shadow(0 4px 8px rgba(0,0,0,.7))',
+  });
+  return (
+    <>
+      <div style={linha(0, 648)}>
+        <svg width={76} height={76} viewBox="0 0 76 76" style={{flex: 'none'}}>
+          <defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#feda75" /><stop offset=".35" stopColor="#fa7e1e" /><stop offset=".65" stopColor="#d62976" /><stop offset="1" stopColor="#6b3fc9" /></linearGradient></defs>
+          <rect width={76} height={76} rx={19} fill="url(#ig)" />
+          <rect x={15} y={15} width={46} height={46} rx={14} fill="none" stroke="#fff" strokeWidth={5.5} />
+          <circle cx={38} cy={38} r={11} fill="none" stroke="#fff" strokeWidth={5.5} /><circle cx={51.5} cy={24.5} r={3.4} fill="#fff" />
+        </svg>
+        <span>{instagram}</span>
+      </div>
+      <div style={{...linha(1, 748), fontSize: 66}}>
+        <svg width={72} height={72} viewBox="0 0 72 72" style={{flex: 'none'}} fill="none" stroke="#fff" strokeWidth={5}>
+          <circle cx={36} cy={36} r={31} fill="#0b0b0b" /><ellipse cx={36} cy={36} rx={13} ry={31} /><path d="M5 36H67M10 20H62M10 52H62" />
+        </svg>
+        <span>{site}</span>
+      </div>
+      <div style={{
+        position: 'absolute', left: 0, right: 0, top: 864, height: 112, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: 'linear-gradient(90deg, #8f0000, #b30000 45%, #f20000)', transform: `scaleY(${Math.max(0, entra(2))})`,
+        fontFamily: 'Poppins', fontWeight: 700, fontSize: 66, color: '#fff',
+      }}>{chamada}</div>
+    </>
   );
 };
 
@@ -197,13 +235,12 @@ const Cartoon = ({linhas}: {linhas: string[]}) => {
   const f = useCurrentFrame();
   let n = 0;
   const risco = interpolate(f, [26, 32], [0, 1], preso);
-  const treme = Math.floor(f / 5) % 2 ? 3 : -3;
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center'}}>
       {[-1, 1].map((lado) => (
         <svg key={lado} viewBox="0 0 150 170" width={150} height={170} style={{
           position: 'absolute', top: -96, [lado < 0 ? 'left' : 'right']: 28,
-          transform: `scaleX(${lado}) rotate(${treme}deg)`, transformOrigin: '20% 100%',
+          transform: `scaleX(${lado}) rotate(0deg)`, transformOrigin: '20% 100%',
         }}>
           {['M18 92 L10 28', 'M50 96 L66 46', 'M74 112 L128 62', 'M86 138 L126 124', 'M88 160 L142 164'].map((d) => (
             <path key={d} d={d} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - risco} opacity={risco ? 1 : 0}
@@ -311,9 +348,13 @@ export const Anuncio = (p: AnuncioProps) => {
         ))}
         <Sequence durationInFrames={logoGrande}><AbsoluteFill style={faixa}><Assinatura telefone={p.telefone} grande={false} /></AbsoluteFill></Sequence>
         <Sequence from={logoGrande} durationInFrames={fim - logoGrande}>
-          <AbsoluteFill style={{background: 'rgba(0,0,0,.35)', opacity: 1}} />
-          <AbsoluteFill style={faixa}><Assinatura telefone={p.telefone} grande fim={fim - logoGrande} /></AbsoluteFill>
+          <AbsoluteFill style={{background: `rgba(0,0,0,${p.contatos ? 0.5 : 0.35})`}} />
+          <AbsoluteFill style={faixa}><Assinatura telefone={p.telefone} grande fim={p.contatos ? undefined : fim - logoGrande}
+            sobe={p.contatos && quadros(p.contatos.de) - logoGrande} /></AbsoluteFill>
         </Sequence>
+        {p.contatos && (
+          <Sequence from={quadros(p.contatos.de)}><AbsoluteFill style={faixa}><Contatos {...p.contatos} /></AbsoluteFill></Sequence>
+        )}
         <AbsoluteFill style={faixa}><Legendas palavras={p.palavras ?? []} /></AbsoluteFill>
         <Audio src={staticFile(p.narracao)} />
       </Sequence>

@@ -64,3 +64,4 @@ Os editores abrem em `localhost`: para ver a tela e mexer à mão, rode no seu c
 - `scripts/render.sh storyboards/NOME.json --vertical` sai em 1080x1920. Antes, rode `scripts/camera.py storyboards/NOME.camera.json --vertical`.
 - Refaça câmera e trilha antes de renderizar: elas não ficam no git. A música `musica-disco.mp3` também não.
 - O som original de `GERAL/portas/obra.mp4` foi retirado: era conversa interna da obra.
+- `"contatos"` monta o cartão final com Instagram, site e chamada. Vídeo gravado andando treme: prefira quadros nítidos dele com movimento de `scripts/camera.py`.

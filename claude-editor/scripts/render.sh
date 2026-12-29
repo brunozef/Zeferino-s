@@ -28,7 +28,9 @@ else
   if ffmpeg -hide_banner -i "$tmp/v.mp4" -af volumedetect -vn -f null - 2>&1 | grep -qE 'mean_volume: -(9[0-9]|inf)'; then
     ffmpeg -v error -y -i "$tmp/v.mp4" -c copy -movflags +faststart "CONCLUIDOS/$nome.mp4"
   else
-    ffmpeg -v error -y -i "$tmp/v.mp4" -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart "CONCLUIDOS/$nome.mp4"
+    lufs="$(ffmpeg -hide_banner -i "$tmp/v.mp4" -vn -af ebur128 -f null - 2>&1 | grep ' I:' | tail -1 | grep -oE -- '-[0-9.]+')"
+    ganho="$(node -p "(-14.3 - ($lufs)).toFixed(2)")"
+    ffmpeg -v error -y -i "$tmp/v.mp4" -c:v copy -af "volume=${ganho}dB,alimiter=limit=0.84:level=false" -ar 48000 -c:a aac -b:a 192k -movflags +faststart "CONCLUIDOS/$nome.mp4"
   fi
   echo "Pronto: CONCLUIDOS/$nome.mp4"
 fi
