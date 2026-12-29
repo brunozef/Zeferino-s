@@ -3,7 +3,8 @@
 
 Run from the repository root:  python3 content-machine/make_fullbleed.py [name ...]
 Output goes to content-machine/drafts/ (waiting for approval, never published).
-Cuts land every 0.6 s steps (100 bpm). Videos are silent: add a real song from Instagram's catalogue.
+Cuts land on the beat of the song chosen for each Reel (beat = seconds per beat).
+The files are silent unless MUSIC_DIR holds the songs (<audio id>.m4a); songs are never committed to this public repository.
 """
 import os, subprocess, sys
 import numpy as np
@@ -12,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_reel as mr
 
 W, H, FPS, BEAT = 1080, 1920, 30, .6
-OUT = 'content-machine/drafts'
+OUT = os.environ.get('OUT_DIR', 'content-machine/drafts')
 IMG, FT = 'images/', 'content-machine/footage/'
 FM, CC, PG = 'Fort Myers, FL', 'Cape Coral, FL', 'Punta Gorda, FL'
 GOLD, WHITE = (236, 194, 92), (255, 255, 255)
@@ -25,28 +26,28 @@ B, A = IMG + 'fort-myers-crown-01-before-tray-ceiling.jpg', IMG + 'fort-myers-cr
 SB, SA = IMG + 'cape-coral-01-stairs-before.jpg', IMG + 'cape-coral-02-stairs-finished.jpg'
 
 REELS = {
- '1-reel-fort-myers-ceilings': dict(place=FM, scenes=[
-  dict(m=B, gamma=.8, beats=3, tag='BEFORE', cap='This ceiling looked *unfinished.*'),
-  dict(m=LADDER, start=0, speed=6, beats=3, cap='So we went *up the ladder.*', focus=(.5, .8, 1.7)),
-  dict(m=LADDER, start=17.5, speed=6, beats=3, cap='Fitting it *piece by piece.*', focus=(.05, .8, 1.7)),
+ '1-reel-fort-myers-ceilings': dict(place=FM, beat=.5172, song=('423124700418880', 17.33), scenes=[
+  dict(m=B, gamma=.8, beats=4, tag='BEFORE', cap='This ceiling looked *unfinished.*'),
+  dict(m=LADDER, start=0, speed=6, beats=4, cap='So we went *up the ladder.*', focus=(.5, .8, 1.7)),
+  dict(m=LADDER, start=17.5, speed=6, beats=4, cap='Fitting it *piece by piece.*', focus=(.05, .8, 1.7)),
   dict(m=A, wipe=B, gamma=.8, beats=4, tag='AFTER', cap='Same ceiling. *With crown.*'),
   dict(m=WALK, start=7, speed=1.2, beats=4, cap='Crown on the tray. *Crown on the wall.*', grade=1),
-  dict(m=WALK, start=50, speed=1, beats=3, cap='Look at those *corners.*', grade=1),
-  dict(m=IMG + 'fort-myers-crown-04-foyer-triple-frame-ceiling.jpg', gamma=.8, beats=3, cap='Foyer: *three frames.*'),
-  dict(m=IMG + 'fort-myers-crown-07-hallway-tray-crown.jpg', gamma=.8, beats=3, cap='Even the *hallway.*'),
+  dict(m=WALK, start=50, speed=1, beats=4, cap='Look at those *corners.*', grade=1),
+  dict(m=IMG + 'fort-myers-crown-04-foyer-triple-frame-ceiling.jpg', gamma=.8, beats=4, cap='Foyer: *three frames.*'),
+  dict(m=IMG + 'fort-myers-crown-07-hallway-tray-crown.jpg', gamma=.8, beats=4, cap='Even the *hallway.*'),
   dict(m=IMG + 'fort-myers-crown-03-tray-ceiling-bay-windows.jpg', gamma=.8, beats=6, cap='Which room would you *start with?*', end=1)]),
- '2-reel-cape-coral-stairs': dict(place=CC, scenes=[
+ '2-reel-cape-coral-stairs': dict(place=CC, beat=.566, song=('1198038750753302', 90.5), scenes=[
   dict(m=SB, beats=3, tag='BEFORE', cap='Would you keep *these stairs?*'),
   dict(m=SA, wipe=SB, beats=5, slow=1, tag='AFTER', cap='Same stairs. *New look.*'),
   dict(m=IMG + 'cape-coral-08-stairs-top-view.jpg', beats=4, cap='Dark treads. *White risers.*'),
   dict(split=(SB, SA), beats=7, cap='Worth it? *Yes or no?*', end=1)]),
- '3-reel-punta-gorda-kitchen': dict(place=PG, band=165, scenes=[
+ '3-reel-punta-gorda-kitchen': dict(place=PG, beat=.7742, song=('523966117385305', 40.3), band=165, scenes=[
   dict(m=CAB, gamma=1.3, start=4.7, speed=1, beats=3, tag='PART 1', cap='Step inside this *new kitchen.*'),
-  dict(m=CAB, gamma=1.3, start=.3, speed=1.3, beats=4, cap='Wall cabinets *up.*'),
-  dict(m=CAB, gamma=1.3, start=7, speed=1, beats=3, cap='Tall *oven cabinet.*'),
-  dict(m=CAB, gamma=1.3, start=10, speed=1.2, beats=4, cap='Base cabinets *set and level.*'),
-  dict(m=CAB, gamma=1.3, start=14, speed=1.2, beats=4, cap='Bathroom *vanity wall.*'),
-  dict(m=IMG + 'punta-gorda-deep-creek-cabinets/pgdc-02.jpg', zoom=1.3, cx=1, cy=0, gamma=1.3, beats=7, cap='What *countertop color* would you pick?', end=1)]),
+  dict(m=CAB, gamma=1.3, start=.3, speed=1.3, beats=3, cap='Wall cabinets *up.*'),
+  dict(m=CAB, gamma=1.3, start=7, speed=1, beats=2, cap='Tall *oven cabinet.*'),
+  dict(m=CAB, gamma=1.3, start=10, speed=1.2, beats=3, cap='Base cabinets *set and level.*'),
+  dict(m=CAB, gamma=1.3, start=14, speed=1.2, beats=3, cap='Bathroom *vanity wall.*'),
+  dict(m=IMG + 'punta-gorda-deep-creek-cabinets/pgdc-02.jpg', zoom=1.3, cx=1, cy=0, gamma=1.3, beats=5, cap='What *countertop color* would you pick?', end=1)]),
 }
 
 def shade(w, h, y0, y1, strength):
@@ -125,12 +126,14 @@ def frames(sc, n):
     return res
 
 def reel(name, spec):
+    global BEAT
+    BEAT = spec['beat']; at = 0
     out = f'{OUT}/{name}.mp4'; tmp = out + '.v.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
         '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     total = 0
     for k, sc in enumerate(spec['scenes']):
-        n = round(sc['beats'] * BEAT * FPS); ov = overlay(sc, spec['place']); pre = overlay(sc, spec['place'], False); hold = wipe_len(sc) if 'wipe' in sc else 0; bd = band(spec.get('band', 135))
+        n = round((at + sc['beats']) * BEAT * FPS) - round(at * BEAT * FPS); at += sc['beats']; ov = overlay(sc, spec['place']); pre = overlay(sc, spec['place'], False); hold = wipe_len(sc) if 'wipe' in sc else 0; bd = band(spec.get('band', 135))
         for i, f in enumerate(frames(sc, n)):
             f = f.convert('RGBA'); f.alpha_composite(bd); cur = pre if i < hold else ov
             a = 1 if k == 0 else min(1, (i + 1) / 5)  # hook text is on screen from frame one
@@ -140,9 +143,13 @@ def reel(name, spec):
             p.stdin.write(f.tobytes())
         total += n / FPS
     p.stdin.close(); p.wait()
-    # Silent track on purpose: the owner rejected generated music. A real song is added from Instagram's catalogue when scheduling.
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', f'{total:.3f}', '-c:v', 'copy',
-        '-c:a', 'aac', '-movflags', '+faststart', out], check=True)
+    # A real song from Instagram's catalogue, never generated music (the owner rejected it).
+    song = os.path.join(os.environ.get('MUSIC_DIR', ''), spec['song'][0] + '.m4a')
+    if os.environ.get('MUSIC_DIR'):
+        audio = ['-ss', str(spec['song'][1]), '-i', song, '-af', f'afade=t=in:d=.02,afade=t=out:st={total - .8:.2f}:d=.8,loudnorm=I=-14:TP=-1.5,aresample=48000']
+    else: audio = ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, *audio, '-map', '0:v', '-map', '1:a', '-t', f'{total:.3f}', '-c:v', 'copy',
+        '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
     os.remove(tmp); print(out, round(total, 2), 's')
 
 def carousel():
