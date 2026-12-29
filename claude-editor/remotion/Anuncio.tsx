@@ -115,11 +115,11 @@ const Abertura = ({midia, dur, som, cheia, volume = 0.42}: NonNullable<AnuncioPr
     <AbsoluteFill style={{background: '#050403', overflow: 'hidden', transform: `scale(${1 + saida * 0.6})`, filter: saida ? `blur(${saida * 20}px)` : undefined}}>
       {!cheia && (
         <OffthreadVideo src={staticFile(midia)} muted
-          style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', scale: '1.5', filter: 'blur(150px) brightness(.8)'}} />
+          style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', scale: '1.5', filter: 'blur(150px) brightness(.28)'}} />
       )}
       <div style={cheia ? {position: 'absolute', width: LADO, height: 1920, top: (alto - 1920) / 2} : {
         position: 'absolute', width: LADO * 1.4, height: altura, left: -LADO * 0.2, top: (alto - altura) / 2,
-        maskImage: 'linear-gradient(transparent, #000 14%, #000 86%, transparent)',
+        maskImage: 'linear-gradient(transparent, #000 22%, #000 80%, transparent)',
       }}>
         <OffthreadVideo src={staticFile(midia)} muted={!som} style={{width: '100%', height: '100%'}}
           volume={(q) => interpolate(q, [fim - 10, fim], [volume, 0], preso)} />
