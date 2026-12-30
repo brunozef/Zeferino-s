@@ -17,3 +17,4 @@ premiershowcase, braunbuilders, bonitawoodworks, mcnallycustomclosetsolutions, s
 
 ## Diário
 data | seguidores | o que está em alta | peça criada | aprovada? | fotos usadas
+29/dez/2026 | 237 (28/dez; +1 na semana, sem posts novos) | sem Reel novo em braunbuilders, premiershowcase e carneyqualityconstruction; segue na frente tour de obra pronta | nenhuma nova: 3 Reels e 1 carrossel esperando aprovação | pendente | fort-myers-crown 01-04 e 07, cape-coral 01, 02 e 08, pgdc-02, vídeos ladder, walkthrough e punta-gorda-cabinets
