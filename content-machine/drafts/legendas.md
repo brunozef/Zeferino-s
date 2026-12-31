@@ -11,7 +11,7 @@ Free estimate: 239-324-1224
 
 #fortmyers #crownmolding #trayceiling #finishcarpentry #swfl
 
-## 2. Reel: escada de Cape Coral (quarta, 6/jan, 10h)
+## 2. Reel: escada de Cape Coral (quinta, 31/dez, 10h, aguardando aprovação)
 Would you have kept the old stairs? 👇 Yes or no?
 Dark treads, white risers, same staircase. Cape Coral, FL.
 
