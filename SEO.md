@@ -7,11 +7,15 @@ everything after `#`, so those views are not separate URLs. These real pages tar
 | URL | Target search |
 |---|---|
 | /finish-carpentry-fort-myers/ | finish carpentry Fort Myers |
+| /flooring-installation-fort-myers/ | flooring contractor / flooring installation Fort Myers (vinyl plank, laminate) |
 | /trim-carpentry-naples/ | trim carpentry Naples |
 | /crown-molding-installation/ | crown molding installation |
 | /baseboard-installation/ | baseboard installation |
 | /interior-trim-installation/ | interior trim installation |
 | /custom-carpentry-southwest-florida/ | custom carpentry Southwest Florida |
+| /accent-wall-shiplap-installation/ | accent wall / shiplap installation |
+| /decorative-ceiling-beams/ | decorative ceiling beams |
+| /arched-opening-flex-molding/ | arched doorway trim, flex molding |
 | /kitchen-cabinet-installation/ | kitchen cabinet installation |
 | /bathroom-vanity-installation/ | bathroom vanity installation |
 | /deck-railing-installation/ | deck railing / deck builder SWFL |
@@ -26,7 +30,8 @@ They are generated. Edit `scripts/build-seo-pages.mjs`, then run:
     node scripts/build-seo-pages.mjs
 
 This rewrites all service pages, `css/site.css` (copied from the home page styles) and `sitemap.xml`.
-Run it again after changing the home page styles. Only publish facts that are verified:
+Run it again after changing the home page styles (add `HOME_CHANGED=1` if the home page content changed).
+`lastmod` in the sitemap only moves for pages whose main content changed. Only publish facts that are verified:
 no address, licence, insurance, ratings or review counts unless they are real.
 
 ## Structured data
@@ -47,3 +52,8 @@ no address, licence, insurance, ratings or review counts unless they are real.
 ## Search engines
 - Google Search Console: URL-prefix property https://www.zeferinosusa.com/ verified 2026-12-19 by file `google3f9841e9a31a1de5.html` (do not delete it). Domain property zeferinosusa.com is added but needs the TXT record at GoDaddy.
 - IndexNow (Bing, Yandex): key file `bafc4673f7015cc375d8f871df65e45b.txt` at the site root.
+
+## Speed (home page)
+- The first hero photo is written in `index.html` and preloaded. If `heroSlides[0]` changes in `js/projects.js`, change the two places in `index.html` too. The other slides load after the page is ready.
+- The home page has one H1. The other views (`#services`, `#projects`...) use `<h2 class="page-title">`, styled the same.
+- `/opt`, `/images` and `/fonts` are cached for 7 days. To replace a photo right away, give the new file a new name.

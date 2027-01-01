@@ -28,7 +28,7 @@ a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:1px solid var(--brass);outline-offset:4px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.005em}
-h1{font-size:clamp(42px,5.6vw,80px);line-height:1.04;letter-spacing:-.015em}
+h1,.page-title{font-size:clamp(42px,5.6vw,80px);line-height:1.04;letter-spacing:-.015em}
 h2{font-size:clamp(32px,3.6vw,52px);line-height:1.1}
 h3{font-size:25px;line-height:1.25}
 p{margin:0}
@@ -121,7 +121,7 @@ nav.main .btn:hover{background:var(--brass);color:var(--coal)}
 .intro .more{margin-top:40px}
 .svc-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
 .svc-list li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;padding:26px 0;border-bottom:1px solid var(--hair);align-items:baseline}
-.svc-list h3{font-size:24px}
+.svc-list h3{font-size:24px}.svc-list h3 a{color:inherit;text-decoration:none;border-bottom:1px solid var(--brass)}.svc-list h3 a:hover{color:var(--brass-deep)}
 .svc-list p{color:var(--stone);font-size:15.5px}
 
 /* Full-bleed statement */
@@ -183,7 +183,7 @@ nav.main .btn:hover{background:var(--brass);color:var(--coal)}
 
 /* Inner pages */
 .page-head{padding:112px 0 96px}
-.page-head h1{margin-bottom:26px;max-width:16ch}
+.page-head h1,.page-head .page-title{margin-bottom:26px;max-width:16ch}
 .crumb{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f887d;margin-bottom:28px}
 .crumb a{text-decoration:none}
 .crumb a:hover{color:#fff}
@@ -284,6 +284,7 @@ footer.site{background:var(--coal);color:#a39c91;font-size:14.5px;border-top:1px
 .slides{position:absolute;inset:0}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;transform:scale(1.04)}
 .slides img.on{opacity:1;animation:drift 9s linear forwards}
+.slides img.first{transition:none}
 @keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.12)}}
 .hero.photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(16,15,14,.92) 0%,rgba(16,15,14,.72) 38%,rgba(16,15,14,.18) 75%),linear-gradient(0deg,rgba(16,15,14,.9) 0%,rgba(16,15,14,0) 38%)}
 .hero.photo .wrap{position:relative;z-index:3;width:100%}

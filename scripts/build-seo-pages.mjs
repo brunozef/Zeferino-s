@@ -74,6 +74,20 @@ const ph = {
   fmBedroom: P('fort-myers-crown-09-bedroom-tray-crown.jpg', 'Bedroom tray ceiling with crown', 'Fort Myers, FL'),
   ccCorner: P('cape-coral-07-bedroom-corner.jpg', 'Flooring and trim in a bedroom corner', 'Cape Coral, FL'),
   ccHall: P('cape-coral-05-hallway.jpg', 'Hallway with vinyl plank flooring', 'Cape Coral, FL'),
+  tpCloset3: P('tampa-flex-molding-03-arch-closet.jpg', 'Flex molding casing on a hallway arch', 'Tampa, FL'),
+  tpRoom: P('tampa-flex-molding-04-arch-room.jpg', 'Arched opening into a room, cased on the curve', 'Tampa, FL'),
+  tpBath: P('tampa-flex-molding-06-arch-bathroom.jpg', 'Arched opening to the bathroom', 'Tampa, FL'),
+  tpDining: P('tampa-flex-molding-07-arch-dining.jpg', 'Arched opening to the dining area', 'Tampa, FL'),
+  shBeam: P('southaven-hospital-01-ceiling-beam.jpg', 'Decorative beam on a white plank ceiling', 'Southaven, MS'),
+  shBeamDetail: P('southaven-hospital-03-beam-detail.jpg', 'Beam end with trim at the ceiling', 'Southaven, MS'),
+  shBeamsWall: P('southaven-hospital-04-beams-shiplap-wall.jpg', 'Ceiling beams and a tall shiplap wall', 'Southaven, MS'),
+  shPanels: P('southaven-hospital-07-wall-molding-panels.jpg', 'Wall molding panels on an angled wall', 'Southaven, MS'),
+  shShiplap: P('southaven-hospital-12-shiplap-wall-in-progress.jpg', 'Shiplap wall during installation', 'Southaven, MS'),
+  ccLiving: P('cape-coral-03-living-area.jpg', 'Dark vinyl plank flooring through an open living area and kitchen', 'Cape Coral, FL'),
+  ccBedroom: P('cape-coral-06-bedroom.jpg', 'Bedroom with vinyl plank flooring and baseboards', 'Cape Coral, FL'),
+  svPrep: P('sanibel-vinyl-04-prep-wide-living.jpg', 'Preparation: sound membrane laid over the living area', 'Sanibel Island, FL'),
+  svLiving: P('sanibel-vinyl-08-installed-living-water-view.jpg', 'Vinyl plank flooring installed in the living area', 'Sanibel Island, FL'),
+  svBedroom: P('sanibel-vinyl-09-installed-bedroom.jpg', 'Vinyl plank flooring installed in a bedroom', 'Sanibel Island, FL'),
   ccStairs: P('cape-coral-02-stairs-finished.jpg', 'Finished stairs with dark wood treads and white risers', 'Cape Coral, FL'),
   tpArch: P('tampa-flex-molding-01-arch-column.jpg', 'Flex molding casing on an arched opening', 'Tampa, FL'),
   tpKitchen: P('tampa-flex-molding-02-arch-kitchen.jpg', 'Arched opening to the kitchen', 'Tampa, FL'),
@@ -129,6 +143,33 @@ const pages = [
     ]
   },
   {
+    slug: 'flooring-installation-fort-myers',
+    nav: 'Flooring Installation in Fort Myers',
+    service: 'Vinyl plank and laminate flooring installation',
+    title: 'Flooring Installation in Fort Myers, FL | Vinyl Plank & Laminate',
+    description: `Flooring installers in Fort Myers, FL for luxury vinyl plank (LVP) and laminate, with baseboards and stairs done by the same crew. Free estimates: ${PHONE}.`,
+    h1: 'Flooring installation in Fort Myers, FL',
+    lead: 'Vinyl plank and laminate flooring for homeowners, builders and contractors in Fort Myers and Lee County, with the baseboards, stairs and trim finished by the same crew.',
+    area: ['Fort Myers', 'Cape Coral', 'Sanibel Island', 'Estero', 'Bonita Springs', 'Naples', 'Punta Gorda', 'Port Charlotte', 'Babcock Ranch'],
+    intro: [
+      "Zeferino's installs luxury vinyl plank (LVP) and laminate flooring in Fort Myers and across Southwest Florida. We prepare the underlayment, lay the planks and finish the edges at doorways, glass doors and walls.",
+      'On Sanibel Island we installed vinyl plank flooring throughout a residence: first a sound membrane over the floor, then the planks in the living area, kitchen, hallway and bedroom. In Cape Coral we installed a dark vinyl plank floor through the open living area, hallway and bedrooms, together with new stair treads and risers.',
+      'A new floor usually means new baseboards, shoe molding and sometimes stair nosing. We are finish carpenters, so that work does not need a second company: the floor, the trim and the stairs are planned and installed as one job.'
+    ],
+    includes: ['Luxury vinyl plank (LVP) flooring', 'Laminate flooring', 'Underlayment and sound membrane', 'Baseboards and shoe molding', 'Stair treads, risers and nosing', 'Labor-only flooring for builders'],
+    photos: [ph.svLiving, ph.svPrep, ph.svBedroom, ph.ccLiving, ph.ccBedroom, ph.ccStairs],
+    photosTitle: 'Flooring we installed near Fort Myers',
+    related: [['baseboard-installation', 'Baseboard installation'], ['stair-handrail-installation', 'Stair treads and handrails'], ['interior-trim-installation', 'Interior trim']],
+    faq: [
+      ['What types of flooring do you install?', 'Luxury vinyl plank (LVP) and laminate, including the underlayment, baseboards, shoe molding and stair nosing that go with the floor.'],
+      ['Do you work for homeowners or as a flooring subcontractor?', 'Both. We install directly for homeowners, and labor-only for builders and general contractors who supply the materials.'],
+      ['Can you install flooring in a condo that needs a sound barrier?', 'We install sound membrane under vinyl plank, as we did in a residence on Sanibel Island. Check with your association which membrane it requires before you order the materials.'],
+      ['Can you replace the baseboards at the same time?', 'Yes. Baseboards and shoe molding go in after the floor, so the joint along the wall is clean and ready for paint.'],
+      ['How much does flooring installation cost in Fort Myers?', `It depends on the square footage, the product, the condition of the floor underneath, and the stairs and baseboards. Send the room sizes and a few photos to ${PHONE} and we will prepare a free estimate.`],
+      ['Which areas do you cover?', 'Fort Myers, Cape Coral, Sanibel Island, Estero, Bonita Springs, Naples, Punta Gorda, Port Charlotte, Babcock Ranch and nearby communities.']
+    ]
+  },
+  {
     slug: 'trim-carpentry-naples',
     nav: 'Trim Carpentry in Naples',
     service: 'Trim carpentry',
@@ -157,7 +198,7 @@ const pages = [
     service: 'Crown molding installation',
     title: "Crown Molding Installation in Fort Myers & Naples | Zeferino's",
     description: `Crown molding installation in Southwest Florida: tray ceilings, layered frame ceilings and crown in every room. Fort Myers, Naples and nearby. Free estimates.`,
-    h1: 'Crown molding installation in Southwest Florida',
+    h1: 'Crown molding installation in Fort Myers and Naples',
     lead: 'Crown molding and ceiling trim cut and fitted to every corner, for new construction and remodels in Fort Myers, Naples and the surrounding area.',
     area: AREA,
     intro: [
@@ -180,7 +221,7 @@ const pages = [
     service: 'Baseboard installation',
     title: "Baseboard Installation in Fort Myers & Naples, FL | Zeferino's",
     description: `Baseboard installation in Southwest Florida: new baseboards and shoe molding with tight joints and clean transitions, for new floors, remodels and new construction.`,
-    h1: 'Baseboard installation in Southwest Florida',
+    h1: 'Baseboard installation in Fort Myers and Naples',
     lead: 'New baseboards with tight joints and seamless transitions room to room, for new construction, remodels and new floors.',
     area: AREA,
     intro: [
@@ -201,9 +242,9 @@ const pages = [
     slug: 'interior-trim-installation',
     nav: 'Interior Trim Installation',
     service: 'Interior trim installation',
-    title: "Interior Trim Installation in Southwest Florida | Zeferino's",
+    title: "Interior Trim Installation in Fort Myers & Naples | Zeferino's",
     description: `Interior trim installation: crown molding, baseboards, door and window casing, wall molding, arches and interior doors. Fort Myers, Naples and Southwest Florida.`,
-    h1: 'Interior trim installation',
+    h1: 'Interior trim installation in Fort Myers and Naples',
     lead: 'Crown, baseboards, casings, wall molding, arches and interior doors, installed as one complete trim package for homes and builders in Southwest Florida.',
     area: AREA,
     intro: [
@@ -245,12 +286,84 @@ const pages = [
   }
   ,
   {
+    slug: 'accent-wall-shiplap-installation',
+    nav: 'Accent Walls, Shiplap & Paneling',
+    service: 'Accent wall, shiplap and wall paneling installation',
+    title: "Accent Wall & Shiplap Installation in Fort Myers & Naples, FL",
+    description: `Accent wall installation in Fort Myers and Naples: wood slat walls, shiplap, wall paneling and picture-frame molding, fitted by finish carpenters. Free estimates.`,
+    h1: 'Accent wall and shiplap installation in Fort Myers and Naples',
+    lead: 'Wood slat walls, shiplap, wall paneling and picture-frame molding for living rooms, bedrooms, entries and commercial interiors.',
+    area: AREA,
+    intro: [
+      'An accent wall changes a room without moving anything else. We install wood slat walls, shiplap, wall panels and picture-frame molding, with the layout planned around outlets, switches, doors and corners before the first piece goes up.',
+      'The photos below are from a hospital interior we finished in Southaven, Mississippi: a wood slat accent wall, tall shiplap walls, and picture-frame molding carried around an angled wall with matching joints at every corner. We install the same work in homes across Fort Myers, Naples and Southwest Florida.',
+      'If the room also needs new baseboards, casing or crown, we install them together, so the wall treatment meets the trim cleanly.'
+    ],
+    includes: ['Wood slat accent walls', 'Shiplap walls and ceilings', 'Wall paneling', 'Picture-frame wall molding', 'Trim around outlets, doors and corners', 'Matching baseboards and crown'],
+    photos: [ph.shSlat, ph.shShiplap, ph.shBeamsWall, ph.shMolding, ph.shPanels, ph.shCasing],
+    photosTitle: 'Accent walls, shiplap and wall molding',
+    related: [['interior-trim-installation', 'Interior trim'], ['decorative-ceiling-beams', 'Decorative ceiling beams'], ['baseboard-installation', 'Baseboards']],
+    faq: [
+      ['What types of accent walls do you install?', 'Wood slat walls, shiplap, wall paneling and picture-frame molding.'],
+      ['Do you paint the wall too?', 'We install the carpentry and leave it ready for paint. Ask us about the finish when you request the estimate.'],
+      ['What do you need for an estimate?', `The width and height of the wall, a photo, and a picture of the style you like. Text them to ${PHONE} or send the form. Estimates are free.`]
+    ]
+  },
+  {
+    slug: 'decorative-ceiling-beams',
+    nav: 'Decorative Ceiling Beams',
+    service: 'Decorative ceiling beam installation',
+    title: "Decorative Ceiling Beam Installation in Fort Myers & Naples",
+    description: `Decorative ceiling beams installed in Fort Myers, Naples and Southwest Florida: non-structural beams fitted to flat or sloped ceilings, with clean trim. Free estimates.`,
+    h1: 'Decorative ceiling beams in Fort Myers and Naples',
+    lead: 'Non-structural beams that add warmth and scale to living rooms, kitchens, entries and lobbies, fitted tight to the ceiling.',
+    area: AREA,
+    intro: [
+      'Decorative beams give a plain or vaulted ceiling structure and warmth. We lay out the spacing with you, fit each beam to the ceiling and walls, and finish the ends and joints with trim where needed.',
+      'At a hospital in Southaven, Mississippi, we installed dark decorative beams at the entrance on a sloped white plank ceiling, together with the shiplap walls below them. We bring the same work to homes in Fort Myers, Naples and nearby communities.',
+      'These beams are decorative. They do not carry load, and we do not remove or replace structural beams. Structural work belongs to the licensed contractor and engineer on the project.'
+    ],
+    includes: ['Beam layout and spacing', 'Beams on flat or sloped ceilings', 'Trim at beam ends and walls', 'Combined with shiplap or plank ceilings', 'Combined with crown molding', 'Labor-only installation for builders'],
+    photos: [ph.shBeams, ph.shBeam, ph.shBeamsWall, ph.shBeamDetail],
+    photosTitle: 'Decorative beams from our work',
+    related: [['accent-wall-shiplap-installation', 'Accent walls and shiplap'], ['crown-molding-installation', 'Crown molding'], ['custom-carpentry-southwest-florida', 'Custom carpentry']],
+    faq: [
+      ['Are these beams structural?', 'No. They are decorative and do not carry load.'],
+      ['Can beams go on a vaulted ceiling?', 'Yes. The beams in our photos were installed on a sloped ceiling.'],
+      ['How do I get an estimate?', `Send the room size, ceiling height and a few photos to ${PHONE}, or use the form. Estimates are free.`]
+    ]
+  },
+  {
+    slug: 'arched-opening-flex-molding',
+    nav: 'Arched Openings & Flex Molding',
+    service: 'Arched opening trim and flex molding installation',
+    title: "Arched Opening Trim & Flex Molding in Fort Myers & Naples, FL",
+    description: `Trim for arched doorways in Fort Myers and Naples: flexible molding casing fitted to the curve and joined to straight casing at the sides. Free estimates.`,
+    h1: 'Arched opening trim and flex molding in Fort Myers and Naples',
+    lead: 'Curved casing for arched doorways and passages, fitted to the exact curve and joined cleanly to the straight trim on each side.',
+    area: AREA,
+    intro: [
+      'Many Florida homes have arched doorways left as plain drywall. Flexible molding lets the casing follow the curve, so an arch gets the same finished trim as the doors around it.',
+      'In a Tampa residence we cased the arched openings through the house, to the kitchen, dining area, bathroom, hallway and other rooms. Each arch was fitted to its own curve and joined to straight casing at the sides. The photos show the trim installed and ready for paint, which is why the flexible part is a different color.',
+      'We install arch casing in Fort Myers, Naples and Southwest Florida, alone or as part of a full trim package.'
+    ],
+    includes: ['Flex molding casing on arches', 'Straight casing at the sides', 'Arched doorways and passages', 'Profiles matched to nearby casing', 'Joints filled and ready for paint'],
+    photos: [ph.tpArch, ph.tpKitchen, ph.tpDining, ph.tpRoom, ph.tpBath, ph.tpCloset3],
+    photosTitle: 'Arched openings cased in Tampa, FL',
+    related: [['interior-trim-installation', 'Interior trim'], ['interior-door-installation', 'Interior doors and casing'], ['trim-carpentry-naples', 'Trim carpentry in Naples']],
+    faq: [
+      ['Can you add trim to an arch that is only drywall?', 'Yes. Flexible molding follows the curve, and straight casing continues down each side.'],
+      ['Will it match the casing on my doors?', 'We look for a flexible profile that matches your casing. Send a photo and the width of the trim you have.'],
+      ['How do I get an estimate?', `Send the number of arches, the width and height of each, and a few photos to ${PHONE}. Estimates are free.`]
+    ]
+  },
+  {
     slug: 'kitchen-cabinet-installation',
     nav: 'Kitchen Cabinet Installation',
     service: 'Kitchen cabinet installation',
     title: "Kitchen Cabinet Installation in Fort Myers & Naples, FL | Zeferino's",
     description: `Kitchen cabinet installation in Southwest Florida: base and wall cabinets set level, tall pantry and oven cabinets, crown on top. For homeowners and builders. Free estimates.`,
-    h1: 'Kitchen cabinet installation in Southwest Florida',
+    h1: 'Kitchen cabinet installation in Fort Myers and Naples',
     lead: 'Base and wall cabinets set level and plumb, tall oven and pantry cabinets, fillers, panels and crown on top, ready for the countertop template.',
     area: AREA,
     intro: [
@@ -272,9 +385,9 @@ const pages = [
     slug: 'bathroom-vanity-installation',
     nav: 'Bathroom Cabinet & Vanity Installation',
     service: 'Bathroom cabinet and vanity installation',
-    title: "Bathroom Cabinet & Vanity Installation in SW Florida | Zeferino's",
+    title: "Bathroom Vanity & Cabinet Installation in Fort Myers, FL",
     description: `Bathroom vanity and cabinet installation in Fort Myers, Naples and Southwest Florida: vanity bases, linen cabinets and wall cabinets set level. Free estimates.`,
-    h1: 'Bathroom cabinet and vanity installation',
+    h1: 'Bathroom vanity and cabinet installation in Fort Myers',
     lead: 'Vanity base cabinets, tall linen cabinets and bathroom wall cabinets, set level and secured, ready for the countertop and the plumber.',
     area: AREA,
     intro: [
@@ -295,9 +408,9 @@ const pages = [
     slug: 'deck-railing-installation',
     nav: 'Deck & Railing Installation',
     service: 'Deck and railing carpentry',
-    title: "Deck & Railing Carpentry in Southwest Florida | Zeferino's",
+    title: "Deck & Railing Carpentry in Fort Myers & Naples | Zeferino's",
     description: `Deck railing, balusters, deck boards and exterior wood handrails in Fort Myers, Sanibel Island and Southwest Florida, for homeowners and contractors. Free estimates.`,
-    h1: 'Deck and railing carpentry in Southwest Florida',
+    h1: 'Deck and railing carpentry in Fort Myers and Naples',
     lead: 'Deck railings and balusters, deck board installation and replacement, and exterior wood handrails on stairs and porches.',
     area: AREA,
     intro: [
@@ -318,9 +431,9 @@ const pages = [
     slug: 'composite-trex-deck-installation',
     nav: 'Composite & Trex Deck Installation',
     service: 'Composite deck board installation',
-    title: "Composite & Trex Decking Installation in SW Florida | Zeferino's",
+    title: "Composite & Trex Deck Installation in Fort Myers & Naples, FL",
     description: `Composite and Trex deck board and railing installation in Fort Myers, Naples and Southwest Florida, for homeowners and contractors. Labor-only available. Free estimates.`,
-    h1: 'Composite and Trex decking installation',
+    h1: 'Composite and Trex deck installation in Fort Myers and Naples',
     lead: 'Composite deck boards, hidden fasteners, picture-frame borders, fascia and composite railings, installed to the manufacturer’s spacing and fastening instructions.',
     area: AREA,
     intro: [
@@ -345,7 +458,7 @@ const pages = [
     service: 'Interior door installation',
     title: "Interior Door Installation in Fort Myers & Naples, FL | Zeferino's",
     description: `Interior door installation in Southwest Florida: prehung doors, bifold and closet doors, door casing and hardware, for new construction and remodels. Free estimates.`,
-    h1: 'Interior door installation in Southwest Florida',
+    h1: 'Interior door installation in Fort Myers and Naples',
     lead: 'Prehung interior doors, bifold and closet doors, door casing and hardware, hung plumb with even gaps and doors that close and latch cleanly.',
     area: AREA,
     intro: [
@@ -366,9 +479,9 @@ const pages = [
     slug: 'stair-handrail-installation',
     nav: 'Stair & Handrail Installation',
     service: 'Stair finishing and handrail installation',
-    title: "Stair Treads, Risers & Handrail Installation in SW Florida | Zeferino's",
+    title: "Stair & Handrail Installation in Fort Myers & Naples, FL",
     description: `Stair finishing in Southwest Florida: wood stair treads and risers, stair nosing with new floors, and interior and exterior handrails. Cape Coral, Fort Myers and nearby.`,
-    h1: 'Stair and handrail installation',
+    h1: 'Stair and handrail installation in Fort Myers and Naples',
     lead: 'New stair treads and risers, nosing matched to new flooring, and interior and exterior handrails installed secure and at a comfortable height.',
     area: AREA,
     intro: [
@@ -390,7 +503,7 @@ const pages = [
     nav: 'Finish Carpentry Subcontractor for Builders',
     service: 'Finish carpentry subcontracting',
     audience: 'Builders, general contractors, purchasing managers, superintendents and construction managers',
-    title: "Finish Carpentry & Trim Subcontractor in SW Florida | Zeferino's",
+    title: "Finish Carpentry & Trim Subcontractor in Fort Myers, FL",
     description: `Labor-only finish carpentry subcontractor for builders and GCs in Southwest Florida: trim, baseboards, crown, interior doors, casing, stairs and cabinets. Fort Myers to Naples.`,
     h1: 'Finish carpentry subcontractor for builders and contractors',
     lead: 'Labor-only trim and cabinet installation crews for builders, general contractors, superintendents and cabinet companies across Southwest Florida.',
@@ -415,9 +528,9 @@ const pages = [
     nav: 'Cabinet Installation Subcontractor',
     service: 'Cabinet installation subcontracting',
     audience: 'Cabinet companies, kitchen and bath showrooms, builders and general contractors',
-    title: "Cabinet Installation Subcontractor in Southwest Florida | Zeferino's",
+    title: "Cabinet Installation Subcontractor in Fort Myers & Naples, FL",
     description: `Labor-only cabinet installers for cabinet companies, showrooms, builders and GCs in Southwest Florida: kitchens, vanities, tall cabinets and crown. Free estimates.`,
-    h1: 'Cabinet installation subcontractor',
+    h1: 'Cabinet installation subcontractor in Fort Myers and Naples',
     lead: 'Labor-only cabinet installation for cabinet companies, kitchen and bath showrooms, builders and general contractors from Punta Gorda to Naples.',
     area: AREA,
     intro: [
@@ -438,6 +551,8 @@ const pages = [
 
 /* ---------- templates ---------- */
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Small WebP copies made by scripts/optimize-images.py
+const opt = (src, w) => '/opt' + src.replace(/\.(jpe?g|png)$/i, '') + '-' + w + '.webp';
 const WM = '<span class="wm sm"><img class="wz" src="/images/wm-z.webp" alt=""><img class="ww" src="/images/wm-word.webp" alt=""></span>';
 const city = n => ({ '@type': 'City', name: n, containedInPlace: { '@type': 'State', name: 'Florida' } });
 
@@ -586,7 +701,7 @@ ${JSON.stringify(ld)}
 
 <main id="main">
   <section class="page-head dark">
-    <img class="watermark" src="/images/logo-z.png" alt="">
+    <img class="watermark" src="/images/logo-z-600.webp" alt="">
     <div class="wrap">
       <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/#services">Services</a> &nbsp;/&nbsp; ${esc(p.nav)}</nav>
       <h1>${esc(p.h1)}</h1>
@@ -603,7 +718,7 @@ ${JSON.stringify(ld)}
       <div class="prose">
         <div class="kicker">${esc(p.service)}</div>
         <h2>What we install</h2>
-        ${p.intro.map(t => `<p>${esc(t)}</p>`).join('\n        ')}
+        ${p.intro.map(t => `<p>${esc(t)}</p>`).join('\n        ')}${p.related ? `\n        <p>Related: ${p.related.map(([s, t]) => `<a href="/${s}/">${esc(t)}</a>`).join(', ')}.</p>` : ''}
       </div>
       <aside class="aside-box" aria-label="Summary">
         <h2>Included</h2>
@@ -621,7 +736,7 @@ ${JSON.stringify(ld)}
         <p class="lead">${esc(p.photosNote || 'Every photo is from a project completed by our crew. The caption shows where the work was done.')}</p>
       </div>
       <div class="photo-grid">
-        ${p.photos.map(x => `<figure><div class="ph"><img src="${x.src}" alt="${esc(x.caption)}, ${esc(x.city)}" loading="lazy">${WM}</div><figcaption><b>${esc(x.city)}</b> · ${esc(x.caption)}</figcaption></figure>`).join('\n        ')}
+        ${p.photos.map(x => `<figure><div class="ph"><img src="${opt(x.src, 800)}" srcset="${opt(x.src, 800)} 800w, ${opt(x.src, 1600)} 1600w" sizes="(max-width:640px) 92vw, 380px" alt="${esc(x.caption)}, ${esc(x.city)}" loading="lazy">${WM}</div><figcaption><b>${esc(x.city)}</b> · ${esc(x.caption)}</figcaption></figure>`).join('\n        ')}
       </div>
       <div class="band-foot"><p>See every project, room by room.</p><a class="more" href="/#projects">View completed projects</a></div>
     </div>
@@ -654,7 +769,7 @@ ${JSON.stringify(ld)}
   <section class="band">
     <div class="wrap">
       <div class="kicker">Our services</div>
-      <h2 style="margin-bottom:32px">Finish carpentry services</h2>
+      <h2 style="margin-bottom:32px">All services</h2>
       ${svcLinks(p.slug)}
       <p style="margin-top:36px;color:var(--stone)">Service area:</p>
       <ul class="area-list">${AREA.map(a => `<li>${esc(a)}</li>`).join('')}<li>and surrounding communities</li></ul>
@@ -683,17 +798,25 @@ function toggleMenu(){const n=document.querySelector('#mobileNav'),b=document.qu
 `;
 }
 
+// lastmod only moves when the main content of a page really changed.
+const today = new Date().toISOString().slice(0, 10);
+const read = f => { try { return readFileSync(f, 'utf8'); } catch { return ''; } };
+const lastmod = Object.fromEntries([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc><lastmod>(.*?)<\/lastmod>/g)].map(m => [m[1], m[2]]));
+const mainOf = html => (html.match(/<main[\s\S]*<\/main>/) || [''])[0];
 for (const p of pages) {
+  const file = `${p.slug}/index.html`, html = page(p);
+  if (mainOf(read(file)) !== mainOf(html)) lastmod[`${SITE}/${p.slug}/`] = today;
   mkdirSync(p.slug, { recursive: true });
-  writeFileSync(`${p.slug}/index.html`, page(p));
+  writeFileSync(file, html);
 }
+// After editing the home page content, run with HOME_CHANGED=1.
+if (process.env.HOME_CHANGED) lastmod[SITE + '/'] = today;
 
 /* ---------- sitemap: only real, canonical, indexable URLs ---------- */
-const today = new Date().toISOString().slice(0, 10);
 const urls = ['/', ...pages.map(p => `/${p.slug}/`), '/cleaning/'];
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${lastmod[SITE + u] || today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 
