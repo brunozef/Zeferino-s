@@ -168,6 +168,7 @@ const pages = [
       ['Can you replace the baseboards at the same time?', 'Yes. Baseboards and shoe molding go in after the floor, so the joint along the wall is clean and ready for paint.'],
       ['Is vinyl plank or laminate better for a Florida home?', 'Vinyl plank does not swell with water, so it suits kitchens, bathrooms and homes near the beach. Laminate has a wood-based core and is better kept to dry rooms, unless the product is rated for water.'],
       ['Can vinyl plank go over a concrete slab?', 'Yes, it is a common floor over concrete. The slab has to be clean, flat and dry, and the moisture limits and barrier in the manufacturer’s instructions have to be followed.'],
+      ['Should I paint or install the floor first?', 'Many homeowners paint the walls first, then install the floor, then the baseboards, and finish with the trim touch-up. That keeps paint off the new floor.'],
       ['How much does flooring installation cost in Fort Myers?', `It depends on the square footage, the product, the condition of the floor underneath, and the stairs and baseboards. Send the room sizes and a few photos to ${PHONE} and we will prepare a free estimate.`],
       ['Which areas do you cover?', 'Fort Myers, Cape Coral, Sanibel Island, Estero, Bonita Springs, Naples, Punta Gorda, Port Charlotte, Babcock Ranch and nearby communities.']
     ]
@@ -176,9 +177,9 @@ const pages = [
     slug: 'trim-carpentry-naples',
     nav: 'Trim Carpentry in Naples',
     service: 'Trim carpentry',
-    title: "Trim Carpentry in Naples, FL | Zeferino's Precision Finish",
-    description: `Trim carpentry in Naples, FL: crown molding, baseboards, door and window casing, wall molding and arched trim. Free estimates: ${PHONE}.`,
-    h1: 'Trim carpentry in Naples, FL',
+    title: "Trim & Finish Carpenter in Naples, FL | Zeferino's",
+    description: `Trim and finish carpenter in Naples, FL: crown molding, baseboards, door and window casing, wall molding and arched trim. Free estimates: ${PHONE}.`,
+    h1: 'Trim and finish carpentry in Naples, FL',
     lead: 'Crown molding, baseboards, casings, wall molding and arched trim for homeowners, builders and contractors in Naples and Collier County.',
     area: ['Naples'],
     intro: [
@@ -193,6 +194,8 @@ const pages = [
       ['Do you install trim in Naples?', 'Yes. Naples is in our service area, together with Bonita Springs, Estero, Fort Myers, Cape Coral and Sanibel Island.'],
       ['Can you match the trim already in my home?', 'Tell us about the existing profiles and send photos. We review the scope with you before the free estimate.'],
       ['Does trim go in before or after painting?', 'Trim is usually installed before the final coat of paint. Nail holes and joints are filled and caulked first, then the trim and walls are painted.'],
+      ['What is the difference between a trim carpenter and a finish carpenter?', 'The two names are often used for the same trade. Trim usually means moldings, baseboards and casing. Finish carpentry also covers doors, stairs, cabinets and built-in details.'],
+      ['How much does a trim carpenter cost in Naples?', 'It depends on the linear feet of trim, the profiles, the ceiling height and the number of rooms, doors and windows. Send the scope and a few photos for a free estimate.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the scope, the city and a few photos. Estimates are free.`]
     ]
   },
@@ -218,6 +221,8 @@ const pages = [
       ['What size crown molding works with an 8-foot ceiling?', 'For 8-foot ceilings a smaller profile, around 2½ to 4 inches, usually looks balanced. Taller ceilings can carry wider or layered crown. Hold a sample up in the room before you order.'],
       ['Is MDF or wood crown better for a Florida home?', 'In air-conditioned living areas, painted MDF and wood are both common. Near showers or other damp spots, PVC or polyurethane handles moisture better. Stained crown has to be wood.'],
       ['Can crown molding go in if my walls are not straight?', 'Yes, few rooms are perfectly square. Each corner is measured and cut to its real angle, and small gaps along the wall are caulked before paint.'],
+      ['Can crown molding be installed on a vaulted ceiling?', 'Yes. Where the wall meets a sloped ceiling the angle changes, so the crown needs special cuts or a transition piece at the corners. Send a photo of the ceiling and we will tell you what fits.'],
+      ['Should crown molding match the ceiling or the walls?', 'It is your choice. Most homes paint the crown the same white as the baseboards and casing. Painting it like the ceiling makes the room look simpler, and like the walls makes the ceiling look taller.'],
       ['How much does crown molding installation cost?', 'It depends on the length of wall, the height of the ceiling, the number of corners, and the size and layers of the crown. Send the room sizes and a few photos for a free estimate.'],
       ['Which areas do you serve?', 'Fort Myers, Naples, Cape Coral, Bonita Springs, Estero, Sanibel Island and surrounding communities in Southwest Florida.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the rooms, the city and a few photos. Estimates are free.`]
@@ -318,6 +323,7 @@ const pages = [
     faq: [
       ['What types of accent walls do you install?', 'Wood slat walls, shiplap, wall paneling and picture-frame molding.'],
       ['Do you paint the wall too?', 'We install the carpentry and leave it ready for paint. Ask us about the finish when you request the estimate.'],
+      ['How much does an accent wall cost to install?', 'It depends on the size of the wall, the material, the pattern, and the outlets and corners to work around. Send the wall size and a picture of the style for a free estimate.'],
       ['What do you need for an estimate?', `The width and height of the wall, a photo, and a picture of the style you like. Text them to ${PHONE} or send the form. Estimates are free.`]
     ]
   },
@@ -342,6 +348,9 @@ const pages = [
     faq: [
       ['Are these beams structural?', 'No. They are decorative and do not carry load.'],
       ['Can beams go on a vaulted ceiling?', 'Yes. The beams in our photos were installed on a sloped ceiling.'],
+      ['How far apart should ceiling beams be?', 'There is no fixed rule for decorative beams. They are usually spaced evenly and lined up with the room, the lights and the fans. We mark the layout with you before installing.'],
+      ['Should ceiling beams match the floor?', 'They do not have to. A similar wood tone ties the room together, and a painted or darker beam gives more contrast.'],
+      ['How much do decorative ceiling beams cost to install?', 'It depends on the number and length of the beams, the material, the ceiling height and whether the ceiling is flat or sloped. Send the room size and photos for a free estimate.'],
       ['How do I get an estimate?', `Send the room size, ceiling height and a few photos to ${PHONE}, or use the form. Estimates are free.`]
     ]
   },
@@ -392,6 +401,7 @@ const pages = [
       ['Do you connect sinks and appliances?', 'No. Plumbing and electrical connections should be done by licensed plumbers and electricians. We leave the cabinets ready for those trades and for the countertop template.'],
       ['Should the floor go in before or after the cabinets?', 'It depends on the floor. Tile is often laid first. Floating floors such as click vinyl plank and laminate normally go in after the cabinets, because fixed cabinets on top can stop the floor from moving.'],
       ['When is the countertop measured?', 'After the base cabinets are set level and fastened. The countertop company makes its template from the installed cabinets.'],
+      ['Do you install upper or lower cabinets first?', 'Wall cabinets often go up first, because there is more room to work without the base cabinets in the way. The layout line is always set from the highest point of the floor.'],
       ['How much does kitchen cabinet installation cost?', 'It depends on the number of cabinets, tall units, crown, fillers and panels, and the condition of the walls and floor. Send the cabinet layout and photos for a free estimate.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the cabinet layout, the city and a few photos. Estimates are free.`]
     ]
@@ -416,6 +426,7 @@ const pages = [
     faq: [
       ['Do you install vanities I already bought?', 'Yes. We install vanities and cabinets supplied by the homeowner, the builder or the cabinet company.'],
       ['Do you connect the sink and faucet?', 'No. A licensed plumber makes the connections. We set the vanity level and secure so the top and fixtures can be installed.'],
+      ['How much does bathroom vanity installation cost?', 'It depends on the size and number of cabinets, whether an old vanity has to come out, and the condition of the wall and floor. Plumbing is separate. Send photos for a free estimate.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the bathroom, the city and a few photos. Estimates are free.`]
     ]
   },
@@ -488,6 +499,7 @@ const pages = [
       ['Do you install bifold closet doors?', 'Yes. Our North Forum Reserve project in Fort Myers included single and double bifold closet doors with casing.'],
       ['Can you replace old interior doors?', 'Yes. We remove the old doors and install new prehung or slab doors with new casing where needed.'],
       ['What is the difference between a prehung and a slab door?', 'A prehung door comes already hinged in its frame. A slab is only the door, fitted to the frame you have. Prehung is the usual choice when the old frame is damaged or out of square.'],
+      ['How much does interior door installation cost?', 'It depends on the number of doors, prehung or slab, the casing, the hardware and the condition of the openings. Send the door count and photos for a free estimate.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the number of doors, the city and a few photos. Estimates are free.`]
     ]
   },
@@ -512,6 +524,7 @@ const pages = [
       ['Can you redo my stairs when I get new floors?', 'Yes. In Cape Coral we installed new treads and risers together with vinyl plank flooring through the house.'],
       ['Do you install exterior handrails?', 'Yes. On Sanibel Island we installed an exterior wood handrail on the stairs and porch of a residence.'],
       ['Can carpeted stairs be changed to wood?', 'Often yes. The carpet comes off, the stairs underneath are checked, and new treads and risers are fitted to each step.'],
+      ['How much does stair or handrail installation cost?', 'It depends on the number of steps, the material, the length of the rail and what has to be removed first. Send photos of the staircase for a free estimate.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the staircase, the city and a few photos. Estimates are free.`]
     ]
   },

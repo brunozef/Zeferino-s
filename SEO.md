@@ -57,3 +57,8 @@ no address, licence, insurance, ratings or review counts unless they are real.
 - The first hero photo is written in `index.html` and preloaded. If `heroSlides[0]` changes in `js/projects.js`, change the two places in `index.html` too. The other slides load after the page is ready.
 - The home page has one H1. The other views (`#services`, `#projects`...) use `<h2 class="page-title">`, styled the same.
 - `/opt`, `/images` and `/fonts` are cached for 7 days. To replace a photo right away, give the new file a new name.
+
+## What people search (Google suggestions, checked 2027-01-02)
+- Cost questions come up for nearly every service ("how much does crown molding cost to install", "baseboard installation cost florida"). The pages explain what changes the price; no price is published until the owner gives real ranges.
+- Naples: "trim carpenter naples fl", "finish carpenter naples fl". Fort Myers: "flooring installation fort myers", "crown molding fort myers", "kitchen cabinet fort myers", "deck builder fort myers".
+- These are suggestions, not search volumes. Volumes need Keyword Planner access.
