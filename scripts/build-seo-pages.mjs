@@ -139,6 +139,7 @@ const pages = [
     faq: [
       ['Do you work in Fort Myers?', 'Yes. Fort Myers is one of our main service areas, along with Naples, Cape Coral, Bonita Springs, Estero and Sanibel Island.'],
       ['Do you work with builders and contractors?', 'Yes. We provide labor-only finish carpentry for builders, general contractors and millwork suppliers on new construction and remodels.'],
+      ['What is the difference between finish carpentry and rough carpentry?', 'Rough carpentry is the framing behind the walls. Finish carpentry is the part you see every day: crown molding, baseboards, casing, doors, cabinets and stairs.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the scope, the city and a few photos. Estimates are free.`]
     ]
   },
@@ -165,6 +166,8 @@ const pages = [
       ['Do you work for homeowners or as a flooring subcontractor?', 'Both. We install directly for homeowners, and labor-only for builders and general contractors who supply the materials.'],
       ['Can you install flooring in a condo that needs a sound barrier?', 'We install sound membrane under vinyl plank, as we did in a residence on Sanibel Island. Check with your association which membrane it requires before you order the materials.'],
       ['Can you replace the baseboards at the same time?', 'Yes. Baseboards and shoe molding go in after the floor, so the joint along the wall is clean and ready for paint.'],
+      ['Is vinyl plank or laminate better for a Florida home?', 'Vinyl plank does not swell with water, so it suits kitchens, bathrooms and homes near the beach. Laminate has a wood-based core and is better kept to dry rooms, unless the product is rated for water.'],
+      ['Can vinyl plank go over a concrete slab?', 'Yes, it is a common floor over concrete. The slab has to be clean, flat and dry, and the moisture limits and barrier in the manufacturer’s instructions have to be followed.'],
       ['How much does flooring installation cost in Fort Myers?', `It depends on the square footage, the product, the condition of the floor underneath, and the stairs and baseboards. Send the room sizes and a few photos to ${PHONE} and we will prepare a free estimate.`],
       ['Which areas do you cover?', 'Fort Myers, Cape Coral, Sanibel Island, Estero, Bonita Springs, Naples, Punta Gorda, Port Charlotte, Babcock Ranch and nearby communities.']
     ]
@@ -189,6 +192,7 @@ const pages = [
     faq: [
       ['Do you install trim in Naples?', 'Yes. Naples is in our service area, together with Bonita Springs, Estero, Fort Myers, Cape Coral and Sanibel Island.'],
       ['Can you match the trim already in my home?', 'Tell us about the existing profiles and send photos. We review the scope with you before the free estimate.'],
+      ['Does trim go in before or after painting?', 'Trim is usually installed before the final coat of paint. Nail holes and joints are filled and caulked first, then the trim and walls are painted.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the scope, the city and a few photos. Estimates are free.`]
     ]
   },
@@ -211,6 +215,10 @@ const pages = [
     photosTitle: 'Crown molding in Fort Myers',
     faq: [
       ['Do you install crown molding on tray ceilings?', 'Yes. Our Fort Myers projects include crown on octagonal and rectangular tray ceilings and layered frame ceilings.'],
+      ['What size crown molding works with an 8-foot ceiling?', 'For 8-foot ceilings a smaller profile, around 2½ to 4 inches, usually looks balanced. Taller ceilings can carry wider or layered crown. Hold a sample up in the room before you order.'],
+      ['Is MDF or wood crown better for a Florida home?', 'In air-conditioned living areas, painted MDF and wood are both common. Near showers or other damp spots, PVC or polyurethane handles moisture better. Stained crown has to be wood.'],
+      ['Can crown molding go in if my walls are not straight?', 'Yes, few rooms are perfectly square. Each corner is measured and cut to its real angle, and small gaps along the wall are caulked before paint.'],
+      ['How much does crown molding installation cost?', 'It depends on the length of wall, the height of the ceiling, the number of corners, and the size and layers of the crown. Send the room sizes and a few photos for a free estimate.'],
       ['Which areas do you serve?', 'Fort Myers, Naples, Cape Coral, Bonita Springs, Estero, Sanibel Island and surrounding communities in Southwest Florida.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the rooms, the city and a few photos. Estimates are free.`]
     ]
@@ -220,7 +228,7 @@ const pages = [
     nav: 'Baseboard Installation',
     service: 'Baseboard installation',
     title: "Baseboard Installation in Fort Myers & Naples, FL | Zeferino's",
-    description: `Baseboard installation in Southwest Florida: new baseboards and shoe molding with tight joints and clean transitions, for new floors, remodels and new construction.`,
+    description: `Baseboard installation in Fort Myers, Naples and Southwest Florida: new baseboards and shoe molding with tight joints, for new floors and remodels.`,
     h1: 'Baseboard installation in Fort Myers and Naples',
     lead: 'New baseboards with tight joints and seamless transitions room to room, for new construction, remodels and new floors.',
     area: AREA,
@@ -234,6 +242,9 @@ const pages = [
     photosTitle: 'Baseboards and trim from our projects',
     faq: [
       ['Can you install baseboards after new flooring?', 'Yes. We install vinyl plank flooring as well, so the floor and the baseboards can be done as one job.'],
+      ['Should baseboards go in before or after the floor?', 'With vinyl plank, laminate, tile or wood floors, baseboards normally go in after the floor, so they cover the expansion gap along the wall. With carpet, they usually go in first.'],
+      ['Is MDF or wood baseboard better in Florida?', 'Painted MDF is common in dry rooms, but it swells if water reaches a raw edge. In bathrooms, laundry rooms and areas that may get wet, PVC baseboard is the safer choice.'],
+      ['How much does baseboard installation cost?', 'It depends on the linear feet, the height of the baseboard, the number of corners and doorways, and whether old baseboards have to come off. Send the room sizes and photos for a free estimate.'],
       ['Which areas do you serve?', 'Fort Myers, Naples, Cape Coral, Bonita Springs, Estero, Sanibel Island and surrounding communities.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the rooms, the city and a few photos. Estimates are free.`]
     ]
@@ -258,6 +269,7 @@ const pages = [
     faq: [
       ['Do you install trim on arched openings?', 'Yes. We fit flex molding casing to the curve of each arch.'],
       ['Do you work on commercial interiors?', 'Our projects include interior finish carpentry at a hospital in the Memphis area: wall molding, shiplap, ceiling beams and door casing.'],
+      ['In what order is interior trim installed?', 'Usually doors and casing first, then baseboards once hard floors are in, with crown molding fitted at the ceiling. The order can change with the flooring and painting schedule.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the scope, the city and a few photos. Estimates are free.`]
     ]
   },
@@ -266,7 +278,7 @@ const pages = [
     nav: 'Custom Carpentry in Southwest Florida',
     service: 'Custom carpentry',
     title: "Custom Carpentry in Southwest Florida | Zeferino's Precision Finish",
-    description: `Custom carpentry in Southwest Florida: accent walls, paneling, decorative beams, arched trim, stairs and handrails. Fort Myers, Naples, Sanibel. Free estimates.`,
+    description: `Custom carpentry in Southwest Florida: accent walls, paneling, decorative beams, arched trim, stairs and handrails. Fort Myers to Naples. Free estimates.`,
     h1: 'Custom carpentry in Southwest Florida',
     lead: 'Accent walls, wall paneling, decorative beams, arched openings, stairs and handrails: the details that give a room character.',
     area: AREA,
@@ -290,7 +302,7 @@ const pages = [
     nav: 'Accent Walls, Shiplap & Paneling',
     service: 'Accent wall, shiplap and wall paneling installation',
     title: "Accent Wall & Shiplap Installation in Fort Myers & Naples, FL",
-    description: `Accent wall installation in Fort Myers and Naples: wood slat walls, shiplap, wall paneling and picture-frame molding, fitted by finish carpenters. Free estimates.`,
+    description: `Accent wall installation in Fort Myers and Naples: wood slat walls, shiplap, paneling and picture-frame molding by finish carpenters. Free estimates.`,
     h1: 'Accent wall and shiplap installation in Fort Myers and Naples',
     lead: 'Wood slat walls, shiplap, wall paneling and picture-frame molding for living rooms, bedrooms, entries and commercial interiors.',
     area: AREA,
@@ -314,7 +326,7 @@ const pages = [
     nav: 'Decorative Ceiling Beams',
     service: 'Decorative ceiling beam installation',
     title: "Decorative Ceiling Beam Installation in Fort Myers & Naples",
-    description: `Decorative ceiling beams installed in Fort Myers, Naples and Southwest Florida: non-structural beams fitted to flat or sloped ceilings, with clean trim. Free estimates.`,
+    description: `Decorative ceiling beams in Fort Myers and Naples: non-structural beams fitted to flat or sloped ceilings, with clean trim. Free estimates.`,
     h1: 'Decorative ceiling beams in Fort Myers and Naples',
     lead: 'Non-structural beams that add warmth and scale to living rooms, kitchens, entries and lobbies, fitted tight to the ceiling.',
     area: AREA,
@@ -362,7 +374,7 @@ const pages = [
     nav: 'Kitchen Cabinet Installation',
     service: 'Kitchen cabinet installation',
     title: "Kitchen Cabinet Installation in Fort Myers & Naples, FL | Zeferino's",
-    description: `Kitchen cabinet installation in Southwest Florida: base and wall cabinets set level, tall pantry and oven cabinets, crown on top. For homeowners and builders. Free estimates.`,
+    description: `Kitchen cabinet installation in Fort Myers and Naples: base, wall and tall cabinets set level, with crown on top. Homeowners and builders. Free estimates.`,
     h1: 'Kitchen cabinet installation in Fort Myers and Naples',
     lead: 'Base and wall cabinets set level and plumb, tall oven and pantry cabinets, fillers, panels and crown on top, ready for the countertop template.',
     area: AREA,
@@ -378,6 +390,9 @@ const pages = [
       ['Do you supply the cabinets?', 'No. We install cabinets supplied by you, your builder or your cabinet company. Send us the layout and we quote the installation.'],
       ['Do you install cabinets for builders and cabinet companies?', 'Yes. We provide labor-only cabinet installation for builders, general contractors and cabinet suppliers in Southwest Florida.'],
       ['Do you connect sinks and appliances?', 'No. Plumbing and electrical connections should be done by licensed plumbers and electricians. We leave the cabinets ready for those trades and for the countertop template.'],
+      ['Should the floor go in before or after the cabinets?', 'It depends on the floor. Tile is often laid first. Floating floors such as click vinyl plank and laminate normally go in after the cabinets, because fixed cabinets on top can stop the floor from moving.'],
+      ['When is the countertop measured?', 'After the base cabinets are set level and fastened. The countertop company makes its template from the installed cabinets.'],
+      ['How much does kitchen cabinet installation cost?', 'It depends on the number of cabinets, tall units, crown, fillers and panels, and the condition of the walls and floor. Send the cabinet layout and photos for a free estimate.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the cabinet layout, the city and a few photos. Estimates are free.`]
     ]
   },
@@ -409,7 +424,7 @@ const pages = [
     nav: 'Deck & Railing Installation',
     service: 'Deck and railing carpentry',
     title: "Deck & Railing Carpentry in Fort Myers & Naples | Zeferino's",
-    description: `Deck railing, balusters, deck boards and exterior wood handrails in Fort Myers, Sanibel Island and Southwest Florida, for homeowners and contractors. Free estimates.`,
+    description: `Deck railing, balusters, deck boards and exterior wood handrails in Fort Myers, Sanibel Island and Southwest Florida. Free estimates.`,
     h1: 'Deck and railing carpentry in Fort Myers and Naples',
     lead: 'Deck railings and balusters, deck board installation and replacement, and exterior wood handrails on stairs and porches.',
     area: AREA,
@@ -432,7 +447,7 @@ const pages = [
     nav: 'Composite & Trex Deck Installation',
     service: 'Composite deck board installation',
     title: "Composite & Trex Deck Installation in Fort Myers & Naples, FL",
-    description: `Composite and Trex deck board and railing installation in Fort Myers, Naples and Southwest Florida, for homeowners and contractors. Labor-only available. Free estimates.`,
+    description: `Composite and Trex deck board and railing installation in Fort Myers, Naples and Southwest Florida. Labor-only available. Free estimates.`,
     h1: 'Composite and Trex deck installation in Fort Myers and Naples',
     lead: 'Composite deck boards, hidden fasteners, picture-frame borders, fascia and composite railings, installed to the manufacturer’s spacing and fastening instructions.',
     area: AREA,
@@ -457,7 +472,7 @@ const pages = [
     nav: 'Interior Door Installation',
     service: 'Interior door installation',
     title: "Interior Door Installation in Fort Myers & Naples, FL | Zeferino's",
-    description: `Interior door installation in Southwest Florida: prehung doors, bifold and closet doors, door casing and hardware, for new construction and remodels. Free estimates.`,
+    description: `Interior door installation in Fort Myers and Naples: prehung, bifold and closet doors, casing and hardware, for new homes and remodels. Free estimates.`,
     h1: 'Interior door installation in Fort Myers and Naples',
     lead: 'Prehung interior doors, bifold and closet doors, door casing and hardware, hung plumb with even gaps and doors that close and latch cleanly.',
     area: AREA,
@@ -472,6 +487,7 @@ const pages = [
     faq: [
       ['Do you install bifold closet doors?', 'Yes. Our North Forum Reserve project in Fort Myers included single and double bifold closet doors with casing.'],
       ['Can you replace old interior doors?', 'Yes. We remove the old doors and install new prehung or slab doors with new casing where needed.'],
+      ['What is the difference between a prehung and a slab door?', 'A prehung door comes already hinged in its frame. A slab is only the door, fitted to the frame you have. Prehung is the usual choice when the old frame is damaged or out of square.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the number of doors, the city and a few photos. Estimates are free.`]
     ]
   },
@@ -480,7 +496,7 @@ const pages = [
     nav: 'Stair & Handrail Installation',
     service: 'Stair finishing and handrail installation',
     title: "Stair & Handrail Installation in Fort Myers & Naples, FL",
-    description: `Stair finishing in Southwest Florida: wood stair treads and risers, stair nosing with new floors, and interior and exterior handrails. Cape Coral, Fort Myers and nearby.`,
+    description: `Stair treads, risers, nosing and interior or exterior handrails in Cape Coral, Fort Myers, Naples and Southwest Florida. Free estimates.`,
     h1: 'Stair and handrail installation in Fort Myers and Naples',
     lead: 'New stair treads and risers, nosing matched to new flooring, and interior and exterior handrails installed secure and at a comfortable height.',
     area: AREA,
@@ -495,6 +511,7 @@ const pages = [
     faq: [
       ['Can you redo my stairs when I get new floors?', 'Yes. In Cape Coral we installed new treads and risers together with vinyl plank flooring through the house.'],
       ['Do you install exterior handrails?', 'Yes. On Sanibel Island we installed an exterior wood handrail on the stairs and porch of a residence.'],
+      ['Can carpeted stairs be changed to wood?', 'Often yes. The carpet comes off, the stairs underneath are checked, and new treads and risers are fitted to each step.'],
       ['How do I get an estimate?', `Call or text ${PHONE}, or send the form with the staircase, the city and a few photos. Estimates are free.`]
     ]
   },
@@ -504,7 +521,7 @@ const pages = [
     service: 'Finish carpentry subcontracting',
     audience: 'Builders, general contractors, purchasing managers, superintendents and construction managers',
     title: "Finish Carpentry & Trim Subcontractor in Fort Myers, FL",
-    description: `Labor-only finish carpentry subcontractor for builders and GCs in Southwest Florida: trim, baseboards, crown, interior doors, casing, stairs and cabinets. Fort Myers to Naples.`,
+    description: `Labor-only finish carpentry subcontractor for builders and GCs, Fort Myers to Naples: trim, baseboards, crown, doors, casing, stairs and cabinets.`,
     h1: 'Finish carpentry subcontractor for builders and contractors',
     lead: 'Labor-only trim and cabinet installation crews for builders, general contractors, superintendents and cabinet companies across Southwest Florida.',
     area: AREA,
@@ -529,7 +546,7 @@ const pages = [
     service: 'Cabinet installation subcontracting',
     audience: 'Cabinet companies, kitchen and bath showrooms, builders and general contractors',
     title: "Cabinet Installation Subcontractor in Fort Myers & Naples, FL",
-    description: `Labor-only cabinet installers for cabinet companies, showrooms, builders and GCs in Southwest Florida: kitchens, vanities, tall cabinets and crown. Free estimates.`,
+    description: `Labor-only cabinet installers for cabinet companies, showrooms, builders and GCs in Fort Myers, Naples and Southwest Florida. Free estimates.`,
     h1: 'Cabinet installation subcontractor in Fort Myers and Naples',
     lead: 'Labor-only cabinet installation for cabinet companies, kitchen and bath showrooms, builders and general contractors from Punta Gorda to Naples.',
     area: AREA,
@@ -566,20 +583,20 @@ const footer = `<footer class="site">
     </div>
     <div class="foot-grid">
       <div class="foot-about">
-        <h4>Zeferino's Inc.</h4>
+        <h3>Zeferino's Inc.</h3>
         <p>Precision Finish &amp; Remodeling. Finish carpentry and flooring installation for homeowners and builders in Southwest Florida.</p>
         <a class="procore-badge" href="https://network.procore.com/p/zeferinos-inc-fort-myers" target="_blank" rel="dofollow noopener"><img src="https://network.procore.com/assets/static/procore-black-badge.svg" alt="Procore Black Badge" width="150" height="90" loading="lazy"></a>
       </div>
       <div>
-        <h4>Services</h4>
+        <h3>Services</h3>
         <ul>${pages.map(p => `<li><a href="/${p.slug}/">${esc(p.nav)}</a></li>`).join('')}</ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h3>Company</h3>
         <ul><li><a href="/#projects">Projects</a></li><li><a href="/#builders">For builders</a></li><li><a href="/#about">About</a></li><li><a href="/#contact">Free estimate</a></li><li><a href="https://g.page/r/CXTSTTdy2QNmEAI/review" target="_blank" rel="noopener">Leave a Google review</a></li></ul>
       </div>
       <div class="foot-contact">
-        <h4>Contact</h4>
+        <h3>Contact</h3>
         <ul>
           <li><a href="tel:${TEL}">${PHONE}</a></li>
           <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
